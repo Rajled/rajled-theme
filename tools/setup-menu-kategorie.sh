@@ -4,6 +4,12 @@
 # ID kategorii z eksportu z 14.12.2026 (wp term list product_cat).
 set -euo pipefail
 
+# Alias „wp” z ~/.bashrc nie działa w skryptach – WP-CLI uruchamiamy tu z większym limitem pamięci.
+PHP_BIN="${PHP_BIN:-/usr/local/php83/bin/php}"
+[ -x "$PHP_BIN" ] || PHP_BIN="$(command -v php)"
+WP_BIN="${WP_BIN:-$(command -v wp)}"
+wp() { "$PHP_BIN" -d memory_limit=1024M "$WP_BIN" "$@"; }
+
 MENU="Kategorie – motyw Rajled"
 
 if wp menu list --fields=name --format=csv | grep -qx "\"\?${MENU}\"\?"; then
