@@ -1,0 +1,731 @@
+{
+  "key": "group_rl_home",
+  "title": "Strona główna (Rajled)",
+  "fields": [
+    {
+      "key": "field_rl_home_tab0",
+      "label": "Hero",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_home_rlherokicker",
+      "label": "Plakietka nad tytułem",
+      "name": "rl_hero_kicker",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "np. „Światło dobrane do Twojej przestrzeni”",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_home_rlheroh11",
+      "label": "Tytuł – linia 1",
+      "name": "rl_hero_h1_1",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "np. „Więcej”",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_home_rlheroh12",
+      "label": "Tytuł – linia 2 (zielona)",
+      "name": "rl_hero_h1_2",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "np. „niż światło.”",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_home_rlherotekst",
+      "label": "Tekst pod tytułem",
+      "name": "rl_hero_tekst",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 2,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_rl_home_rlherobtn1",
+      "label": "Przycisk główny",
+      "name": "rl_hero_btn1",
+      "aria-label": "",
+      "type": "group",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_rl_home_rlherobtn1_etykieta",
+          "label": "Etykieta",
+          "name": "etykieta",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_rl_home_rlherobtn1_link",
+          "label": "Link",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "key": "field_rl_home_rlherobtn2",
+      "label": "Przycisk drugi",
+      "name": "rl_hero_btn2",
+      "aria-label": "",
+      "type": "group",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_rl_home_rlherobtn2_etykieta",
+          "label": "Etykieta",
+          "name": "etykieta",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_rl_home_rlherobtn2_link",
+          "label": "Link",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "key": "field_rl_home_rlheroobraz",
+      "label": "Zdjęcie hero (desktop)",
+      "name": "rl_hero_obraz",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "Min. 2400 px szerokości, ważna treść po prawej stronie.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_home_rlheroobrazmobile",
+      "label": "Zdjęcie hero (telefon)",
+      "name": "rl_hero_obraz_mobile",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "Pionowe; puste = zdjęcie desktop.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_home_tab9",
+      "label": "Hasła pod hero",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_home_rlhasla",
+      "label": "Hasła (3–4)",
+      "name": "rl_hasla",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Max 4.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "pagination": 0,
+      "min": 0,
+      "max": 4,
+      "collapsed": "",
+      "button_label": "Dodaj hasło",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_home_rlhasla_ikona",
+          "label": "Ikona",
+          "name": "ikona",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "wysylka": "Wysyłka",
+            "ochrona": "Ochrona kupujących",
+            "doradztwo": "Doradztwo",
+            "dostawa": "Darmowa dostawa",
+            "zwrot": "Zwrot",
+            "brak": "Bez ikony"
+          },
+          "default_value": "wysylka",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": "",
+          "parent_repeater": "field_rl_home_rlhasla"
+        },
+        {
+          "key": "field_rl_home_rlhasla_tytul",
+          "label": "Tytuł",
+          "name": "tytul",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_rlhasla"
+        },
+        {
+          "key": "field_rl_home_rlhasla_podpis",
+          "label": "Podpis",
+          "name": "podpis",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_rlhasla"
+        },
+        {
+          "key": "field_rl_home_rlhasla_link",
+          "label": "Link (opcjonalnie)",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_home_rlhasla"
+        },
+        {
+          "key": "field_rl_home_rlhasla_logo",
+          "label": "Logo zamiast ikony",
+          "name": "logo",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "np. Trusted Shops – link do ochrony kupujących",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "id",
+          "library": "all",
+          "preview_size": "medium",
+          "min_width": "",
+          "min_height": "",
+          "min_size": "",
+          "max_width": "",
+          "max_height": "",
+          "max_size": "",
+          "mime_types": "",
+          "parent_repeater": "field_rl_home_rlhasla"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_home_tab11",
+      "label": "Sekcje",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_home_rlpomieszczenia",
+      "label": "Pomieszczenia (kafelki)",
+      "name": "rl_pomieszczenia",
+      "aria-label": "",
+      "type": "taxonomy",
+      "instructions": "Kolejność wg pola „Kolejność” w zastosowaniu.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "taxonomy": "pa_zastosowanie",
+      "add_term": 0,
+      "save_terms": 0,
+      "load_terms": 0,
+      "return_format": "id",
+      "field_type": "multi_select",
+      "allow_null": 1,
+      "multiple": 1,
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlkategorie",
+      "label": "Kategorie (skróty)",
+      "name": "rl_kategorie",
+      "aria-label": "",
+      "type": "taxonomy",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "taxonomy": "product_cat",
+      "add_term": 0,
+      "save_terms": 0,
+      "load_terms": 0,
+      "return_format": "id",
+      "field_type": "multi_select",
+      "allow_null": 1,
+      "multiple": 1,
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlasystent",
+      "label": "Asystent doboru",
+      "name": "rl_asystent",
+      "aria-label": "",
+      "type": "group",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_rl_home_rlasystent_tytul",
+          "label": "Tytuł",
+          "name": "tytul",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_rl_home_rlasystent_tekst",
+          "label": "Tekst",
+          "name": "tekst",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 2,
+          "placeholder": "",
+          "new_lines": ""
+        },
+        {
+          "key": "field_rl_home_rlasystent_link",
+          "label": "Link",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "key": "field_rl_home_rlbestsellery",
+      "label": "Polecamy – bestsellery",
+      "name": "rl_bestsellery",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Puste = automatycznie wg sprzedaży.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 8,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlnowosci",
+      "label": "Polecamy – nowości",
+      "name": "rl_nowosci",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Puste = najnowsze.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 8,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlpromocje",
+      "label": "Polecamy – promocje",
+      "name": "rl_promocje",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Puste = produkty w promocji.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 8,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlporadniki",
+      "label": "Poradniki",
+      "name": "rl_poradniki",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 3. Puste = najnowsze.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "post"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 3,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_home_rlopinie",
+      "label": "Pokaż opinie klientów (Trusted Shops)",
+      "name": "rl_opinie",
+      "aria-label": "",
+      "type": "true_false",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "message": "",
+      "default_value": 1,
+      "ui": 1,
+      "ui_on_text": "",
+      "ui_off_text": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

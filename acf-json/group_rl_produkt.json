@@ -1,0 +1,722 @@
+{
+  "key": "group_rl_produkt",
+  "title": "Produkt – treść karty (Rajled)",
+  "fields": [
+    {
+      "key": "field_rl_produkt_tab0",
+      "label": "Treść",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_produkt_rllead",
+      "label": "Lead – krótka odpowiedź",
+      "name": "rl_lead",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "2–3 zdania nad opisem: czym jest produkt i do czego służy. Trafia na kartę i do opisu w danych strukturalnych.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 3,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_rl_produkt_rlgdzie",
+      "label": "Gdzie się sprawdzi?",
+      "name": "rl_gdzie",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 1
+    },
+    {
+      "key": "field_rl_produkt_rluwagi",
+      "label": "Na co zwrócić uwagę?",
+      "name": "rl_uwagi",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 1
+    },
+    {
+      "key": "field_rl_produkt_rlmontaz",
+      "label": "Montaż i podłączenie",
+      "name": "rl_montaz",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 1
+    },
+    {
+      "key": "field_rl_produkt_tab5",
+      "label": "Kluczowe cechy",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_produkt_rlcechy",
+      "label": "Kluczowe cechy (ikony pod tytułem)",
+      "name": "rl_cechy",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Max 7. Puste = cechy liczone automatycznie z atrybutów produktu.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 7,
+      "collapsed": "",
+      "button_label": "Dodaj",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_produkt_rlcechy_etykieta",
+          "label": "Etykieta",
+          "name": "etykieta",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlcechy"
+        },
+        {
+          "key": "field_rl_produkt_rlcechy_wartosc",
+          "label": "Wartość",
+          "name": "wartosc",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlcechy"
+        },
+        {
+          "key": "field_rl_produkt_rlcechy_ikona",
+          "label": "Ikona (slug)",
+          "name": "ikona",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "np. napiecie, moc, ip, barwa – puste = domyślna",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlcechy"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_produkt_tab7",
+      "label": "FAQ",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_produkt_rlfaq",
+      "label": "FAQ – najczęstsze pytania",
+      "name": "rl_faq",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Pytania i odpowiedzi widoczne na stronie; z nich powstaje znacznik FAQPage (tylko z tych pól).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "row",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj pytanie",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_produkt_rlfaq_pytanie",
+          "label": "Pytanie",
+          "name": "pytanie",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlfaq"
+        },
+        {
+          "key": "field_rl_produkt_rlfaq_odpowiedz",
+          "label": "Odpowiedź",
+          "name": "odpowiedz",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 3,
+          "placeholder": "",
+          "new_lines": "",
+          "parent_repeater": "field_rl_produkt_rlfaq"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_produkt_tab9",
+      "label": "Dokumenty i zgodność",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_produkt_rldokumenty",
+      "label": "Dokumenty do pobrania",
+      "name": "rl_dokumenty",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Plik albo adres. Docelowo uzupełnia moduł ZARZĄDZANIE z feedów.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj dokument",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_produkt_rldokumenty_typ",
+          "label": "Typ",
+          "name": "typ",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "karta": "Karta katalogowa",
+            "instrukcja": "Instrukcja",
+            "deklaracja": "Deklaracja zgodności",
+            "etykieta": "Etykieta energetyczna",
+            "informacyjna": "Karta informacyjna produktu",
+            "inne": "Inne"
+          },
+          "default_value": "karta",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": "",
+          "parent_repeater": "field_rl_produkt_rldokumenty"
+        },
+        {
+          "key": "field_rl_produkt_rldokumenty_nazwa",
+          "label": "Nazwa (puste = typ)",
+          "name": "nazwa",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rldokumenty"
+        },
+        {
+          "key": "field_rl_produkt_rldokumenty_plik",
+          "label": "Plik",
+          "name": "plik",
+          "aria-label": "",
+          "type": "file",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "min_size": "",
+          "max_size": "",
+          "mime_types": "pdf,jpg,png,webp",
+          "parent_repeater": "field_rl_produkt_rldokumenty"
+        },
+        {
+          "key": "field_rl_produkt_rldokumenty_url",
+          "label": "albo adres URL",
+          "name": "url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_produkt_rldokumenty"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_produkt_rleprel",
+      "label": "Numer EPREL",
+      "name": "rl_eprel",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "Sam numer, np. 1041690 – link do bazy EPREL tworzy motyw.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_produkt_rletykieta",
+      "label": "Etykieta energetyczna (obraz)",
+      "name": "rl_etykieta",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_produkt_rlrysunek",
+      "label": "Rysunek techniczny / wymiary",
+      "name": "rl_rysunek",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_produkt_tab14",
+      "label": "Rekomendacje",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_produkt_rllepsza",
+      "label": "Lepsza wersja (upselling)",
+      "name": "rl_lepsza",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 2. Puste = dobór automatyczny (reguły z rekomendacje-upsell-cross-sell).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 2,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_produkt_rlzestaw",
+      "label": "Uzupełnij zestaw",
+      "name": "rl_zestaw",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Produkty potrzebne do działania (zasilacz, profil, złączki). Puste = dobór automatyczny.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 5,
+      "collapsed": "",
+      "button_label": "Dodaj produkt",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_produkt_rlzestaw_produkt",
+          "label": "Produkt",
+          "name": "produkt",
+          "aria-label": "",
+          "type": "post_object",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "post_type": [
+            "product"
+          ],
+          "post_status": [
+            "publish"
+          ],
+          "taxonomy": "",
+          "return_format": "id",
+          "multiple": 0,
+          "allow_null": 1,
+          "ui": 1,
+          "bidirectional": 0,
+          "parent_repeater": "field_rl_produkt_rlzestaw"
+        },
+        {
+          "key": "field_rl_produkt_rlzestaw_ilosc",
+          "label": "Ilość",
+          "name": "ilosc",
+          "aria-label": "",
+          "type": "number",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": 1,
+          "min": 1,
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlzestaw"
+        },
+        {
+          "key": "field_rl_produkt_rlzestaw_opis",
+          "label": "Krótki opis",
+          "name": "opis",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "np. „dobrany do 5 m taśmy”",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_produkt_rlzestaw"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_produkt_rlpodobne",
+      "label": "Podobne produkty",
+      "name": "rl_podobne",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 8. Puste = automatycznie (te same parametry, najpierw szybsza wysyłka).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 8,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_produkt_rlporadniki",
+      "label": "Poradniki do tego produktu",
+      "name": "rl_poradniki",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 3. Puste = wpisy, które wskazują ten produkt lub jego kategorię.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "post"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 3,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "product"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}
