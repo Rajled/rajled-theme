@@ -60,6 +60,17 @@ add_filter( 'rajled/product/benefits', function () {
  * Zestawy „Wynik wyszukiwania” i „Przeznaczenie” istniały, ale nie były podpięte – teraz są.
  * Podkategoria bez wpisu w mapie dziedziczy zestaw po najbliższym przodku.
  */
+/** Czy zestaw Adwebs ma skonfigurowane filtry (pusty zestaw nic nie wyświetla). */
+function rl_filter_set_ready( int $id ): bool {
+	$config = json_decode( (string) get_post_meta( $id, '_adwebs_pf_config', true ), true );
+	return 'publish' === get_post_status( $id ) && ! empty( $config['filters'] );
+}
+
+/* Pusty lub nieopublikowany zestaw → Basic, żeby lista nigdy nie została bez filtrów. */
+add_filter( 'rajled/archive/filter_set', function ( $set ) {
+	return ( $set && 126973 !== (int) $set && ! rl_filter_set_ready( (int) $set ) ) ? 126973 : $set;
+}, 20 );
+
 add_filter( 'rajled/archive/filter_set', function ( $set, $object ) {
 	$basic = 126973;
 	$map   = array(
