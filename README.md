@@ -26,8 +26,8 @@ Włączenie motywu: `wp theme activate rajled` (lub Wygląd → Motywy). Powrót
 Po włączeniu:
 1. **ACF → Grupy pól**: jeśli widać „Synchronizacja dostępna”, zsynchronizuj grupy z motywu (definicje w `acf-json/`).
 2. **Rajled – ustawienia**: uzupełnij pasek górny, link „Dobierz światło”, logo (jasne/ciemne), dane firmy.
-3. **Wygląd → Menu**: przypisz menu do miejsc „Kategorie”, „Linki w nagłówku”, „Stopka – Zakupy/Pomoc/Firma”.
-4. **Produkty → Atrybuty**: utwórz „Zastosowanie” (`pa_zastosowanie`, archiwa włączone).
+3. **Menu kategorii**: `bash wp-content/themes/rajled/tools/setup-menu-kategorie.sh` (tworzy i przypisuje menu „Kategorie – motyw Rajled”). Pozostałe miejsca („Linki w nagłówku”, „Stopka – Zakupy/Pomoc/Firma”) w Wygląd → Menu.
+4. Atrybut „Zastosowanie” (`pa_zastosowanie`) już istnieje w sklepie – grupa pól ACF pojawia się przy edycji jego termów.
 
 ## Gałęzie
 - `develop` – bieżąca praca, wdrażana na staging,
@@ -47,6 +47,9 @@ inc/
   woocommerce.php       wsparcie WooCommerce, licznik koszyka
 parts/                  części szablonów (nagłówek, stopka, sloty, ikony SVG)
 assets/css, assets/js   style i skrypty (bez jQuery)
+assets/fonts            Inter (lokalnie, SIL OFL)
+inc/config.php          dopasowanie do obecnych danych (kolejność atrybutów w „kluczowych cechach”)
+tools/                  skrypty WP-CLI do konfiguracji stagingu
 acf-json/               definicje pól ACF (prefiks rl_)
 ```
 
