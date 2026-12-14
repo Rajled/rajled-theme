@@ -26,6 +26,9 @@
 .rl-iconbtn, .rl-cartlink { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rl-head-outline); background: transparent; color: var(--rl-head-text); text-decoration: none; cursor: pointer; }
 .rl-cart-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--rl-accent); color: var(--rl-accent-ink); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
 
+/* SVG jako blok – bez odstępu pod linią bazową, ikona równo na środku przycisku. */
+.rl-iconbtn svg, .rl-cartlink svg { display: block; flex: none; }
+.rl-theme-toggle__moon, .rl-theme-toggle__sun { display: inline-flex; align-items: center; justify-content: center; }
 .rl-theme-toggle__sun { display: none; }
 [data-theme="dark"] .rl-theme-toggle__sun { display: inline-flex; }
 [data-theme="dark"] .rl-theme-toggle__moon { display: none; }
