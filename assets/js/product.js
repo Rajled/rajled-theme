@@ -35,24 +35,6 @@
 		}
 	} );
 
-	/* 2. Długi opis zwinięty do ok. 230 px z przyciskiem „Pokaż pełny opis”. */
-	$$( '[data-rl-collapse]' ).forEach( function ( box ) {
-		var btn = box.parentNode.querySelector( '[data-rl-collapse-toggle]' );
-		if ( ! btn || box.scrollHeight < 360 ) {
-			return;
-		}
-		box.classList.add( 'is-collapsed' );
-		btn.hidden = false;
-		btn.addEventListener( 'click', function () {
-			var open = box.classList.toggle( 'is-collapsed' ) === false;
-			btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-			btn.textContent = open ? 'Zwiń opis' : 'Pokaż pełny opis';
-			if ( ! open ) {
-				box.closest( '.rl-sec' ).scrollIntoView( { block: 'start' } );
-			}
-		} );
-	} );
-
 	/* 3. Galeria: miniatury przewijają zdjęcia; licznik na telefonie. */
 	$$( '[data-rl-gallery]' ).forEach( function ( g ) {
 		var track = $( '[data-rl-track]', g );

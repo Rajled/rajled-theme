@@ -53,3 +53,30 @@ add_filter( 'rajled/product/benefits', function () {
 		),
 	);
 } );
+
+/*
+ * Zestawy filtrów Adwebs dla list produktów: ID kategorii (lub termu atrybutu) => ID zestawu (WooCommerce → Zestawy filtrów).
+ * Podkategoria bez wpisu dziedziczy zestaw po najbliższym przodku; widoki bez dopasowania (sklep, wyszukiwanie,
+ * „Zastosowanie”) dostają zestaw domyślny. Do uzupełnienia na podstawie obecnej konfiguracji sklepu.
+ */
+add_filter( 'rajled/archive/filter_set', function ( $set, $object ) {
+	$map     = array(
+		// 26706 => 0, // Taśmy LED i Akcesoria
+	);
+	$default = 0; // zestaw ogólny (np. Kategoria, Cena, Marka)
+
+	if ( $object instanceof WP_Term ) {
+		$ids = array_merge( array( $object->term_id ), get_ancestors( $object->term_id, $object->taxonomy ) );
+		foreach ( $ids as $id ) {
+			if ( ! empty( $map[ $id ] ) ) {
+				return (int) $map[ $id ];
+			}
+		}
+	}
+	if ( $default ) {
+		return $default;
+	}
+	// Do czasu uzupełnienia mapy: pierwszy opublikowany zestaw.
+	$first = get_posts( array( 'post_type' => 'adwebs_filter_set', 'post_status' => 'publish', 'numberposts' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ids' ) );
+	return $first ? (int) $first[0] : (int) $set;
+}, 10, 2 );

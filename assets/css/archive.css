@@ -1,0 +1,94 @@
+/* Rajled – lista produktów (makiety „Category” i „CategoryMobile”). Mobile first, od 900 px filtry w lewej kolumnie. */
+
+.rl-archive { padding-bottom: 48px; }
+.rl-archive__head { margin-bottom: 16px; }
+.rl-archive__title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.4px; }
+.rl-archive__intro { max-width: 70ch; margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--rl-text-2); }
+.rl-archive__intro a { color: var(--rl-accent-text); font-weight: 600; }
+
+/* Przyciski kategorii: na telefonie przewijane w poziomie */
+.rl-chips { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+.rl-chips::-webkit-scrollbar { display: none; }
+.rl-chip { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rl-border-strong); border-radius: 999px; background: var(--rl-surface); color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rl-chip:hover { border-color: var(--rl-accent); }
+.rl-chip[aria-current="page"] { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
+
+.rl-archive__layout { display: block; }
+.rl-archive__main { min-width: 0; }
+
+/* Pasek narzędzi */
+.rl-toolbar { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 -16px 12px; padding: 8px 16px; background: var(--rl-bg); }
+.rl-toolbar__filters { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: var(--rl-surface); color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.rl-toolbar__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--rl-accent); color: var(--rl-accent-ink); font-size: 12px; }
+.rl-toolbar__count { grid-column: 1 / -1; grid-row: 2; margin: 4px 0 0; font-size: 13px; color: var(--rl-muted); }
+.rl-toolbar__sort .woocommerce-ordering { margin: 0; float: none; }
+.rl-toolbar__sort select { width: 100%; min-height: 44px; padding: 0 36px 0 12px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: var(--rl-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141a16' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--rl-text); font-size: 14px; font-weight: 600; -webkit-appearance: none; appearance: none; }
+
+/* Filtry: na telefonie panel na cały ekran (otwierany przyciskiem; bez JS – kotwica #rl-filters) */
+.rl-filters { display: none; }
+.rl-filters:target, .rl-filters.is-open { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--rl-surface); }
+.rl-filters__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rl-border); }
+.rl-filters__title { flex: 1; margin: 0; font-size: 18px; font-weight: 700; }
+.rl-filters__clear { font-size: 14px; font-weight: 600; color: var(--rl-accent-text); }
+.rl-filters__close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: var(--rl-bg); color: var(--rl-text); text-decoration: none; font-size: 18px; }
+.rl-filters__body { flex: 1; overflow-y: auto; padding: 8px 16px 16px; }
+.rl-filters__foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rl-border); }
+.rl-filters__apply { width: 100%; }
+.rl-filters__note { font-size: 13px; color: var(--rl-muted); }
+body.rl-no-scroll { overflow: hidden; }
+
+/* Przełącznik „Wysyłka w 48 h” */
+.rl-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 4px 0 8px; color: var(--rl-text); font-size: 15px; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--rl-border); }
+.rl-switch__track { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: var(--rl-border-strong); transition: background .15s; }
+.rl-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .15s; }
+.rl-switch[aria-checked="true"] .rl-switch__track { background: var(--rl-accent); }
+.rl-switch[aria-checked="true"] .rl-switch__track::after { transform: translateX(18px); }
+
+/* Siatka */
+.rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rl-more { margin: 24px 0 0; text-align: center; }
+.rl-more__btn { min-width: 240px; }
+.rl-more__btn.is-loading { opacity: .6; pointer-events: none; }
+
+/* Brak wyników */
+.rl-empty { padding: 32px 20px; background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius); text-align: center; }
+.rl-empty__title { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.rl-empty form { display: flex; gap: 8px; max-width: 420px; margin: 12px auto 0; }
+.rl-empty input[type="search"] { flex: 1; min-height: 44px; padding: 0 12px; border: 1px solid var(--rl-border-strong); border-radius: 12px; }
+.rl-empty button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--rl-accent); color: var(--rl-accent-ink); font-weight: 700; }
+
+/* Treść SEO i FAQ pod listą */
+.rl-seo { max-width: 820px; margin: 48px 0 0; padding: 24px 20px; background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); }
+.rl-seo__text h2 { font-size: 20px; }
+.rl-seo__faq-title { margin: 28px 0 8px; font-size: 20px; font-weight: 700; }
+.rl-seo .rl-prose.is-collapsed::after { background: linear-gradient(rgba(255, 255, 255, 0), var(--rl-surface)); }
+
+@media (min-width: 640px) {
+	.rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Komputer ---------- */
+@media (min-width: 900px) {
+	.rl-archive__title { font-size: 32px; }
+	.rl-chips { flex-wrap: wrap; margin: 16px 0 0; padding: 0; overflow: visible; }
+	.rl-archive__layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start; }
+
+	.rl-filters, .rl-filters:target, .rl-filters.is-open { position: sticky; top: 16px; inset: auto; z-index: auto; display: flex; flex-direction: column; max-height: calc(100vh - 32px); background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); }
+	.rl-filters__head { padding: 18px 20px 10px; border-bottom: 0; }
+	.rl-filters__close, .rl-filters__foot { display: none; }
+	.rl-filters__body { padding: 0 20px 20px; }
+
+	.rl-toolbar { position: static; grid-template-columns: 1fr auto; align-items: center; margin: 0 0 16px; padding: 0; background: none; }
+	.rl-toolbar__filters { display: none; }
+	.rl-toolbar__count { grid-column: 1; grid-row: 1; margin: 0; font-size: 14px; }
+	.rl-toolbar__sort select { width: auto; min-width: 220px; }
+	.rl-seo { padding: 32px; }
+}
+
+@media (min-width: 1200px) {
+	.rl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rl-switch__track, .rl-switch__track::after { transition: none; }
+}
