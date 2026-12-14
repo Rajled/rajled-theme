@@ -246,3 +246,6 @@ a.rl-kit__name { text-decoration: none; }
 	.rl-gallery__track { scroll-behavior: auto; }
 	.rl-sec__chev { transition: none; }
 }
+
+/* Pola dodawane do formularza przez wtyczki (np. wybór magazynu Stock Locations) – w stylu motywu. */
+.rl-buy form.cart select:not(.rl-visually-hidden) { flex: 1 1 100%; width: 100%; min-height: 44px; padding: 0 36px 0 12px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: var(--rl-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141a16' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--rl-text); font-size: 14px; -webkit-appearance: none; appearance: none; }
