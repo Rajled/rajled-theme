@@ -64,8 +64,10 @@ add_filter( 'rajled/archive/filter_set', function ( $set, $object ) {
 	$basic = 126973;
 	$map   = array(
 		26932 => 127462, // PROMOCJE
-		// Nieużywane dotąd zestawy do przypisania: Szynosystemy 127053, Oprawy hermetyczne 127042,
-		// Lampy ścienne i sufitowe 127039, Profile 127037 (np. 26811 => 127037 dla profili aluminiowych).
+		26755 => 127053, // Szynosystemy
+		26688 => 127039, // Lampy LED Ścienne i Sufitowe (w tym Kinkiety)
+		26727 => 127042, // Lampy LED hermetyczne i belki (podkategoria ściennych – ma własny zestaw)
+		26811 => 127037, // Profile Aluminiowe (z kloszami, akcesoriami i meblowymi)
 	);
 
 	if ( is_search() ) {
