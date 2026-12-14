@@ -1,0 +1,85 @@
+<?php
+/**
+ * Nagłówek: pasek informacyjny, logo, „Dobierz światło”, wyszukiwarka, przełącznik wyglądu, konto, koszyk, menu kategorii.
+ */
+defined( 'ABSPATH' ) || exit;
+
+$rl_topbar = (string) rl_option( 'rl_pasek_gorny', '' );
+$rl_dobor  = (string) rl_option( 'rl_link_dobor', '' );
+$rl_logo_l = (int) rl_option( 'rl_logo_jasne', 0 );
+$rl_logo_d = (int) rl_option( 'rl_logo_ciemne', 0 );
+$rl_acc    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+$rl_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' );
+?>
+<?php if ( $rl_topbar ) : ?>
+<div class="rl-topbar"><?php echo esc_html( $rl_topbar ); ?></div>
+<?php endif; ?>
+<header class="rl-header">
+	<div class="rl-header__row rl-wrap">
+		<a class="rl-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			<?php if ( $rl_logo_l ) : ?>
+				<?php echo wp_get_attachment_image( $rl_logo_l, 'full', false, array( 'class' => 'rl-logo__img rl-logo__img--light', 'alt' => '' ) ); ?>
+				<?php echo wp_get_attachment_image( $rl_logo_d ?: $rl_logo_l, 'full', false, array( 'class' => 'rl-logo__img rl-logo__img--dark', 'alt' => '' ) ); ?>
+			<?php elseif ( has_custom_logo() ) : ?>
+				<?php echo wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'full', false, array( 'class' => 'rl-logo__img', 'alt' => '' ) ); ?>
+			<?php else : ?>
+				<span class="rl-logo__text"><?php bloginfo( 'name' ); ?></span>
+			<?php endif; ?>
+		</a>
+
+		<?php if ( $rl_dobor ) : ?>
+			<a class="rl-pill" href="<?php echo esc_url( $rl_dobor ); ?>"><?php esc_html_e( 'Dobierz światło', 'rajled' ); ?></a>
+		<?php endif; ?>
+
+		<div class="rl-search">
+			<?php
+			if ( shortcode_exists( 'fibosearch' ) ) {
+				echo do_shortcode( '[fibosearch]' ); // wyszukiwarka FiboSearch (zostaje w v1)
+			} elseif ( function_exists( 'get_product_search_form' ) ) {
+				get_product_search_form();
+			} else {
+				get_search_form();
+			}
+			?>
+		</div>
+
+		<nav class="rl-utility" aria-label="<?php esc_attr_e( 'Linki pomocnicze', 'rajled' ); ?>">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'utility',
+				'container'      => false,
+				'menu_class'     => 'rl-utility__menu',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			) );
+			?>
+		</nav>
+
+		<div class="rl-header__actions">
+			<?php if ( rl_theme_toggle_enabled() ) : ?>
+				<button type="button" class="rl-iconbtn rl-theme-toggle" data-rl-theme-toggle aria-label="<?php esc_attr_e( 'Zmień wygląd: jasny lub ciemny', 'rajled' ); ?>">
+					<span class="rl-theme-toggle__moon"><?php echo rl_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<span class="rl-theme-toggle__sun"><?php echo rl_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				</button>
+			<?php endif; ?>
+			<a class="rl-iconbtn" href="<?php echo esc_url( $rl_acc ); ?>" aria-label="<?php esc_attr_e( 'Moje konto', 'rajled' ); ?>"><?php echo rl_icon( 'user' ); // phpcs:ignore ?></a>
+			<a class="rl-cartlink" href="<?php echo esc_url( $rl_cart ); ?>">
+				<?php echo rl_icon( 'cart' ); // phpcs:ignore ?>
+				<span class="rl-visually-hidden"><?php esc_html_e( 'Koszyk', 'rajled' ); ?></span>
+				<span class="rl-cart-count"><?php echo (int) rl_cart_count(); ?></span>
+			</a>
+		</div>
+	</div>
+
+	<nav class="rl-catnav rl-wrap" aria-label="<?php esc_attr_e( 'Kategorie', 'rajled' ); ?>">
+		<?php
+		wp_nav_menu( array(
+			'theme_location' => 'primary',
+			'container'      => false,
+			'menu_class'     => 'rl-catnav__menu',
+			'depth'          => 2,
+			'fallback_cb'    => false,
+		) );
+		?>
+	</nav>
+</header>

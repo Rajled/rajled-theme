@@ -1,0 +1,299 @@
+{
+  "key": "group_rl_kategoria",
+  "title": "Kategoria produktów – treść (Rajled)",
+  "fields": [
+    {
+      "key": "field_rl_kategoria_rlh1",
+      "label": "Nagłówek H1",
+      "name": "rl_h1",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "Puste = nazwa kategorii.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_kategoria_rlwstep",
+      "label": "Wprowadzenie nad listą",
+      "name": "rl_wstep",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "1–2 zdania pod nagłówkiem.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 2,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_rl_kategoria_rltresc",
+      "label": "Treść SEO pod listą",
+      "name": "rl_tresc",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "Rozwijana „Czytaj więcej”.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "tabs": "all",
+      "toolbar": "full",
+      "media_upload": 0,
+      "delay": 1
+    },
+    {
+      "key": "field_rl_kategoria_rlfaq",
+      "label": "FAQ – najczęstsze pytania",
+      "name": "rl_faq",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Pytania i odpowiedzi widoczne na stronie; z nich powstaje znacznik FAQPage (tylko z tych pól).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "row",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj pytanie",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_kategoria_rlfaq_pytanie",
+          "label": "Pytanie",
+          "name": "pytanie",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_kategoria_rlfaq"
+        },
+        {
+          "key": "field_rl_kategoria_rlfaq_odpowiedz",
+          "label": "Odpowiedź",
+          "name": "odpowiedz",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 3,
+          "placeholder": "",
+          "new_lines": "",
+          "parent_repeater": "field_rl_kategoria_rlfaq"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_kategoria_rlobraz",
+      "label": "Obraz kafelka kategorii",
+      "name": "rl_obraz",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_kategoria_rlikona",
+      "label": "Ikona (SVG/PNG)",
+      "name": "rl_ikona",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": ""
+    },
+    {
+      "key": "field_rl_kategoria_rlfiltry",
+      "label": "Filtry i ich kolejność",
+      "name": "rl_filtry",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Puste = filtry domyślne dla typu produktu.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj filtr",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_kategoria_rlfiltry_atrybut",
+          "label": "Atrybut (slug)",
+          "name": "atrybut",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "np. pa_barwa-swiatla",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_kategoria_rlfiltry"
+        },
+        {
+          "key": "field_rl_kategoria_rlfiltry_rozwiniety",
+          "label": "Rozwinięty na starcie",
+          "name": "rozwiniety",
+          "aria-label": "",
+          "type": "true_false",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "message": "",
+          "default_value": 1,
+          "ui": 1,
+          "ui_on_text": "",
+          "ui_off_text": "",
+          "parent_repeater": "field_rl_kategoria_rlfiltry"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_kategoria_rlporadniki",
+      "label": "Poradniki w kategorii",
+      "name": "rl_poradniki",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 3.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "post"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 3,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "taxonomy",
+        "operator": "==",
+        "value": "product_cat"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

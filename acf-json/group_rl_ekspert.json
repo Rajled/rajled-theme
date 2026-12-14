@@ -1,0 +1,127 @@
+{
+  "key": "group_rl_ekspert",
+  "title": "Ekspert – biogram (Rajled)",
+  "fields": [
+    {
+      "key": "field_rl_ekspert_rlfunkcja",
+      "label": "Funkcja",
+      "name": "rl_funkcja",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "np. „Doradca oświetleniowy”",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_ekspert_rlkwalifikacje",
+      "label": "Kwalifikacje i doświadczenie",
+      "name": "rl_kwalifikacje",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 4,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_rl_ekspert_rlprofile",
+      "label": "Profile zawodowe",
+      "name": "rl_profile",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Trafiają do schema Person (sameAs).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj profil",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_ekspert_rlprofile_nazwa",
+          "label": "Nazwa",
+          "name": "nazwa",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "np. LinkedIn",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_ekspert_rlprofile"
+        },
+        {
+          "key": "field_rl_ekspert_rlprofile_url",
+          "label": "Adres",
+          "name": "url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_ekspert_rlprofile"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "ekspert"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

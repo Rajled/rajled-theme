@@ -1,0 +1,61 @@
+/* Rajled – zmienne wyglądu (design tokens).
+   Wspólne kolory + dwa warianty nagłówka i hero: jasny / ciemny (atrybut data-theme na <html>). */
+
+:root {
+	/* Akcent marki (jak rajled.eu) – do potwierdzenia */
+	--rl-accent: #39d353;
+	--rl-accent-ink: #0b1f12;          /* tekst na zielonym przycisku */
+	--rl-accent-text: #146c3a;         /* zielony tekst na jasnym tle (kontrast AA) */
+	--rl-accent-soft: #e8f8ee;
+	--rl-warn-soft: #fff4e0;
+	--rl-warn-text: #8a4b00;
+	--rl-danger: #b42318;
+
+	/* Treść (zawsze jasna) */
+	--rl-bg: #f5f6f3;
+	--rl-surface: #ffffff;
+	--rl-text: #141a16;
+	--rl-text-2: #3b463e;
+	--rl-muted: #5b665e;
+	--rl-border: #e4e7e2;
+	--rl-border-strong: #d5dad3;
+
+	/* Typografia – Inter z makiet; nagłówki do decyzji (Inter / Arial Black jak rajled.eu) */
+	--rl-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--rl-font-display: var(--rl-font);
+
+	/* Kształty */
+	--rl-radius-s: 10px;
+	--rl-radius: 16px;
+	--rl-radius-l: 20px;
+	--rl-wrap: 1280px;
+
+	/* Nagłówek i hero – wariant jasny (domyślny) */
+	--rl-top-bg: #141a16;
+	--rl-top-text: #ffffff;
+	--rl-head-bg: #ffffff;
+	--rl-head-text: #141a16;
+	--rl-head-border: #e4e7e2;
+	--rl-head-chip: #f5f6f3;
+	--rl-head-outline: #c9d0ca;
+	--rl-hero-bg: #f5f6f3;
+	--rl-hero-text: #141a16;
+	--rl-hero-sub: #3b463e;
+	--rl-hero-accent: #1a8f3c;
+	--rl-hero-overlay: linear-gradient(90deg, #f5f6f3 0%, rgba(245, 246, 243, .94) 38%, rgba(245, 246, 243, .45) 75%, rgba(245, 246, 243, .1) 100%);
+}
+
+[data-theme="dark"] {
+	--rl-top-bg: #0b0f0b;
+	--rl-top-text: #d7ded8;
+	--rl-head-bg: #101510;
+	--rl-head-text: #ffffff;
+	--rl-head-border: #222a22;
+	--rl-head-chip: #222a22;
+	--rl-head-outline: rgba(255, 255, 255, .6);
+	--rl-hero-bg: #101510;
+	--rl-hero-text: #ffffff;
+	--rl-hero-sub: #e3e8e4;
+	--rl-hero-accent: var(--rl-accent);
+	--rl-hero-overlay: linear-gradient(90deg, #101510 0%, rgba(16, 21, 16, .92) 38%, rgba(16, 21, 16, .35) 75%, rgba(16, 21, 16, .15) 100%);
+}

@@ -1,0 +1,653 @@
+{
+  "key": "group_rl_wpis",
+  "title": "Wpis – struktura (Rajled)",
+  "fields": [
+    {
+      "key": "field_rl_wpis_tab0",
+      "label": "Na górze wpisu",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_wpis_rllead",
+      "label": "Lead (AI overview)",
+      "name": "rl_lead",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "2–3 krótkie akapity: bezpośrednia odpowiedź na pytanie z tytułu.",
+      "required": 1,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 1
+    },
+    {
+      "key": "field_rl_wpis_rlnajwazniejsze",
+      "label": "Najważniejsze w skrócie",
+      "name": "rl_najwazniejsze",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "3–5 wniosków, po jednym zdaniu.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 7,
+      "collapsed": "",
+      "button_label": "Dodaj punkt",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_wpis_rlnajwazniejsze_punkt",
+          "label": "Punkt",
+          "name": "punkt",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 2,
+          "placeholder": "",
+          "new_lines": "",
+          "parent_repeater": "field_rl_wpis_rlnajwazniejsze"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_wpis_rlpodpisokladki",
+      "label": "Podpis okładki",
+      "name": "rl_podpis_okladki",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "Puste = podpis z biblioteki mediów.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_wpis_rlaltokladki",
+      "label": "Tekst alternatywny okładki",
+      "name": "rl_alt_okladki",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "Puste = alt z biblioteki mediów.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_wpis_tab5",
+      "label": "Produkty",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_wpis_rlprodukty",
+      "label": "Produkty z poradnika",
+      "name": "rl_produkty",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Kafelki z ceną i terminem dostawy pod treścią. Max 8.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "product"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 8,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_wpis_rlzestaw",
+      "label": "Kup cały zestaw z poradnika",
+      "name": "rl_zestaw",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Opcjonalnie. Dodanie wszystkiego do koszyka jednym kliknięciem.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 8,
+      "collapsed": "",
+      "button_label": "Dodaj produkt",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_wpis_rlzestaw_produkt",
+          "label": "Produkt",
+          "name": "produkt",
+          "aria-label": "",
+          "type": "post_object",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "post_type": [
+            "product"
+          ],
+          "post_status": [
+            "publish"
+          ],
+          "taxonomy": "",
+          "return_format": "id",
+          "multiple": 0,
+          "allow_null": 1,
+          "ui": 1,
+          "bidirectional": 0,
+          "parent_repeater": "field_rl_wpis_rlzestaw"
+        },
+        {
+          "key": "field_rl_wpis_rlzestaw_ilosc",
+          "label": "Ilość",
+          "name": "ilosc",
+          "aria-label": "",
+          "type": "number",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": 1,
+          "min": 1,
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_wpis_rlzestaw"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_wpis_rlkategoriesklepu",
+      "label": "Kategorie sklepu",
+      "name": "rl_kategorie_sklepu",
+      "aria-label": "",
+      "type": "taxonomy",
+      "instructions": "Linki „Zobacz w sklepie” i blok poradników w kategorii.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "taxonomy": "product_cat",
+      "add_term": 0,
+      "save_terms": 0,
+      "load_terms": 0,
+      "return_format": "id",
+      "field_type": "multi_select",
+      "allow_null": 1,
+      "multiple": 1,
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_wpis_tab9",
+      "label": "Pod treścią",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_wpis_rlfaq",
+      "label": "FAQ – najczęstsze pytania",
+      "name": "rl_faq",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Pytania i odpowiedzi widoczne na stronie; z nich powstaje znacznik FAQPage (tylko z tych pól).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "row",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj pytanie",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_wpis_rlfaq_pytanie",
+          "label": "Pytanie",
+          "name": "pytanie",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_wpis_rlfaq"
+        },
+        {
+          "key": "field_rl_wpis_rlfaq_odpowiedz",
+          "label": "Odpowiedź",
+          "name": "odpowiedz",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 3,
+          "placeholder": "",
+          "new_lines": "",
+          "parent_repeater": "field_rl_wpis_rlfaq"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_wpis_rlcta",
+      "label": "Ramka zachęty (CTA)",
+      "name": "rl_cta",
+      "aria-label": "",
+      "type": "group",
+      "instructions": "Puste = domyślna ramka „Pomóż mi dobrać oświetlenie” z ustawień.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_rl_wpis_rlcta_tytul",
+          "label": "Tytuł",
+          "name": "tytul",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_rl_wpis_rlcta_tekst",
+          "label": "Tekst",
+          "name": "tekst",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "rows": 2,
+          "placeholder": "",
+          "new_lines": ""
+        },
+        {
+          "key": "field_rl_wpis_rlcta_przycisk",
+          "label": "Etykieta przycisku",
+          "name": "przycisk",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_rl_wpis_rlcta_link",
+          "label": "Link",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "key": "field_rl_wpis_rlzrodla",
+      "label": "Źródła i dalsza lektura",
+      "name": "rl_zrodla",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Trafiają do danych strukturalnych (citation).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Dodaj źródło",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_rl_wpis_rlzrodla_tytul",
+          "label": "Opis",
+          "name": "tytul",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_wpis_rlzrodla"
+        },
+        {
+          "key": "field_rl_wpis_rlzrodla_url",
+          "label": "Adres",
+          "name": "url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_wpis_rlzrodla"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_wpis_tab13",
+      "label": "Autor i ustawienia",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_wpis_rlautor",
+      "label": "Autor (ekspert)",
+      "name": "rl_autor",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "Puste = „Zespół Rajled”.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "ekspert"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "return_format": "id",
+      "multiple": 0,
+      "allow_null": 1,
+      "ui": 1,
+      "bidirectional": 0
+    },
+    {
+      "key": "field_rl_wpis_rldataaktualizacji",
+      "label": "Data aktualizacji treści",
+      "name": "rl_data_aktualizacji",
+      "aria-label": "",
+      "type": "date_picker",
+      "instructions": "Wyświetlana jako „Zaktualizowano: …” i w dateModified. Puste = nie pokazujemy.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "display_format": "d.m.Y",
+      "return_format": "Y-m-d",
+      "first_day": 1
+    },
+    {
+      "key": "field_rl_wpis_rlczasczytania",
+      "label": "Czas czytania (min)",
+      "name": "rl_czas_czytania",
+      "aria-label": "",
+      "type": "number",
+      "instructions": "Puste = liczony automatycznie.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "min": 1,
+      "max": 60,
+      "step": "",
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_rl_wpis_rlpowiazane",
+      "label": "Powiązane wpisy („Czytaj dalej”)",
+      "name": "rl_powiazane",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "Max 3. Puste = najnowsze z tej samej kategorii.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "post"
+      ],
+      "post_status": [
+        "publish"
+      ],
+      "taxonomy": "",
+      "filters": [
+        "search",
+        "taxonomy"
+      ],
+      "return_format": "id",
+      "min": "",
+      "max": 3,
+      "elements": [
+        "featured_image"
+      ],
+      "bidirectional": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "post"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}
