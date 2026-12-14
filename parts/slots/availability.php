@@ -11,8 +11,11 @@ if ( ! $rl_d ) {
 	return;
 }
 $rl_status = $rl_d['status'] ?? 'outofstock';
+
+/* Źródła dla JS (przeliczenie przy zmianie ilości na karcie produktu). */
+$rl_js = array_map( fn( $s ) => array( 'qty' => (int) $s['qty'], 'lead' => rl_lead_label( $s['lead'] ), 'key' => $s['lead']['unit'] . $s['lead']['max'] ), $rl_d['sources'] ?? array() );
 ?>
-<div class="rl-avail rl-avail--<?php echo esc_attr( $rl_d['is_split'] ? 'split' : $rl_status ); ?>">
+<div class="rl-avail rl-avail--<?php echo esc_attr( $rl_d['is_split'] ? 'split' : $rl_status ); ?>" data-rl-avail="<?php echo esc_attr( (string) wp_json_encode( array( 'status' => $rl_status, 'sources' => $rl_js ) ) ); ?>" aria-live="polite">
 	<?php if ( 'instock' === $rl_status && empty( $rl_d['is_split'] ) ) : ?>
 		<p class="rl-avail__title"><?php echo esc_html( rl_lead_label( $rl_d['fastest'] ) ); ?></p>
 	<?php elseif ( 'instock' === $rl_status ) : ?>

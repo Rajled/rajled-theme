@@ -159,6 +159,142 @@ class Legacy_Provider implements Provider {
 		return array();
 	}
 
+	public function parameters( \WC_Product $product ): array {
+		$preferred = (array) apply_filters( 'rajled/key_feature_attributes', array() );
+		$attrs     = array_filter( $product->get_attributes(), fn( $a ) => $a instanceof \WC_Product_Attribute && $a->get_visible() );
+
+		// Najpierw atrybuty z listy kluczowych (w jej kolejności), potem pozostałe w kolejności z produktu.
+		uksort( $attrs, function ( $a, $b ) use ( $preferred, $attrs ) {
+			$ia = array_search( $a, $preferred, true );
+			$ib = array_search( $b, $preferred, true );
+			$ia = false === $ia ? 1000 + (int) $attrs[ $a ]->get_position() : $ia;
+			$ib = false === $ib ? 1000 + (int) $attrs[ $b ]->get_position() : $ib;
+			return $ia <=> $ib;
+		} );
+
+		$rows = array();
+		foreach ( $attrs as $key => $attr ) {
+			if ( $attr->is_taxonomy() ) {
+				$values = wc_get_product_terms( $product->get_id(), $attr->get_name(), array( 'fields' => 'names' ) );
+				$label  = wc_attribute_label( $attr->get_name() );
+			} else {
+				$values = $attr->get_options();
+				$label  = $attr->get_name();
+			}
+			$values = array_filter( array_map( 'trim', (array) $values ) );
+			if ( ! $values ) {
+				continue;
+			}
+			$rows[] = array( 'key' => sanitize_key( str_replace( 'pa_', '', (string) $key ) ), 'label' => (string) $label, 'value' => implode( ', ', $values ) );
+		}
+
+		$info  = array();
+		$brand = $this->brand( $product );
+		if ( $brand ) {
+			$info[] = array( 'key' => 'marka', 'label' => __( 'Marka', 'rajled' ), 'value' => $brand );
+		}
+		if ( $product->get_sku() ) {
+			$info[] = array( 'key' => 'sku', 'label' => __( 'Kod produktu', 'rajled' ), 'value' => $product->get_sku() );
+		}
+		if ( method_exists( $product, 'get_global_unique_id' ) && $product->get_global_unique_id() ) {
+			$info[] = array( 'key' => 'ean', 'label' => __( 'EAN', 'rajled' ), 'value' => $product->get_global_unique_id() );
+		}
+		if ( $product->has_weight() ) {
+			$info[] = array( 'key' => 'waga', 'label' => __( 'Waga', 'rajled' ), 'value' => wc_format_weight( $product->get_weight() ) );
+		}
+		if ( $product->has_dimensions() ) {
+			$info[] = array( 'key' => 'wymiary', 'label' => __( 'Wymiary', 'rajled' ), 'value' => wc_format_dimensions( $product->get_dimensions( false ) ) );
+		}
+
+		$groups = array();
+		if ( $rows ) {
+			$groups[] = array( 'title' => __( 'Parametry', 'rajled' ), 'rows' => $rows );
+		}
+		if ( $info ) {
+			$groups[] = array( 'title' => __( 'Produkt', 'rajled' ), 'rows' => $info );
+		}
+		return $groups;
+	}
+
+	public function description( \WC_Product $product ): array {
+		$id       = $product->get_id();
+		$sections = array();
+		$labels   = array(
+			'rl_gdzie'  => __( 'Gdzie się sprawdzi?', 'rajled' ),
+			'rl_uwagi'  => __( 'Na co zwrócić uwagę?', 'rajled' ),
+			'rl_montaz' => __( 'Montaż i podłączenie', 'rajled' ),
+		);
+		foreach ( $labels as $field => $title ) {
+			$html = (string) rl_field( $field, $id );
+			if ( '' !== trim( wp_strip_all_tags( $html ) ) ) {
+				$sections[] = array( 'title' => $title, 'html' => $html );
+			}
+		}
+		$raw = $product->get_description();
+		return array(
+			'lead'     => trim( (string) rl_field( 'rl_lead', $id ) ),
+			'sections' => $sections,
+			'html'     => '' !== trim( $raw ) ? (string) apply_filters( 'the_content', $raw ) : '',
+		);
+	}
+
+	public function documents( \WC_Product $product ): array {
+		$id    = $product->get_id();
+		$files = array();
+		$types = array(
+			'karta'        => __( 'Karta katalogowa', 'rajled' ),
+			'instrukcja'   => __( 'Instrukcja', 'rajled' ),
+			'deklaracja'   => __( 'Deklaracja zgodności', 'rajled' ),
+			'etykieta'     => __( 'Etykieta energetyczna', 'rajled' ),
+			'informacyjna' => __( 'Karta informacyjna produktu', 'rajled' ),
+			'inne'         => __( 'Dokument', 'rajled' ),
+		);
+		foreach ( (array) rl_field( 'rl_dokumenty', $id ) as $row ) {
+			$url = is_array( $row['plik'] ?? null ) ? (string) ( $row['plik']['url'] ?? '' ) : '';
+			$url = $url ?: (string) ( $row['url'] ?? '' );
+			if ( ! $url ) {
+				continue;
+			}
+			$ext     = strtoupper( (string) pathinfo( (string) wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+			$files[] = array(
+				'name' => (string) ( ( $row['nazwa'] ?? '' ) ?: ( $types[ $row['typ'] ?? 'inne' ] ?? $types['inne'] ) ),
+				'type' => $ext ?: __( 'Link', 'rajled' ),
+				'url'  => $url,
+			);
+		}
+		return array(
+			'files' => $files,
+			'eprel' => preg_replace( '/\D+/', '', (string) rl_field( 'rl_eprel', $id ) ),
+			'brand' => $this->brand( $product ),
+		);
+	}
+
+	public function faq( \WC_Product $product ): array {
+		$out = array();
+		foreach ( (array) rl_field( 'rl_faq', $product->get_id() ) as $row ) {
+			$q = trim( (string) ( $row['pytanie'] ?? '' ) );
+			$a = trim( (string) ( $row['odpowiedz'] ?? '' ) );
+			if ( $q && $a ) {
+				$out[] = array( 'q' => $q, 'a' => $a );
+			}
+		}
+		return $out;
+	}
+
+	/** Marka: taksonomia marek WooCommerce, a gdy jej brak – atrybut pa_marka. */
+	protected function brand( \WC_Product $product ): string {
+		$id = $product->get_parent_id() ?: $product->get_id();
+		foreach ( array( 'product_brand', 'pa_marka' ) as $tax ) {
+			if ( taxonomy_exists( $tax ) ) {
+				$names = wp_get_post_terms( $id, $tax, array( 'fields' => 'names' ) );
+				if ( ! is_wp_error( $names ) && $names ) {
+					return (string) $names[0];
+				}
+			}
+		}
+		return '';
+	}
+
 	public function supports( string $feature ): bool {
 		// Monit o kilku paczkach, silnik wysyłek, data dostawy do hurtowni – dopiero z modułem ZARZĄDZANIE.
 		return in_array( $feature, (array) apply_filters( 'rajled/legacy/features', array() ), true );

@@ -20,6 +20,16 @@ function rl_money( float $amount ): string {
 	return number_format( $amount, 2, ',', ' ' ) . ' zł';
 }
 
+/** Polska odmiana liczebnika: rl_plural( 5, 'opinia', 'opinie', 'opinii' ) → „opinii”. */
+function rl_plural( int $n, string $one, string $few, string $many ): string {
+	if ( 1 === $n ) {
+		return $one;
+	}
+	$d = $n % 10;
+	$t = $n % 100;
+	return ( $d >= 2 && $d <= 4 && ( $t < 12 || $t > 14 ) ) ? $few : $many;
+}
+
 /** Część szablonu z przekazaniem zmiennych ($args dostępne w pliku). */
 function rl_part( string $slug, array $args = array() ): void {
 	get_template_part( 'parts/' . $slug, null, $args );

@@ -26,6 +26,7 @@ $rajled_includes = array(
 	'inc/slots/slots.php',
 	'inc/slots/defaults.php',
 	'inc/woocommerce.php',
+	'inc/product.php',
 	'inc/config.php',
 );
 
