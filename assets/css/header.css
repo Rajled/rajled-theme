@@ -6,7 +6,7 @@
 .rl-header__row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 14px; }
 
 .rl-logo { display: inline-flex; align-items: center; color: var(--rl-head-text); text-decoration: none; }
-.rl-logo__text { font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
+.rl-logo__text { font-size: 26px; font-weight: 700; letter-spacing: -.5px; }
 .rl-logo__img { max-height: 44px; width: auto; }
 .rl-logo__img--dark { display: none; }
 [data-theme="dark"] .rl-logo__img--light { display: none; }
