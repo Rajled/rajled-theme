@@ -100,16 +100,19 @@ class Legacy_Provider implements Provider {
 			return array_slice( $out, 0, $limit );
 		}
 
-		// Z atrybutów globalnych (pa_*), w kolejności z filtra; brak dopasowań = pierwsze atrybuty produktu.
+		// Z atrybutów globalnych (pa_*): lista z filtra 'rajled/key_feature_attributes' (inc/config.php); pusta lista = wszystkie widoczne atrybuty.
 		$preferred = (array) apply_filters( 'rajled/key_feature_attributes', array() );
 		$attrs     = array_filter( $product->get_attributes(), fn( $a ) => $a instanceof \WC_Product_Attribute && $a->is_taxonomy() && $a->get_visible() );
 
 		if ( $preferred ) {
-			uksort( $attrs, function ( $a, $b ) use ( $preferred ) {
-				$ia = array_search( $a, $preferred, true );
-				$ib = array_search( $b, $preferred, true );
-				return ( false === $ia ? 999 : $ia ) <=> ( false === $ib ? 999 : $ib );
-			} );
+			// Tylko atrybuty z listy, w jej kolejności.
+			$ordered = array();
+			foreach ( $preferred as $taxonomy ) {
+				if ( isset( $attrs[ $taxonomy ] ) ) {
+					$ordered[ $taxonomy ] = $attrs[ $taxonomy ];
+				}
+			}
+			$attrs = $ordered;
 		}
 
 		foreach ( $attrs as $taxonomy => $attr ) {

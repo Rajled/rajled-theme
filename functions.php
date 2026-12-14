@@ -26,6 +26,7 @@ $rajled_includes = array(
 	'inc/slots/slots.php',
 	'inc/slots/defaults.php',
 	'inc/woocommerce.php',
+	'inc/config.php',
 );
 
 foreach ( $rajled_includes as $rajled_file ) {
