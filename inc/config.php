@@ -55,28 +55,31 @@ add_filter( 'rajled/product/benefits', function () {
 } );
 
 /*
- * Zestawy filtrów Adwebs dla list produktów: ID kategorii (lub termu atrybutu) => ID zestawu (WooCommerce → Zestawy filtrów).
- * Podkategoria bez wpisu dziedziczy zestaw po najbliższym przodku; widoki bez dopasowania (sklep, wyszukiwanie,
- * „Zastosowanie”) dostają zestaw domyślny. Do uzupełnienia na podstawie obecnej konfiguracji sklepu.
+ * Zestawy filtrów Adwebs (WooCommerce → Zestawy filtrów) dla list produktów.
+ * Stan ze starej strony (14.12.2026): prawie wszędzie „Basic” (126973), promocje – „Promocje” (127462).
+ * Zestawy „Wynik wyszukiwania” i „Przeznaczenie” istniały, ale nie były podpięte – teraz są.
+ * Podkategoria bez wpisu w mapie dziedziczy zestaw po najbliższym przodku.
  */
 add_filter( 'rajled/archive/filter_set', function ( $set, $object ) {
-	$map     = array(
-		// 26706 => 0, // Taśmy LED i Akcesoria
+	$basic = 126973;
+	$map   = array(
+		26932 => 127462, // PROMOCJE
+		// Nieużywane dotąd zestawy do przypisania: Szynosystemy 127053, Oprawy hermetyczne 127042,
+		// Lampy ścienne i sufitowe 127039, Profile 127037 (np. 26811 => 127037 dla profili aluminiowych).
 	);
-	$default = 0; // zestaw ogólny (np. Kategoria, Cena, Marka)
 
+	if ( is_search() ) {
+		return 127199; // Wynik wyszukiwania
+	}
 	if ( $object instanceof WP_Term ) {
-		$ids = array_merge( array( $object->term_id ), get_ancestors( $object->term_id, $object->taxonomy ) );
-		foreach ( $ids as $id ) {
+		if ( 'pa_zastosowanie' === $object->taxonomy ) {
+			return 127326; // Przeznaczenie
+		}
+		foreach ( array_merge( array( $object->term_id ), get_ancestors( $object->term_id, $object->taxonomy ) ) as $id ) {
 			if ( ! empty( $map[ $id ] ) ) {
 				return (int) $map[ $id ];
 			}
 		}
 	}
-	if ( $default ) {
-		return $default;
-	}
-	// Do czasu uzupełnienia mapy: pierwszy opublikowany zestaw.
-	$first = get_posts( array( 'post_type' => 'adwebs_filter_set', 'post_status' => 'publish', 'numberposts' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ids' ) );
-	return $first ? (int) $first[0] : (int) $set;
+	return $basic;
 }, 10, 2 );
