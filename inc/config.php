@@ -29,3 +29,27 @@ add_filter( 'rajled/key_feature_attributes', function () {
 		'pa_czujnik-ruchu',
 	);
 } );
+
+/*
+ * Kafelki korzyści na karcie produktu. Teksty do potwierdzenia (zwrot: ustawowo 14 dni – wpisz faktyczny termin sklepu).
+ */
+add_filter( 'rajled/product/benefits', function () {
+	$threshold = rajled_data()->free_shipping_threshold();
+	$phone     = (string) rl_option( 'rl_telefon', '' );
+	return array(
+		array(
+			'title' => __( 'Dostawa', 'rajled' ),
+			/* translators: %s: kwota */
+			'text'  => sprintf( __( 'Paczkomat, kurier · gratis od %s', 'rajled' ), rl_money( $threshold ) ),
+		),
+		array(
+			'title' => __( 'Zwrot 30 dni', 'rajled' ),
+			'text'  => __( 'Bez podawania przyczyny', 'rajled' ),
+		),
+		array(
+			'title' => __( 'Doradca', 'rajled' ),
+			'text'  => $phone ? $phone : __( 'Pomożemy dobrać produkt', 'rajled' ),
+			'url'   => $phone ? 'tel:' . preg_replace( '/[^\d+]/', '', $phone ) : '',
+		),
+	);
+} );

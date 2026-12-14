@@ -10,9 +10,7 @@ add_action( 'after_setup_theme', function () {
 		'thumbnail_image_width' => 600,
 		'single_image_width'    => 1200,
 	) );
-	add_theme_support( 'wc-product-gallery-zoom' );
-	add_theme_support( 'wc-product-gallery-lightbox' );
-	add_theme_support( 'wc-product-gallery-slider' );
+	/* Bez galerii WooCommerce (zoom, lightbox, slider wymagają jQuery) – własna galeria w parts/product/gallery.php. */
 } );
 
 /* Domyślne style WooCommerce na razie zostają (koszyk/checkout standardowe); wyłączymy je etapami. */

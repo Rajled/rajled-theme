@@ -47,7 +47,7 @@ button, input, select, textarea { font: inherit; }
 .rl-footer a { color: #c9d2cb; text-decoration: none; }
 .rl-footer a:hover { color: #ffffff; }
 .rl-footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 40px; }
-.rl-footer__name { margin: 0 0 8px; font-size: 20px; font-weight: 800; color: #ffffff; }
+.rl-footer__name { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #ffffff; }
 .rl-footer__title { margin: 0 0 8px; font-weight: 700; color: #ffffff; }
 .rl-footer ul { margin: 0; padding: 0; list-style: none; line-height: 2; }
 .rl-footer p { margin: 0 0 4px; }

@@ -44,6 +44,34 @@ interface Provider {
 	 */
 	public function recommendations( \WC_Product $product, string $type, int $limit = 4 ): array;
 
+	/**
+	 * Wszystkie parametry w grupach (szuflada „Wszystkie parametry”). Pierwsza grupa zaczyna się od najważniejszych.
+	 *
+	 * @return array<int, array{title:string, rows: array<int, array{key:string,label:string,value:string}>}>
+	 */
+	public function parameters( \WC_Product $product ): array;
+
+	/**
+	 * Opis produktu: lead i sekcje (Gdzie się sprawdzi?, Na co zwrócić uwagę?, Montaż) albo zwykły opis.
+	 *
+	 * @return array{lead:string, sections: array<int, array{title:string, html:string}>, html:string}
+	 */
+	public function description( \WC_Product $product ): array;
+
+	/**
+	 * Dokumenty do pobrania i dane zgodności.
+	 *
+	 * @return array{files: array<int, array{name:string,type:string,url:string}>, eprel:string, brand:string}
+	 */
+	public function documents( \WC_Product $product ): array;
+
+	/**
+	 * Najczęstsze pytania.
+	 *
+	 * @return array<int, array{q:string, a:string}>
+	 */
+	public function faq( \WC_Product $product ): array;
+
 	/** Czy provider obsługuje daną funkcję (np. 'split_delivery_prompt', 'shipping_engine'). */
 	public function supports( string $feature ): bool;
 }
