@@ -1,8 +1,6 @@
 /* Rajled – karta produktu (makiety „Main” i „Mobile”). Mobile first, od 900 px układ komputerowy. */
 
 .rl-product { padding-bottom: 96px; }
-.rl-breadcrumb p { margin: 0 0 16px; font-size: 13px; color: var(--rl-muted); }
-.rl-breadcrumb a { color: var(--rl-muted); }
 
 /* Górna część: galeria + zakup */
 .rl-product__top { display: grid; gap: 20px; }
@@ -29,11 +27,6 @@
 .rl-gallery__thumb img { width: 100%; height: 100%; object-fit: contain; }
 .rl-gallery__tag { position: absolute; left: 2px; right: 2px; bottom: 2px; font-size: 10px; font-weight: 600; background: rgba(255, 255, 255, .9); border-radius: 4px; }
 
-/* Odznaki */
-.rl-badge { align-self: flex-start; display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--rl-accent-soft); color: var(--rl-accent-text); }
-.rl-badge--warn { background: var(--rl-warn-soft); color: var(--rl-warn-text); }
-.rl-badge--off { background: #f1f2ef; color: var(--rl-muted); }
-.rl-badge--sale { background: var(--rl-danger); color: #fff; }
 
 /* Ramka zakupu */
 .rl-buy { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius); }
@@ -105,18 +98,6 @@
 .rl-sec__body { padding: 0 18px 20px; }
 .rl-sec__intro { margin: 0 0 12px; font-size: 13px; color: var(--rl-muted); }
 
-/* Opis */
-.rl-prose { position: relative; max-width: 80ch; font-size: 15px; line-height: 1.65; color: #2a332d; }
-.rl-prose > :first-child { margin-top: 0; }
-.rl-prose h2, .rl-prose h3 { margin: 18px 0 6px; font-size: 16px; }
-.rl-prose__lead { font-weight: 600; }
-.rl-prose img { border-radius: 12px; }
-.rl-prose table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.rl-prose td, .rl-prose th { padding: 6px 8px; border-bottom: 1px solid #eef0ec; text-align: left; }
-.rl-prose.is-collapsed { max-height: 230px; overflow: hidden; }
-.rl-prose.is-collapsed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
-.rl-btn--ghost { min-height: 44px; margin-top: 14px; padding: 0 18px; border: 1px solid var(--rl-border-strong); border-radius: 999px; background: none; color: var(--rl-text); font-size: 14px; font-weight: 600; }
-.rl-btn--dark { min-height: 44px; margin-top: 16px; padding: 0 20px; border-radius: 999px; background: var(--rl-text); color: #fff; font-size: 14px; font-weight: 600; }
 
 /* Parametry */
 .rl-params { display: grid; grid-template-columns: 1fr; column-gap: 24px; margin: 0; }
@@ -167,28 +148,10 @@ a.rl-kit__name { text-decoration: none; }
 .rl-sec .commentlist { margin: 0; padding: 0; list-style: none; }
 .rl-sec .commentlist li { padding: 12px 0; border-bottom: 1px solid #eef0ec; }
 
-/* FAQ */
-.rl-faq__item { padding: 14px 0; border-bottom: 1px solid #eef0ec; }
-.rl-faq__item:last-child { border-bottom: 0; }
-.rl-faq__item summary { font-size: 15px; font-weight: 600; cursor: pointer; }
-.rl-faq__a { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--rl-text-2); }
-.rl-faq__a p { margin: 0 0 8px; }
 
 /* Podobne produkty + kafelek produktu */
 .rl-similar { margin-top: 32px; }
 .rl-similar__title { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
-.rl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.rl-cards--scroll { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
-.rl-cards--scroll > li { flex: 0 0 62%; scroll-snap-align: start; }
-.rl-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px; background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius); color: var(--rl-text); text-decoration: none; }
-.rl-card:hover { border-color: var(--rl-accent); }
-.rl-card__img { display: block; aspect-ratio: 1 / 1; }
-.rl-card__img img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
-.rl-card__name { font-size: 14px; font-weight: 600; line-height: 1.35; }
-.rl-card__spec { font-size: 12px; color: var(--rl-muted); }
-.rl-card__price { margin-top: auto; font-size: 16px; font-weight: 700; }
-.rl-card__price del { font-size: 13px; font-weight: 500; color: var(--rl-muted); }
-.rl-card__price ins { text-decoration: none; color: var(--rl-danger); }
 
 /* Pasek zakupu (telefon) */
 .rl-stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
@@ -238,7 +201,6 @@ a.rl-kit__name { text-decoration: none; }
 	.rl-similar { margin-top: 40px; }
 	.rl-similar__title { font-size: 22px; }
 	.rl-cards--scroll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; overflow: visible; }
-	.rl-card { padding: 14px; }
 	.rl-stickybuy { display: none; }
 }
 

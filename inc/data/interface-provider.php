@@ -72,6 +72,13 @@ interface Provider {
 	 */
 	public function faq( \WC_Product $product ): array;
 
+	/**
+	 * Warunek zapytania WP_Query dla filtra „Wysyłka w 48 h” (pusta tablica = filtr niedostępny).
+	 *
+	 * @return array meta_query
+	 */
+	public function fast_shipping_meta_query(): array;
+
 	/** Czy provider obsługuje daną funkcję (np. 'split_delivery_prompt', 'shipping_engine'). */
 	public function supports( string $feature ): bool;
 }

@@ -53,3 +53,33 @@ add_filter( 'rajled/product/benefits', function () {
 		),
 	);
 } );
+
+/*
+ * Zestawy filtrów Adwebs (WooCommerce → Zestawy filtrów) dla list produktów.
+ * Stan ze starej strony (14.12.2026): prawie wszędzie „Basic” (126973), promocje – „Promocje” (127462).
+ * Zestawy „Wynik wyszukiwania” i „Przeznaczenie” istniały, ale nie były podpięte – teraz są.
+ * Podkategoria bez wpisu w mapie dziedziczy zestaw po najbliższym przodku.
+ */
+add_filter( 'rajled/archive/filter_set', function ( $set, $object ) {
+	$basic = 126973;
+	$map   = array(
+		26932 => 127462, // PROMOCJE
+		// Nieużywane dotąd zestawy do przypisania: Szynosystemy 127053, Oprawy hermetyczne 127042,
+		// Lampy ścienne i sufitowe 127039, Profile 127037 (np. 26811 => 127037 dla profili aluminiowych).
+	);
+
+	if ( is_search() ) {
+		return 127199; // Wynik wyszukiwania
+	}
+	if ( $object instanceof WP_Term ) {
+		if ( 'pa_zastosowanie' === $object->taxonomy ) {
+			return 127326; // Przeznaczenie
+		}
+		foreach ( array_merge( array( $object->term_id ), get_ancestors( $object->term_id, $object->taxonomy ) ) as $id ) {
+			if ( ! empty( $map[ $id ] ) ) {
+				return (int) $map[ $id ];
+			}
+		}
+	}
+	return $basic;
+}, 10, 2 );

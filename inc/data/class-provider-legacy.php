@@ -295,6 +295,16 @@ class Legacy_Provider implements Provider {
 		return '';
 	}
 
+	public function fast_shipping_meta_query(): array {
+		$query = array( 'relation' => 'OR' );
+		foreach ( $this->locations() as $loc_id => $loc ) {
+			if ( 'h' === ( $loc['lead']['unit'] ?? '' ) ) {
+				$query[] = array( 'key' => '_stock_at_' . (int) $loc_id, 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC' );
+			}
+		}
+		return count( $query ) > 1 ? $query : array();
+	}
+
 	public function supports( string $feature ): bool {
 		// Monit o kilku paczkach, silnik wysyłek, data dostawy do hurtowni – dopiero z modułem ZARZĄDZANIE.
 		return in_array( $feature, (array) apply_filters( 'rajled/legacy/features', array() ), true );
