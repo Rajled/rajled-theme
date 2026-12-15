@@ -48,6 +48,27 @@
 		} );
 	}
 
+	/*
+	 * Przycisk ustawień zgód WPConsent (w shadow DOM wtyczki) w prawym dolnym rogu, w wysokości pasków zakupu.
+	 * Paski zakupu na telefonie zostawiają po prawej miejsce na ten przycisk (cart.css, product.css).
+	 */
+	var consentTries = 0;
+	( function placeConsent() {
+		var host = document.getElementById( 'wpconsent-container' );
+		if ( host && host.shadowRoot ) {
+			if ( ! host.shadowRoot.getElementById( 'rl-consent-pos' ) ) {
+				var css = document.createElement( 'style' );
+				css.id = 'rl-consent-pos';
+				css.textContent = '#wpconsent-consent-floating{left:auto!important;right:16px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}';
+				host.shadowRoot.appendChild( css );
+			}
+			return;
+		}
+		if ( consentTries++ < 20 ) {
+			setTimeout( placeConsent, 500 );
+		}
+	} )();
+
 	/* Zwijana treść (długi opis produktu, treść SEO listy): data-rl-collapse + przycisk data-rl-collapse-toggle. */
 	Array.prototype.forEach.call( document.querySelectorAll( '[data-rl-collapse]' ), function ( box ) {
 		var btn = box.parentNode.querySelector( '[data-rl-collapse-toggle]' );

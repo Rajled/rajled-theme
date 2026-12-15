@@ -154,7 +154,7 @@ a.rl-kit__name { text-decoration: none; }
 .rl-similar__title { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
 
 /* Pasek zakupu (telefon) */
-.rl-stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
+.rl-stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 76px calc(10px + env(safe-area-inset-bottom)) 16px; /* z prawej miejsce na przycisk zgód */ background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
 .rl-stickybuy[hidden] { display: none; }
 .rl-stickybuy__price { font-size: 18px; font-weight: 700; }
 .rl-stickybuy__price del { display: none; }
