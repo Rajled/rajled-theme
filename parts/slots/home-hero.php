@@ -86,7 +86,7 @@ if ( 'campaign' === $rl_main['type'] ) {
 								<span class="rl-promo-card__img">
 									<?php $rl_thumb = $rl_card['thumb'] ?: $rl_card['image']; // własna miniatura albo środek zdjęcia kampanii ?>
 									<?php if ( $rl_thumb ) : ?>
-										<?php echo wp_get_attachment_image( $rl_thumb, $rl_card['thumb'] ? 'thumbnail' : 'medium', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '96px' ) ); ?>
+										<?php echo wp_get_attachment_image( $rl_thumb, 'medium', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '96px' ) ); ?>
 									<?php endif; ?>
 								</span>
 								<span class="rl-promo-card__body">
