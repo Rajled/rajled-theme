@@ -125,3 +125,9 @@
 	.rl-co .rl-field--short { grid-column: 1; }
 	.rl-co #billing_city_field { grid-column: 2; }
 }
+
+/* Błędy po „Kupuję i płacę” – WooCommerce wstawia je na początku formularza: pełna szerokość nad kolumnami. */
+.rl-co > .woocommerce-NoticeGroup { grid-column: 1 / -1; }
+.rl-co .woocommerce-NoticeGroup .woocommerce-error { margin: 0 0 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
+.rl-co .woocommerce-NoticeGroup .woocommerce-error a { color: var(--rl-danger); text-decoration: underline; }
+.rl-co .checkout-inline-error-message { margin: 4px 0 0; font-size: 12px; color: var(--rl-danger); }
