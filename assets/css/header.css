@@ -67,6 +67,8 @@
 	.rl-menu__links a, .rl-menu__account { display: flex; align-items: center; min-height: 44px; color: var(--rl-text); font-size: 15px; text-decoration: none; }
 	.rl-js.rl-menu-open .rl-menu__backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(20, 26, 22, .45); }
 	.rl-js.rl-menu-open body { overflow: hidden; }
+	/* Wyszukiwarka (FiboSearch) ma własne warstwy nad nagłówkiem – przy otwartym menu wyłączona, żeby nie łapała kliknięć. */
+	.rl-js.rl-menu-open .rl-search { visibility: hidden; pointer-events: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

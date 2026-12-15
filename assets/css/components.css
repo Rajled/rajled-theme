@@ -65,7 +65,8 @@
 .rl-woo .woocommerce-info { background: #eef3f8; }
 .rl-woo .woocommerce-error li { margin: 0; }
 .rl-woo .woocommerce-message::before, .rl-woo .woocommerce-error::before, .rl-woo .woocommerce-info::before { content: none; }
-.rl-woo .woocommerce-message .button, .rl-woo .woocommerce-info .button { order: 2; float: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--rl-border-strong); border-radius: 10px; background: var(--rl-surface); color: var(--rl-text); font-size: 13px; font-weight: 600; }
+.woocommerce .rl-woo .woocommerce-message .button, .woocommerce .rl-woo .woocommerce-info .button,
+.rl-woo .woocommerce-message .button, .rl-woo .woocommerce-info .button { order: 2; float: none; display: inline-flex; align-items: center; justify-content: center; height: auto; min-height: 44px; margin: 0; padding: 8px 16px; border: 1px solid var(--rl-border-strong); border-radius: 10px; background: var(--rl-surface); color: var(--rl-text); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
 .woocommerce-cart .rl-woo .woocommerce-message .button.wc-forward { display: none; } /* „Zobacz koszyk” na stronie koszyka */
 
 /* Pasek darmowej dostawy Flexible Shipping – motyw ma własny (slot cart.shipping_progress). */
