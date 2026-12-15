@@ -164,6 +164,34 @@ add_action( 'woocommerce_admin_order_data_after_shipping_address', function ( $o
 	echo '</div>';
 } );
 
+/* Strona „Dziękujemy”: własne podsumowanie zamiast tabeli szczegółów WooCommerce (pozostałe akcje zostają – np. Trusted Shops, analityka). */
+add_action( 'wp', function () {
+	if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+		remove_action( 'woocommerce_thankyou', 'woocommerce_order_details_table', 10 );
+	}
+} );
+
+/** Paczki zapisane w zamówieniu (przy składaniu). Starsze zamówienia: jedna lista bez podziału. */
+function rl_order_parcels( WC_Order $order ): array {
+	$parcels = json_decode( (string) $order->get_meta( '_rl_parcels' ), true );
+	if ( is_array( $parcels ) && $parcels ) {
+		return $parcels;
+	}
+	$items = array();
+	foreach ( $order->get_items() as $item ) {
+		$items[] = array( 'name' => $item->get_name(), 'qty' => (int) $item->get_quantity() );
+	}
+	return array( array( 'no' => 1, 'source' => '', 'lead' => '', 'items' => $items ) );
+}
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+		wp_enqueue_style( 'rajled-thankyou', RAJLED_URI . '/assets/css/thankyou.css', array( 'rajled-components' ), rl_asset_ver( 'assets/css/thankyou.css' ) );
+		wp_dequeue_style( 'woocommerce-layout' );
+		wp_dequeue_style( 'woocommerce-smallscreen' );
+	}
+}, 20 );
+
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_wc_endpoint_url( 'order-received' ) ) {
 		return;
