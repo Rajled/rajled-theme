@@ -18,7 +18,7 @@ if ( is_wp_error( $rl_terms ) || ! $rl_terms ) {
 	<ul class="rl-cats">
 		<?php foreach ( $rl_terms as $rl_t ) : ?>
 			<?php
-			$rl_img  = (int) rl_field( 'rl_obraz', 'product_cat_' . $rl_t->term_id ) ?: (int) get_term_meta( $rl_t->term_id, 'thumbnail_id', true );
+			$rl_img  = (int) rl_field( 'rl_obraz', 'product_cat_' . $rl_t->term_id ) ?: (int) get_term_meta( $rl_t->term_id, 'thumbnail_id', true ) ?: rl_category_fallback_image( $rl_t );
 			$rl_link = get_term_link( $rl_t );
 			if ( is_wp_error( $rl_link ) ) {
 				continue;

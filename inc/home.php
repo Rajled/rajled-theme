@@ -23,7 +23,7 @@ function rl_home_slogans(): array {
 		array( 'ikona' => 'wysylka', 'tytul' => __( 'Wysyłka z Polski w 48 h', 'rajled' ), 'podpis' => __( 'termin przy każdym produkcie', 'rajled' ), 'link' => '', 'logo' => 0 ),
 		array( 'ikona' => 'doradztwo', 'tytul' => __( 'Doradztwo projektowe', 'rajled' ), 'podpis' => __( 'dla domu i inwestycji', 'rajled' ), 'link' => (string) rl_option( 'rl_link_dobor', '' ), 'logo' => 0 ),
 		/* translators: %s: kwota */
-		array( 'ikona' => 'dostawa', 'tytul' => sprintf( __( 'Darmowa dostawa od %s', 'rajled' ), rl_money( $threshold ) ), 'podpis' => __( 'wszystkie paczki gratis', 'rajled' ), 'link' => '', 'logo' => 0 ),
+		array( 'ikona' => 'dostawa', 'tytul' => sprintf( __( 'Darmowa dostawa od %s', 'rajled' ), rl_money_short( (float) $threshold ) ), 'podpis' => __( 'wszystkie paczki gratis', 'rajled' ), 'link' => '', 'logo' => 0 ),
 		array( 'ikona' => 'ochrona', 'tytul' => __( 'Ochrona kupujących', 'rajled' ), 'podpis' => __( 'towar albo zwrot pieniędzy – Trusted Shops', 'rajled' ), 'link' => (string) rl_option( 'rl_ts_link', '' ), 'logo' => (int) rl_option( 'rl_ts_logo', 0 ) ),
 	);
 }
@@ -68,6 +68,23 @@ function rl_home_product_tabs(): array {
 		}
 	}
 	return $out;
+}
+
+/** Zdjęcie kategorii bez obrazka: zdjęcie najczęściej kupowanego produktu z tej kategorii (pamięć: 1 dzień). */
+function rl_category_fallback_image( WP_Term $term ): int {
+	$key = 'rl_cat_img_' . $term->term_id;
+	$img = get_transient( $key );
+	if ( false === $img ) {
+		$ids = wc_get_products( array( 'category' => array( $term->slug ), 'limit' => 1, 'orderby' => 'popularity', 'status' => 'publish', 'visibility' => 'visible', 'return' => 'ids' ) );
+		$img = $ids ? (int) get_post_thumbnail_id( (int) $ids[0] ) : 0;
+		set_transient( $key, $img, DAY_IN_SECONDS );
+	}
+	return (int) $img;
+}
+
+/** Kwota bez groszy, gdy są zerowe („500 zł”, a nie „500,00 zł”) – do haseł i nagłówków. */
+function rl_money_short( float $amount ): string {
+	return ( floor( $amount ) === $amount ) ? number_format_i18n( $amount ) . ' zł' : rl_money( $amount );
 }
 
 /* Zmiana produktów / zamówienia – świeże listy na stronie głównej. */
