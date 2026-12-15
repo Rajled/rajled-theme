@@ -16,6 +16,11 @@ $rl_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url
 <?php endif; ?>
 <header class="rl-header">
 	<div class="rl-header__row rl-wrap">
+		<button type="button" class="rl-iconbtn rl-menubtn" aria-expanded="false" aria-controls="rl-menu" data-rl-menu-toggle>
+			<?php echo rl_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<span class="rl-visually-hidden"><?php esc_html_e( 'Menu', 'rajled' ); ?></span>
+		</button>
+
 		<a class="rl-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			<?php if ( $rl_logo_l ) : ?>
 				<?php echo wp_get_attachment_image( $rl_logo_l, 'full', false, array( 'class' => 'rl-logo__img rl-logo__img--light', 'alt' => '' ) ); ?>
@@ -71,15 +76,38 @@ $rl_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url
 		</div>
 	</div>
 
-	<nav class="rl-catnav rl-wrap" aria-label="<?php esc_attr_e( 'Kategorie', 'rajled' ); ?>">
-		<?php
-		wp_nav_menu( array(
-			'theme_location' => 'primary',
-			'container'      => false,
-			'menu_class'     => 'rl-catnav__menu',
-			'depth'          => 2,
-			'fallback_cb'    => false,
-		) );
-		?>
-	</nav>
+	<?php /* Na komputerze: pasek kategorii. Na telefonie: panel z lewej (przycisk „Menu”); bez JS – przewijany pasek. */ ?>
+	<div class="rl-menu" id="rl-menu" data-rl-menu>
+		<div class="rl-menu__head">
+			<p class="rl-menu__title"><?php esc_html_e( 'Menu', 'rajled' ); ?></p>
+			<button type="button" class="rl-iconbtn rl-menu__close" data-rl-menu-close aria-label="<?php esc_attr_e( 'Zamknij menu', 'rajled' ); ?>"><?php echo rl_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+		</div>
+		<nav class="rl-catnav rl-wrap" aria-label="<?php esc_attr_e( 'Kategorie', 'rajled' ); ?>">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => 'rl-catnav__menu',
+				'depth'          => 2,
+				'fallback_cb'    => false,
+			) );
+			?>
+		</nav>
+		<div class="rl-menu__extra">
+			<?php if ( $rl_dobor ) : ?>
+				<a class="rl-pill rl-menu__dobor" href="<?php echo esc_url( $rl_dobor ); ?>"><?php esc_html_e( 'Dobierz światło', 'rajled' ); ?></a>
+			<?php endif; ?>
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'utility',
+				'container'      => false,
+				'menu_class'     => 'rl-menu__links',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			) );
+			?>
+			<a class="rl-menu__account" href="<?php echo esc_url( $rl_acc ); ?>"><?php esc_html_e( 'Moje konto', 'rajled' ); ?></a>
+		</div>
+	</div>
+	<div class="rl-menu__backdrop" data-rl-menu-close hidden></div>
 </header>

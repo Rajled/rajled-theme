@@ -38,9 +38,39 @@
 .rl-catnav__menu a { color: var(--rl-head-text); text-decoration: none; }
 .rl-catnav__menu .sub-menu { display: none; }
 
-@media (max-width: 760px) {
+/* Panel menu: na komputerze tylko pasek kategorii (nagłówek i dodatki panelu ukryte). */
+.rl-menubtn, .rl-menu__head, .rl-menu__extra, .rl-menu__backdrop { display: none; }
+
+@media (max-width: 899px) {
 	.rl-header__row { gap: 10px; }
 	.rl-pill, .rl-utility { display: none; }
 	.rl-search { order: 10; flex-basis: 100%; }
+	.rl-logo { margin-right: auto; }
 	.rl-catnav__menu { flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-bottom: 4px; }
+
+	/* Z JavaScriptem: przycisk „Menu” i panel z lewej. */
+	.rl-js .rl-menubtn { display: inline-flex; order: -1; }
+	.rl-js .rl-menu { position: fixed; inset: 0 auto 0 0; z-index: 60; display: flex; flex-direction: column; width: min(360px, 88vw); background: var(--rl-surface); color: var(--rl-text); box-shadow: 8px 0 32px rgba(0, 0, 0, .18); transform: translateX(-102%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; overflow-y: auto; }
+	.rl-js.rl-menu-open .rl-menu { transform: none; visibility: visible; transition: transform .2s ease; }
+	.rl-js .rl-menu__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--rl-border); }
+	.rl-menu__title { margin: 0; font-size: 18px; font-weight: 700; }
+	.rl-js .rl-menu__close { color: var(--rl-text); border-color: var(--rl-border); }
+	.rl-js .rl-menu .rl-catnav { width: 100%; max-width: none; margin: 0; padding: 8px 0; }
+	.rl-js .rl-catnav__menu { flex-direction: column; flex-wrap: nowrap; gap: 0; overflow: visible; font-size: 16px; }
+	.rl-js .rl-catnav__menu > li { border-bottom: 1px solid #eef0ec; }
+	.rl-js .rl-catnav__menu a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; color: var(--rl-text); }
+	.rl-js .rl-catnav__menu .sub-menu { display: block; margin: 0; padding: 0 0 8px 16px; list-style: none; font-size: 15px; font-weight: 500; }
+	.rl-js .rl-catnav__menu .sub-menu a { min-height: 44px; }
+	.rl-js .rl-menu__extra { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
+	.rl-menu__dobor { align-self: flex-start; margin-bottom: 8px; }
+	.rl-menu__links { margin: 0; padding: 0; list-style: none; }
+	.rl-menu__links a, .rl-menu__account { display: flex; align-items: center; min-height: 44px; color: var(--rl-text); font-size: 15px; text-decoration: none; }
+	.rl-js.rl-menu-open .rl-menu__backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(20, 26, 22, .45); }
+	.rl-js.rl-menu-open body { overflow: hidden; }
+	/* Wyszukiwarka (FiboSearch) ma własne warstwy nad nagłówkiem – przy otwartym menu wyłączona, żeby nie łapała kliknięć. */
+	.rl-js.rl-menu-open .rl-search { visibility: hidden; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rl-menu { transition: none !important; }
 }

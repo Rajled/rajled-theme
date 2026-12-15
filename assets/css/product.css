@@ -154,17 +154,13 @@ a.rl-kit__name { text-decoration: none; }
 .rl-similar__title { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
 
 /* Pasek zakupu (telefon) */
-.rl-stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
+.rl-stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 76px calc(10px + env(safe-area-inset-bottom)) 16px; /* z prawej miejsce na przycisk zgód */ background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
 .rl-stickybuy[hidden] { display: none; }
 .rl-stickybuy__price { font-size: 18px; font-weight: 700; }
 .rl-stickybuy__price del { display: none; }
 .rl-stickybuy__price ins { text-decoration: none; }
 .rl-stickybuy__btn { flex: 1; }
 
-/* Komunikaty WooCommerce */
-.rl-woo .woocommerce-message, .rl-woo .woocommerce-error, .rl-woo .woocommerce-info { margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--rl-accent-soft); list-style: none; }
-.rl-woo .woocommerce-error { background: #fdecea; }
-.rl-woo .woocommerce-message::before, .rl-woo .woocommerce-error::before, .rl-woo .woocommerce-info::before { content: none; }
 
 /* ---------- Komputer ---------- */
 @media (min-width: 640px) {
