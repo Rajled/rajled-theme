@@ -14,14 +14,17 @@ if ( $rl_t <= 0 ) {
 $rl_left = max( 0, $rl_t - $rl_sum );
 $rl_pct  = min( 100, (int) round( $rl_sum / $rl_t * 100 ) );
 ?>
-<div class="rl-freeship">
+<div class="rl-freeship<?php echo $rl_left > 0 ? '' : ' is-done'; ?>">
 	<p class="rl-freeship__text">
 		<?php
 		if ( $rl_left > 0 ) {
-			/* translators: %s: kwota */
-			echo esc_html( sprintf( __( 'Do darmowej dostawy brakuje %s', 'rajled' ), rl_money( $rl_left ) ) );
+			printf(
+				/* translators: %s: kwota */
+				esc_html__( 'Do darmowej dostawy brakuje %s', 'rajled' ),
+				'<strong>' . esc_html( rl_money( $rl_left ) ) . '</strong>'
+			);
 		} else {
-			esc_html_e( 'Masz darmową dostawę', 'rajled' );
+			echo '<strong>' . esc_html__( 'Masz darmową dostawę', 'rajled' ) . '</strong>';
 		}
 		?>
 	</p>

@@ -79,7 +79,8 @@
 
 .woocommerce .rl-co table.shop_table.rl-co-review, .rl-co-review { width: 100%; margin: 8px 0 0; border: 0; border-radius: 0; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
 .rl-co-review td:last-child, .rl-co-review th + td { width: 116px; }
-.rl-co-review .order-total td { white-space: normal; overflow-wrap: anywhere; }
+.woocommerce .rl-co table.shop_table.rl-co-review .order-total td, .rl-co-review .order-total td { white-space: normal; overflow-wrap: anywhere; }
+.rl-co-review .order-total td small, .rl-co-review .order-total .includes_tax { display: block; margin-top: 2px; white-space: normal; font-size: 11px; line-height: 1.3; }
 .woocommerce .rl-co table.shop_table.rl-co-review td, .woocommerce .rl-co table.shop_table.rl-co-review th { padding: 8px 0; border-top: 1px solid #eef0ec; }
 .rl-co-review td, .rl-co-review th { padding: 8px 0; border: 0; border-top: 1px solid #eef0ec; text-align: left; vertical-align: top; font-weight: 400; background: none; }
 .rl-co-review td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }

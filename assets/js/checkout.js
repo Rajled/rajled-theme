@@ -155,3 +155,34 @@
 		}
 	}
 } )();
+
+/*
+ * Zabezpieczenie przeliczania zamówienia (skrypt WooCommerce, jQuery): jeśli podsumowanie zostanie zablokowane
+ * dłużej niż 8 s (np. przerwane zapytanie przy szybkim klikaniu), odblokuj je i przelicz jeszcze raz – raz.
+ */
+( function ( $ ) {
+	'use strict';
+	if ( ! $ ) {
+		return;
+	}
+	var timer = 0;
+	var retried = false;
+	var areas = '.woocommerce-checkout-payment, .woocommerce-checkout-review-order-table';
+	$( document.body ).on( 'update_checkout', function () {
+		clearTimeout( timer );
+		timer = setTimeout( function () {
+			if ( ! document.querySelector( '.woocommerce-checkout-review-order-table .blockUI, .woocommerce-checkout-payment .blockUI' ) ) {
+				return;
+			}
+			$( areas ).unblock();
+			if ( ! retried ) {
+				retried = true;
+				$( document.body ).trigger( 'update_checkout' );
+			}
+		}, 8000 );
+	} );
+	$( document.body ).on( 'updated_checkout', function () {
+		clearTimeout( timer );
+		retried = false;
+	} );
+} )( window.jQuery );
