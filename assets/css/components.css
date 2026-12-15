@@ -60,7 +60,9 @@
 
 /* Komunikaty WooCommerce (wszystkie strony sklepu) */
 .rl-woo .woocommerce-message, .rl-woo .woocommerce-error, .rl-woo .woocommerce-info,
-.rl-woo .wc-block-components-notice-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--rl-accent-soft); color: var(--rl-text); font-size: 14px; list-style: none; }
+.rl-woo .wc-block-components-notice-banner { display: block; gap: 8px 16px; margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--rl-accent-soft); color: var(--rl-text); font-size: 14px; list-style: none; }
+.rl-woo .woocommerce-message:has(.button), .rl-woo .woocommerce-info:has(.button) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.rl-woo .woocommerce-info a:not(.button), .rl-woo .woocommerce-message a:not(.button) { color: var(--rl-accent-text); font-weight: 600; }
 .rl-woo .woocommerce-error { background: #fdecea; }
 .rl-woo .woocommerce-info { background: #eef3f8; }
 .rl-woo .woocommerce-error li { margin: 0; }
@@ -72,7 +74,24 @@
 /* Pasek darmowej dostawy Flexible Shipping – motyw ma własny (slot cart.shipping_progress). */
 .woocommerce-info:has(.fs-free-shipping-notice-and-button-wrapper) { display: none !important; }
 
+/* Pasek z sumą i przyciskiem na dole ekranu (koszyk, zamówienie – telefon) */
+.rl-cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 76px calc(10px + env(safe-area-inset-bottom)) 16px; /* z prawej miejsce na przycisk zgód */ background: var(--rl-surface); border-top: 1px solid var(--rl-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
+.rl-cartbar__total { display: flex; flex-direction: column; font-size: 12px; color: var(--rl-muted); }
+.rl-cartbar__total strong { font-size: 18px; color: var(--rl-text); }
+.rl-cartbar__btn { flex: 1; }
+
+/* Kroki zamówienia (koszyk, dostawa i płatność, podsumowanie) */
+.rl-steps { display: flex; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: none; font-size: 13px; }
+.rl-steps__item { display: flex; align-items: center; gap: 6px; color: var(--rl-muted); }
+.rl-steps__item + .rl-steps__item::before { content: ""; width: 16px; height: 1px; background: var(--rl-border-strong); }
+.rl-steps__no { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--rl-border-strong); font-weight: 700; font-size: 12px; }
+.rl-steps__item.is-current { color: var(--rl-text); font-weight: 700; }
+.rl-steps__item.is-current .rl-steps__no { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
+.rl-steps__item.is-done .rl-steps__no { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.rl-steps__item:not(.is-current) .rl-steps__label { display: none; }
+
 @media (min-width: 640px) {
+	.rl-steps__item:not(.is-current) .rl-steps__label { display: inline; }
 	.rl-cards { gap: 16px; }
 	.rl-card { padding: 14px; }
 }
