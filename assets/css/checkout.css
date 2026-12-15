@@ -77,7 +77,9 @@
 .rl-co-parcels__edit { margin: 8px 0 12px; font-size: 13px; }
 .rl-co-parcels__edit a { color: var(--rl-accent-text); font-weight: 600; }
 
-.rl-co-review { width: 100%; margin: 8px 0 0; border: 0; border-collapse: collapse; font-size: 14px; }
+.woocommerce .rl-co table.shop_table.rl-co-review, .rl-co-review { width: 100%; margin: 8px 0 0; border: 0; border-radius: 0; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.rl-co-review td:last-child, .rl-co-review th + td { width: 96px; }
+.woocommerce .rl-co table.shop_table.rl-co-review td, .woocommerce .rl-co table.shop_table.rl-co-review th { padding: 8px 0; border-top: 1px solid #eef0ec; }
 .rl-co-review td, .rl-co-review th { padding: 8px 0; border: 0; border-top: 1px solid #eef0ec; text-align: left; vertical-align: top; font-weight: 400; background: none; }
 .rl-co-review td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
 .rl-co-review .product-name { width: 75%; color: var(--rl-text-2); }
