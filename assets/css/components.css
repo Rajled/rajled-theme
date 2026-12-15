@@ -98,7 +98,7 @@
 
 /* Neon – wyróżnienie w hero (decyzja 15.12). Po wczytaniu dwa mrugnięcia i zapalenie, potem co ok. 30 s krótkie mrugnięcie.
    Wariant „szyld”: ciemna plakietka, świeci jak w trybie ciemnym także w jasnym. Bez animacji przy prefers-reduced-motion. */
-.rl-neon.rl-neon { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+.rl-neon.rl-neon { display: inline-block; color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); } /* inline-block: wyróżnienie przenosi się w całości do nowej linii (łamie się w środku tylko, gdy jest dłuższe niż linia) */
 .rl-neon--plate.rl-neon--plate { --rl-neon-on: #eaffef; --rl-neon-off: #4d6653; --rl-neon-glow: 0 0 1px #fff, 0 0 6px #39d353, 0 0 14px #39d353, 0 0 28px rgba(57, 211, 83, .7); display: inline-block; padding: .02em .28em .1em; border-radius: .22em; background: #101510; }
 @media (prefers-reduced-motion: no-preference) {
 	.rl-neon.rl-neon { animation: rl-neon-on 1s .3s both, rl-neon-blink 31s 14s infinite; }
