@@ -28,6 +28,7 @@ $rajled_includes = array(
 	'inc/woocommerce.php',
 	'inc/product.php',
 	'inc/archive.php',
+	'inc/cart.php',
 	'inc/config.php',
 );
 

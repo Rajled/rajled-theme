@@ -305,6 +305,37 @@ class Legacy_Provider implements Provider {
 		return count( $query ) > 1 ? $query : array();
 	}
 
+	public function cart_parcels( array $lines ): array {
+		$parcels = array();
+		foreach ( $lines as $key => $line ) {
+			$qty   = max( 1, (int) $line['qty'] );
+			$av    = $this->availability( $line['product'], $qty );
+			$parts = $av['split'];
+			$taken = array_sum( array_column( $parts, 'qty' ) );
+			if ( $taken < $qty ) {
+				// Brak zapasu na całą ilość: reszta „na zamówienie” w osobnej przesyłce.
+				$parts[] = array( 'qty' => $qty - $taken, 'source' => 'backorder', 'lead' => null );
+			}
+			foreach ( $parts as $part ) {
+				$src = (string) $part['source'];
+				if ( ! isset( $parcels[ $src ] ) ) {
+					$parcels[ $src ] = array( 'source' => $src, 'lead' => $part['lead'], 'items' => array() );
+				}
+				$parcels[ $src ]['items'][] = array( 'key' => (string) $key, 'qty' => (int) $part['qty'], 'partial' => count( $parts ) > 1 );
+			}
+		}
+		// Od najszybszej: godziny przed dniami roboczymi, „na zamówienie” na końcu.
+		$rank = function ( $lead ) {
+			if ( ! $lead ) {
+				return PHP_INT_MAX;
+			}
+			return 'h' === $lead['unit'] ? (int) $lead['max'] : 1000 + (int) $lead['max'];
+		};
+		$parcels = array_values( $parcels );
+		usort( $parcels, fn( $a, $b ) => $rank( $a['lead'] ) <=> $rank( $b['lead'] ) );
+		return $parcels;
+	}
+
 	public function supports( string $feature ): bool {
 		// Monit o kilku paczkach, silnik wysyłek, data dostawy do hurtowni – dopiero z modułem ZARZĄDZANIE.
 		return in_array( $feature, (array) apply_filters( 'rajled/legacy/features', array() ), true );

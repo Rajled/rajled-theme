@@ -79,6 +79,16 @@ interface Provider {
 	 */
 	public function fast_shipping_meta_query(): array;
 
+	/**
+	 * Podział pozycji koszyka na przesyłki (decyzja 46: jedna przesyłka na źródło – hurtownię lub magazyn).
+	 * Pozycja może trafić do kilku przesyłek, gdy jej ilość przekracza zapas w najszybszym źródle.
+	 *
+	 * @param array<string, array{product: \WC_Product, qty: int}> $lines Klucz pozycji koszyka => produkt i ilość.
+	 * @return array<int, array{source:string, lead:?array, items: array<int, array{key:string, qty:int, partial:bool}>}>
+	 *         Przesyłki od najszybszej; lead = null dla pozycji na zamówienie.
+	 */
+	public function cart_parcels( array $lines ): array;
+
 	/** Czy provider obsługuje daną funkcję (np. 'split_delivery_prompt', 'shipping_engine'). */
 	public function supports( string $feature ): bool;
 }
