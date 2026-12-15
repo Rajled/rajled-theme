@@ -58,6 +58,16 @@
 .rl-faq__a { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--rl-text-2); }
 .rl-faq__a p { margin: 0 0 8px; }
 
+/* Komunikaty WooCommerce (wszystkie strony sklepu) */
+.rl-woo .woocommerce-message, .rl-woo .woocommerce-error, .rl-woo .woocommerce-info,
+.rl-woo .wc-block-components-notice-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--rl-accent-soft); color: var(--rl-text); font-size: 14px; list-style: none; }
+.rl-woo .woocommerce-error { background: #fdecea; }
+.rl-woo .woocommerce-info { background: #eef3f8; }
+.rl-woo .woocommerce-error li { margin: 0; }
+.rl-woo .woocommerce-message::before, .rl-woo .woocommerce-error::before, .rl-woo .woocommerce-info::before { content: none; }
+.rl-woo .woocommerce-message .button, .rl-woo .woocommerce-info .button { order: 2; float: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--rl-border-strong); border-radius: 10px; background: var(--rl-surface); color: var(--rl-text); font-size: 13px; font-weight: 600; }
+.woocommerce-cart .rl-woo .woocommerce-message .button.wc-forward { display: none; } /* „Zobacz koszyk” na stronie koszyka */
+
 @media (min-width: 640px) {
 	.rl-cards { gap: 16px; }
 	.rl-card { padding: 14px; }

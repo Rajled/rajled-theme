@@ -42,8 +42,8 @@
 .rl-line__qty { grid-area: qty; align-self: center; }
 .rl-line__qty--static { margin: 0; font-size: 14px; font-weight: 600; }
 .rl-line__sum { grid-area: sum; align-self: center; margin: 0; font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
-.rl-line__remove { grid-area: remove; justify-self: end; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -10px 0 0; border-radius: 999px; color: var(--rl-muted); text-decoration: none; font-size: 16px; }
-.rl-line__remove:hover { background: var(--rl-bg); color: var(--rl-danger); }
+.rl-line__remove, .woocommerce .rl-line a.remove { grid-area: remove; justify-self: end; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -10px 0 0; border-radius: 999px; color: var(--rl-muted) !important; text-decoration: none; font-size: 16px; line-height: 1; } /* !important: WooCommerce ustawia kolor .remove z !important */
+.rl-line__remove:hover, .woocommerce .rl-line a.remove:hover { background: var(--rl-bg) !important; color: var(--rl-danger) !important; }
 .rl-line--part { grid-template-areas: "img body qty"; opacity: .85; }
 .rl-line--part .rl-line__img img { width: 48px; height: 48px; }
 

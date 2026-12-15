@@ -86,6 +86,7 @@ function rl_cart_suggestions( int $limit = 4 ): array {
 /* Domyślne „pod koszykiem” WooCommerce (cross-sell + podsumowanie) zastępuje nasz szablon. */
 add_action( 'wp', function () {
 	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		remove_action( 'woocommerce_cart_is_empty', 'wc_empty_cart_message', 10 );
 		remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cross_sell_display' );
 		remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cart_totals', 10 );
 	}
