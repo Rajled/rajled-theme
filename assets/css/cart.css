@@ -2,15 +2,6 @@
 
 .rl-cart { padding-bottom: 96px; }
 
-/* Kroki zamówienia */
-.rl-steps { display: flex; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: none; font-size: 13px; }
-.rl-steps__item { display: flex; align-items: center; gap: 6px; color: var(--rl-muted); }
-.rl-steps__item + .rl-steps__item::before { content: ""; width: 16px; height: 1px; background: var(--rl-border-strong); }
-.rl-steps__no { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--rl-border-strong); font-weight: 700; font-size: 12px; }
-.rl-steps__item.is-current { color: var(--rl-text); font-weight: 700; }
-.rl-steps__item.is-current .rl-steps__no { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
-.rl-steps__item.is-done .rl-steps__no { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
-.rl-steps__item:not(.is-current) .rl-steps__label { display: none; }
 
 .rl-cart__title { margin: 0 0 16px; font-size: 24px; font-weight: 700; }
 .rl-cart__count { font-size: 16px; font-weight: 500; color: var(--rl-muted); }
@@ -96,7 +87,6 @@
 	.rl-line__remove { margin: 0; align-self: center; }
 	.rl-line__sum { min-width: 96px; }
 	.rl-line--part { grid-template-areas: "img body qty qty qty"; }
-	.rl-steps__item:not(.is-current) .rl-steps__label { display: inline; }
 }
 
 @media (min-width: 900px) {

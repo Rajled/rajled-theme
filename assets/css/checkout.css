@@ -7,7 +7,8 @@
 .rl-co__title { margin: 0 0 16px; font-size: 18px; font-weight: 700; }
 .rl-co-note { margin: 0 0 12px; font-size: 13px; color: var(--rl-muted); }
 .rl-co h3 { margin: 16px 0 12px; font-size: 15px; font-weight: 700; }
-.rl-co .woocommerce-billing-fields > h3 { display: none; } /* tytuł sekcji jest w nagłówku „1. Dane do wysyłki” */
+.rl-co .woocommerce-billing-fields > h3 { display: none; }
+.rl-co #billing_country_field, .rl-co #shipping_country_field { display: none; } /* tylko Polska (MU-plugin) */ /* tytuł sekcji jest w nagłówku „1. Dane do wysyłki” */
 
 /* Pola formularza */
 .rl-co .woocommerce-billing-fields__field-wrapper,
@@ -44,7 +45,7 @@
 .rl-ship__item { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 12px 14px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: var(--rl-surface); }
 .rl-ship__item:has(input:checked) { border-color: var(--rl-accent); box-shadow: 0 0 0 1px var(--rl-accent); background: var(--rl-accent-soft); }
 .rl-ship__item input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--rl-accent); }
-.rl-ship__label { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
+#shipping_method .rl-ship__label, .rl-ship__label { flex: 1; display: flex !important; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .rl-ship__label::after { content: ""; position: absolute; inset: 0; } /* cała karta klikalna */
 .rl-ship__price { white-space: nowrap; }
 .rl-ship__item > :not(input):not(label) { position: relative; z-index: 1; flex-basis: 100%; } /* np. wybór Paczkomatu (InPost) */
@@ -52,6 +53,10 @@
 .rl-co #selected-parcel-machine { margin: 8px 0 0 32px; font-size: 13px; }
 
 /* Płatność */
+.woocommerce .rl-co #payment, .rl-co #payment { padding: 0; border-radius: 0; background: none; }
+.woocommerce .rl-co #payment ul.payment_methods { padding: 0; border: 0; }
+.woocommerce .rl-co #payment div.payment_box { background: var(--rl-bg); color: var(--rl-text-2); }
+.woocommerce .rl-co #payment div.payment_box::before { display: none; }
 .rl-pay { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .rl-pay li.wc_payment_method { position: relative; padding: 12px 14px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: var(--rl-surface); }
 .rl-pay li.wc_payment_method:has(> input:checked) { border-color: var(--rl-accent); box-shadow: 0 0 0 1px var(--rl-accent); background: var(--rl-accent-soft); }
@@ -75,7 +80,7 @@
 .rl-co-review { width: 100%; margin: 8px 0 0; border: 0; border-collapse: collapse; font-size: 14px; }
 .rl-co-review td, .rl-co-review th { padding: 8px 0; border: 0; border-top: 1px solid #eef0ec; text-align: left; vertical-align: top; font-weight: 400; background: none; }
 .rl-co-review td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
-.rl-co-review .product-name { color: var(--rl-text-2); }
+.rl-co-review .product-name { width: 75%; color: var(--rl-text-2); }
 .rl-co-review .product-quantity { font-weight: 600; color: var(--rl-text); }
 .rl-co-review .variation { margin: 2px 0 0; font-size: 12px; color: var(--rl-muted); }
 .rl-co-review .variation dt, .rl-co-review .variation dd { display: inline; margin: 0; }
