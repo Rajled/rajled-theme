@@ -25,7 +25,7 @@
       "name": "rl_pasek_gorny",
       "aria-label": "",
       "type": "text",
-      "instructions": "np. „Darmowa dostawa od 600 zł • 30 dni na zwrot”",
+      "instructions": "np. „Darmowa dostawa od 500 zł • 30 dni na zwrot”",
       "required": 0,
       "conditional_logic": 0,
       "wrapper": {
@@ -53,7 +53,7 @@
         "class": "",
         "id": ""
       },
-      "default_value": 600,
+      "default_value": 500,
       "min": 0,
       "max": "",
       "step": "",

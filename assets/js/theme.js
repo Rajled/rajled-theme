@@ -15,6 +15,39 @@
 		btn.setAttribute( 'aria-pressed', next === 'dark' ? 'true' : 'false' );
 	} );
 
+	/* Menu na telefonie: panel z lewej, Esc i klik w tło zamykają, fokus wraca na przycisk. */
+	var menuBtn = document.querySelector( '[data-rl-menu-toggle]' );
+	var menu = document.querySelector( '[data-rl-menu]' );
+	var backdrop = document.querySelector( '.rl-menu__backdrop' );
+	function setMenu( open ) {
+		document.documentElement.classList.toggle( 'rl-menu-open', open );
+		menuBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		if ( backdrop ) {
+			backdrop.hidden = ! open;
+		}
+		if ( open ) {
+			var first = menu.querySelector( '.rl-menu__close' );
+			if ( first ) {
+				first.focus();
+			}
+		} else {
+			menuBtn.focus();
+		}
+	}
+	if ( menuBtn && menu ) {
+		menuBtn.addEventListener( 'click', function () {
+			setMenu( menuBtn.getAttribute( 'aria-expanded' ) !== 'true' );
+		} );
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-rl-menu-close]' ), function ( el ) {
+			el.addEventListener( 'click', function () { setMenu( false ); } );
+		} );
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' && document.documentElement.classList.contains( 'rl-menu-open' ) ) {
+				setMenu( false );
+			}
+		} );
+	}
+
 	/* Zwijana treść (długi opis produktu, treść SEO listy): data-rl-collapse + przycisk data-rl-collapse-toggle. */
 	Array.prototype.forEach.call( document.querySelectorAll( '[data-rl-collapse]' ), function ( box ) {
 		var btn = box.parentNode.querySelector( '[data-rl-collapse-toggle]' );

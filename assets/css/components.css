@@ -68,6 +68,9 @@
 .rl-woo .woocommerce-message .button, .rl-woo .woocommerce-info .button { order: 2; float: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--rl-border-strong); border-radius: 10px; background: var(--rl-surface); color: var(--rl-text); font-size: 13px; font-weight: 600; }
 .woocommerce-cart .rl-woo .woocommerce-message .button.wc-forward { display: none; } /* „Zobacz koszyk” na stronie koszyka */
 
+/* Pasek darmowej dostawy Flexible Shipping – motyw ma własny (slot cart.shipping_progress). */
+.woocommerce-info:has(.fs-free-shipping-notice-and-button-wrapper) { display: none !important; }
+
 @media (min-width: 640px) {
 	.rl-cards { gap: 16px; }
 	.rl-card { padding: 14px; }

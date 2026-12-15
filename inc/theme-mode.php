@@ -20,6 +20,6 @@ function rl_theme_toggle_enabled(): bool {
 add_action( 'wp_head', function () {
 	[ $light, $dark ] = rl_theme_hours();
 	?>
-<script>(function(d){try{var m=d.cookie.match(/(?:^|; )rl_theme=(light|dark)/),t=m?m[1]:null;if(!t){var h=new Date().getHours();t=(h>=<?php echo (int) $light; ?>&&h<<?php echo (int) $dark; ?>)?'light':'dark';}d.documentElement.setAttribute('data-theme',t);}catch(e){d.documentElement.setAttribute('data-theme','light');}})(document);</script>
+<script>(function(d){d.documentElement.classList.add('rl-js');try{var m=d.cookie.match(/(?:^|; )rl_theme=(light|dark)/),t=m?m[1]:null;if(!t){var h=new Date().getHours();t=(h>=<?php echo (int) $light; ?>&&h<<?php echo (int) $dark; ?>)?'light':'dark';}d.documentElement.setAttribute('data-theme',t);}catch(e){d.documentElement.setAttribute('data-theme','light');}})(document);</script>
 	<?php
 }, 1 );

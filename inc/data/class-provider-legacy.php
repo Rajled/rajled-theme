@@ -129,7 +129,7 @@ class Legacy_Provider implements Provider {
 	}
 
 	public function free_shipping_threshold(): float {
-		return (float) rl_option( 'rl_prog_dostawy', 600 );
+		return (float) rl_option( 'rl_prog_dostawy', 500 );
 	}
 
 	public function recommendations( \WC_Product $product, string $type, int $limit = 4 ): array {
