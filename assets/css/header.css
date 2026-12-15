@@ -55,7 +55,7 @@
 	.rl-js .rl-menu__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--rl-border); }
 	.rl-menu__title { margin: 0; font-size: 18px; font-weight: 700; }
 	.rl-js .rl-menu__close { color: var(--rl-text); border-color: var(--rl-border); }
-	.rl-js .rl-menu .rl-catnav { padding: 8px 0; }
+	.rl-js .rl-menu .rl-catnav { width: 100%; max-width: none; margin: 0; padding: 8px 0; }
 	.rl-js .rl-catnav__menu { flex-direction: column; flex-wrap: nowrap; gap: 0; overflow: visible; font-size: 16px; }
 	.rl-js .rl-catnav__menu > li { border-bottom: 1px solid #eef0ec; }
 	.rl-js .rl-catnav__menu a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; color: var(--rl-text); }
