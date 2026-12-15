@@ -84,7 +84,7 @@ function rl_category_fallback_image( WP_Term $term ): int {
 
 /** Kwota bez groszy, gdy są zerowe („500 zł”, a nie „500,00 zł”) – do haseł i nagłówków. */
 function rl_money_short( float $amount ): string {
-	return ( floor( $amount ) === $amount ) ? number_format_i18n( $amount ) . ' zł' : rl_money( $amount );
+	return ( floor( $amount ) === $amount ) ? number_format( $amount, 0, ',', ' ' ) . ' zł' : rl_money( $amount );
 }
 
 /* Zmiana produktów / zamówienia – świeże listy na stronie głównej. */

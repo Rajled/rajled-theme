@@ -28,7 +28,7 @@ if ( is_wp_error( $rl_terms ) || ! $rl_terms ) {
 			<li>
 				<a class="rl-room" href="<?php echo esc_url( is_wp_error( $rl_link ) ? add_query_arg( 'filter_zastosowanie', $rl_t->slug, wc_get_page_permalink( 'shop' ) ) : $rl_link ); ?>">
 					<span class="rl-room__name"><?php echo esc_html( $rl_t->name ); ?></span>
-					<span class="rl-room__hint"><?php echo esc_html( number_format_i18n( $rl_t->count ) . ' ' . rl_plural( (int) $rl_t->count, __( 'produkt', 'rajled' ), __( 'produkty', 'rajled' ), __( 'produktów', 'rajled' ) ) ); ?></span>
+					<span class="rl-room__hint"><?php echo esc_html( number_format( (int) $rl_t->count, 0, ',', ' ' ) . ' ' . rl_plural( (int) $rl_t->count, __( 'produkt', 'rajled' ), __( 'produkty', 'rajled' ), __( 'produktów', 'rajled' ) ) ); ?></span>
 				</a>
 			</li>
 		<?php endforeach; ?>
