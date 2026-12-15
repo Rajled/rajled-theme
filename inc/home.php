@@ -163,7 +163,7 @@ foreach ( array( 'woocommerce_update_product', 'woocommerce_order_status_complet
 		foreach ( array( 'bestsellery', 'nowosci', 'promocje' ) as $key ) {
 			delete_transient( 'rl_home_' . $key );
 		}
-		delete_transient( 'rl_promo_top' );
+		delete_transient( 'rl_promo_top_v2' );
 	} );
 }
 

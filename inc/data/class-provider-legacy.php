@@ -337,10 +337,10 @@ class Legacy_Provider implements Provider {
 	}
 
 	public function promotions( int $limit = 4 ): array {
-		$data = get_transient( 'rl_promo_top' );
+		$data = get_transient( 'rl_promo_top_v2' );
 		if ( ! is_array( $data ) ) {
 			$data = $this->promotions_ranked();
-			set_transient( 'rl_promo_top', $data, HOUR_IN_SECONDS );
+			set_transient( 'rl_promo_top_v2', $data, HOUR_IN_SECONDS );
 		}
 		return array(
 			'count' => (int) $data['count'],
@@ -352,7 +352,9 @@ class Legacy_Provider implements Provider {
 	protected function promotions_ranked(): array {
 		global $wpdb;
 		$sale = array_values( array_filter( array_map( 'intval', wc_get_product_ids_on_sale() ) ) );
+		$min  = (float) apply_filters( 'rajled/promotions/min_price', 20.0 ); // drobiazgi (np. złączki) nie trafiają do wyróżnienia
 		$rank = array();
+		$all  = array();
 		foreach ( array_chunk( $sale, 1000 ) as $chunk ) {
 			$in   = implode( ',', $chunk ); // same liczby całkowite
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
@@ -371,8 +373,11 @@ class Legacy_Provider implements Provider {
 				if ( 'product' === $row->post_type && 'publish' !== $row->post_status ) {
 					continue;
 				}
-				$id          = 'product_variation' === $row->post_type ? (int) $row->post_parent : (int) $row->ID;
-				$rank[ $id ] = max( $rank[ $id ] ?? 0, ( $reg - $price ) / $reg );
+				$id         = 'product_variation' === $row->post_type ? (int) $row->post_parent : (int) $row->ID;
+				$all[ $id ] = true;
+				if ( $price >= $min ) {
+					$rank[ $id ] = max( $rank[ $id ] ?? 0, ( $reg - $price ) / $reg );
+				}
 			}
 		}
 		arsort( $rank );
@@ -387,7 +392,7 @@ class Legacy_Provider implements Provider {
 				$ids[] = (int) $id;
 			}
 		}
-		return array( 'count' => count( $rank ), 'ids' => $ids );
+		return array( 'count' => count( $all ), 'ids' => $ids );
 	}
 
 	public function supports( string $feature ): bool {
