@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $rl_cur   = (int) ( $args['current'] ?? 1 );
-$rl_steps = array( 1 => __( 'Koszyk', 'rajled' ), 2 => __( 'Dostawa i płatność', 'rajled' ), 3 => __( 'Podsumowanie', 'rajled' ) );
+$rl_steps = array( 1 => __( 'Koszyk', 'rajled' ), 2 => __( 'Dostawa i płatność', 'rajled' ), 3 => (string) ( $args['last'] ?? __( 'Podsumowanie', 'rajled' ) ) );
 ?>
 <ol class="rl-steps" aria-label="<?php esc_attr_e( 'Kroki zamówienia', 'rajled' ); ?>">
 	<?php foreach ( $rl_steps as $rl_n => $rl_label ) : ?>
