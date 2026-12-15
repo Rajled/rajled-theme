@@ -47,6 +47,10 @@
 	--rl-hero-line: #e4e7e2;
 	--rl-hero-muted: #5d6860;
 	--rl-hero-sale: #c62828;
+	/* Neon (tylko w hero): jasny – ciemniejsza zieleń z poświatą, ciemny – świecąca rurka */
+	--rl-neon-on: #14843a;
+	--rl-neon-off: #8aa190;
+	--rl-neon-glow: 0 0 10px rgba(57, 211, 83, .55), 0 0 24px rgba(57, 211, 83, .35);
 }
 
 [data-theme="dark"] {
@@ -66,4 +70,7 @@
 	--rl-hero-line: #2a342a;
 	--rl-hero-muted: #b9c2bb;
 	--rl-hero-sale: #ff8a80;
+	--rl-neon-on: #eaffef;
+	--rl-neon-off: #4d6653;
+	--rl-neon-glow: 0 0 1px #fff, 0 0 6px #39d353, 0 0 14px #39d353, 0 0 28px rgba(57, 211, 83, .75), 0 0 56px rgba(57, 211, 83, .45);
 }

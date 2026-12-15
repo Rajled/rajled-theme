@@ -28,7 +28,7 @@ $rl_img_m  = (int) rl_home_field( 'rl_hero_obraz_mobile' );
 	<?php endif; ?>
 	<div class="rl-hero__inner rl-wrap">
 		<p class="rl-hero__kicker"><?php echo esc_html( $rl_kicker ); ?></p>
-		<h1 class="rl-hero__title" id="rl-hero-title"><?php echo esc_html( $rl_h1a ); ?> <span><?php echo esc_html( $rl_h1b ); ?></span></h1>
+		<h1 class="rl-hero__title" id="rl-hero-title"><?php echo esc_html( $rl_h1a ); ?> <span class="rl-neon"><?php echo esc_html( $rl_h1b ); ?></span></h1>
 		<p class="rl-hero__text"><?php echo esc_html( $rl_text ); ?></p>
 		<p class="rl-hero__actions">
 			<a class="rl-btn rl-hero__btn" href="<?php echo esc_url( $rl_b1_u ); ?>"><?php echo esc_html( $rl_b1_l ); ?> <span aria-hidden="true">→</span></a>

@@ -103,6 +103,8 @@ function rl_home_campaigns(): array {
 		$out[] = array(
 			'type'      => 'campaign',
 			'title'     => (string) $row['tytul'],
+			'accent'    => (string) ( $row['akcent'] ?? '' ),
+			'plate'     => ! empty( $row['szyld'] ),
 			'badge'     => (string) ( $row['plakietka'] ?? '' ),
 			'text'      => (string) ( $row['tekst'] ?? '' ),
 			'label'     => (string) ( ( $row['etykieta'] ?? '' ) ?: __( 'Zobacz ofertę', 'rajled' ) ),

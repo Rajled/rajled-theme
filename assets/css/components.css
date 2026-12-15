@@ -95,3 +95,23 @@
 	.rl-cards { gap: 16px; }
 	.rl-card { padding: 14px; }
 }
+
+/* Neon – wyróżnienie w hero (decyzja 15.12). Po wczytaniu dwa mrugnięcia i zapalenie, potem co ok. 30 s krótkie mrugnięcie.
+   Wariant „szyld”: ciemna plakietka, świeci jak w trybie ciemnym także w jasnym. Bez animacji przy prefers-reduced-motion. */
+.rl-neon.rl-neon { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+.rl-neon--plate.rl-neon--plate { --rl-neon-on: #eaffef; --rl-neon-off: #4d6653; --rl-neon-glow: 0 0 1px #fff, 0 0 6px #39d353, 0 0 14px #39d353, 0 0 28px rgba(57, 211, 83, .7); display: inline-block; padding: .02em .28em .1em; border-radius: .22em; background: #101510; }
+@media (prefers-reduced-motion: no-preference) {
+	.rl-neon.rl-neon { animation: rl-neon-on 1.8s .4s both, rl-neon-blink 31s 14s infinite; }
+}
+@keyframes rl-neon-on {
+	0%, 10% { color: var(--rl-neon-off); text-shadow: none; }
+	14%, 20% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+	24%, 36% { color: var(--rl-neon-off); text-shadow: none; }
+	40%, 46% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+	50%, 58% { color: var(--rl-neon-off); text-shadow: none; }
+	64%, 100% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+}
+@keyframes rl-neon-blink {
+	0%, 95.6%, 96.4%, 97.2%, 98%, 100% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+	95.8%, 96.2%, 97.4%, 97.8% { color: var(--rl-neon-off); text-shadow: none; }
+}

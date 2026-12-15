@@ -15,7 +15,8 @@ $rl_class = 'rl-promo-main';
 if ( 'campaign' === $rl_main['type'] ) {
 	$rl_kicker = $rl_main['badge'];
 	$rl_title  = $rl_main['title'];
-	$rl_accent = '';
+	$rl_accent = $rl_main['accent'];
+	$rl_plate  = $rl_main['plate'];
 	$rl_text   = $rl_main['text'];
 	$rl_label  = $rl_main['label'];
 	$rl_url    = $rl_main['url'];
@@ -28,6 +29,7 @@ if ( 'campaign' === $rl_main['type'] ) {
 	/* translators: %s: liczba produktów */
 	$rl_title  = sprintf( rl_plural( $rl_count, __( '%s produkt', 'rajled' ), __( '%s produkty', 'rajled' ), __( '%s produktów', 'rajled' ) ), number_format_i18n( $rl_count ) );
 	$rl_accent = __( 'w promocji', 'rajled' );
+	$rl_plate  = false;
 	$rl_text   = __( 'Obniżone ceny w sklepie. Lista aktualizuje się automatycznie – sprawdź, co jest teraz taniej.', 'rajled' );
 	$rl_label  = __( 'Zobacz promocje', 'rajled' );
 	$rl_url    = $rl_main['url'];
@@ -49,7 +51,7 @@ if ( 'campaign' === $rl_main['type'] ) {
 				<?php if ( $rl_kicker ) : ?>
 					<p class="rl-hero__kicker"><?php echo esc_html( $rl_kicker ); ?></p>
 				<?php endif; ?>
-				<h1 class="rl-promo-main__title" id="rl-hero-title"><?php echo esc_html( $rl_title ); ?><?php if ( $rl_accent ) : ?> <span><?php echo esc_html( $rl_accent ); ?></span><?php endif; ?></h1>
+				<h1 class="rl-promo-main__title" id="rl-hero-title"><?php echo esc_html( $rl_title ); ?><?php if ( $rl_accent ) : ?> <span class="rl-neon<?php echo $rl_plate ? ' rl-neon--plate' : ''; ?>"><?php echo esc_html( $rl_accent ); ?></span><?php endif; ?></h1>
 				<?php if ( $rl_text ) : ?>
 					<p class="rl-promo-main__text"><?php echo esc_html( $rl_text ); ?></p>
 				<?php endif; ?>

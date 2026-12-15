@@ -81,6 +81,55 @@
           "parent_repeater": "field_rl_home_kampanie"
         },
         {
+          "key": "field_rl_home_kamp_akcent",
+          "label": "Wyróżnienie w tytule (neon)",
+          "name": "akcent",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "Druga część tytułu, świeci jak neon, np. tytuł „Black Week”, wyróżnienie „do −40%”.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "70",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": 30,
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_szyld",
+          "label": "Neon na szyldzie",
+          "name": "szyld",
+          "aria-label": "",
+          "type": "true_false",
+          "instructions": "Ciemna plakietka pod wyróżnieniem – mocniejszy efekt w trybie jasnym.",
+          "required": 0,
+          "conditional_logic": [
+            [
+              {
+                "field": "field_rl_home_kamp_akcent",
+                "operator": "!=empty"
+              }
+            ]
+          ],
+          "wrapper": {
+            "width": "30",
+            "class": "",
+            "id": ""
+          },
+          "default_value": 0,
+          "ui": 1,
+          "ui_on_text": "Tak",
+          "ui_off_text": "Nie",
+          "message": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
           "key": "field_rl_home_kamp_plakietka",
           "label": "Plakietka nad tytułem",
           "name": "plakietka",
@@ -1025,5 +1074,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1797353053
+  "modified": 1797353740
 }
