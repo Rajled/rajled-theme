@@ -35,3 +35,14 @@ function rl_slot_cart_shipping_progress( array $args ): void {
 	rl_part( 'slots/shipping-progress', array( 'threshold' => $threshold, 'total' => $total ) );
 }
 add_action( 'rajled/slot/cart.shipping_progress', 'rl_slot_cart_shipping_progress', 10, 1 );
+
+/* Górna część strony głównej: kampanie (moduł MARKETING) – do tego czasu ACF + produkty w promocji. */
+function rl_slot_home_hero( array $args ): void {
+	$hero = rl_home_hero();
+	if ( 'brand' === $hero['mode'] ) {
+		rl_part( 'home/hero' );
+		return;
+	}
+	rl_part( 'slots/home-hero', array( 'hero' => $hero ) );
+}
+add_action( 'rajled/slot/home.hero', 'rl_slot_home_hero', 10, 1 );

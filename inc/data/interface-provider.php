@@ -89,6 +89,14 @@ interface Provider {
 	 */
 	public function cart_parcels( array $lines ): array;
 
+	/**
+	 * Produkty w promocji do wyróżnienia (hero strony głównej): od największej obniżki,
+	 * tylko widoczne, dostępne i ze zdjęciem.
+	 *
+	 * @return array{count:int, ids:int[]} count – liczba opublikowanych produktów w promocji.
+	 */
+	public function promotions( int $limit = 4 ): array;
+
 	/** Czy provider obsługuje daną funkcję (np. 'split_delivery_prompt', 'shipping_engine'). */
 	public function supports( string $feature ): bool;
 }

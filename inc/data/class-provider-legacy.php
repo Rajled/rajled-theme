@@ -336,6 +336,60 @@ class Legacy_Provider implements Provider {
 		return $parcels;
 	}
 
+	public function promotions( int $limit = 4 ): array {
+		$data = get_transient( 'rl_promo_top' );
+		if ( ! is_array( $data ) ) {
+			$data = $this->promotions_ranked();
+			set_transient( 'rl_promo_top', $data, HOUR_IN_SECONDS );
+		}
+		return array(
+			'count' => (int) $data['count'],
+			'ids'   => array_slice( array_map( 'intval', (array) $data['ids'] ), 0, max( 0, $limit ) ),
+		);
+	}
+
+	/** Ranking obniżek z cen WooCommerce (warianty liczone do produktu nadrzędnego). */
+	protected function promotions_ranked(): array {
+		global $wpdb;
+		$sale = array_values( array_filter( array_map( 'intval', wc_get_product_ids_on_sale() ) ) );
+		$rank = array();
+		foreach ( array_chunk( $sale, 1000 ) as $chunk ) {
+			$in   = implode( ',', $chunk ); // same liczby całkowite
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
+				"SELECT p.ID, p.post_parent, p.post_type, p.post_status, r.meta_value AS reg, s.meta_value AS price
+				FROM {$wpdb->posts} p
+				JOIN {$wpdb->postmeta} r ON r.post_id = p.ID AND r.meta_key = '_regular_price'
+				JOIN {$wpdb->postmeta} s ON s.post_id = p.ID AND s.meta_key = '_price'
+				WHERE p.ID IN ( {$in} )"
+			);
+			foreach ( (array) $rows as $row ) {
+				$reg   = (float) $row->reg;
+				$price = (float) $row->price;
+				if ( $reg <= 0 || $price <= 0 || $price >= $reg ) {
+					continue;
+				}
+				if ( 'product' === $row->post_type && 'publish' !== $row->post_status ) {
+					continue;
+				}
+				$id          = 'product_variation' === $row->post_type ? (int) $row->post_parent : (int) $row->ID;
+				$rank[ $id ] = max( $rank[ $id ] ?? 0, ( $reg - $price ) / $reg );
+			}
+		}
+		arsort( $rank );
+		$ids   = array();
+		$tries = 0;
+		foreach ( array_keys( $rank ) as $id ) {
+			if ( count( $ids ) >= 12 || ++$tries > 300 ) {
+				break;
+			}
+			$p = wc_get_product( $id );
+			if ( $p && 'publish' === $p->get_status() && $p->is_visible() && $p->is_in_stock() && $p->get_image_id() ) {
+				$ids[] = (int) $id;
+			}
+		}
+		return array( 'count' => count( $rank ), 'ids' => $ids );
+	}
+
 	public function supports( string $feature ): bool {
 		// Monit o kilku paczkach, silnik wysyłek, data dostawy do hurtowni – dopiero z modułem ZARZĄDZANIE.
 		return in_array( $feature, (array) apply_filters( 'rajled/legacy/features', array() ), true );

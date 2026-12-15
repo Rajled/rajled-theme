@@ -15,6 +15,64 @@
 .rl-hero__btn--ghost { background: transparent; color: var(--rl-hero-text); border: 1px solid currentColor; }
 .rl-hero__btn--ghost:hover { background: rgba(127, 127, 127, .12); }
 
+/* Promocje w górnej części strony (slot home.hero): duży slajd + karty, bez przewijania automatycznego */
+.rl-promo-hero { background: var(--rl-hero-bg); color: var(--rl-hero-text); padding-block: 16px 20px; }
+.rl-promo-hero__grid { display: grid; gap: 12px; }
+.rl-promo-main { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rl-hero-line); border-radius: var(--rl-radius); background: var(--rl-hero-panel); }
+.rl-promo-main__media { display: block; aspect-ratio: 16 / 10; }
+.rl-promo-main__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.rl-promo-main__body { position: relative; z-index: 1; padding: 20px; }
+.rl-promo-main__title { margin: 0 0 10px; font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -.5px; }
+.rl-promo-main__title span { color: var(--rl-hero-accent); }
+.rl-promo-main__text { max-width: 46ch; margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--rl-hero-sub); }
+.rl-promo-main__actions { margin: 0; }
+.rl-promo-main__product { display: flex; align-items: center; gap: 14px; margin: 0 20px 20px; padding: 12px; border-radius: var(--rl-radius-s); background: #fff; color: #141a16; text-decoration: none; }
+.rl-promo-main__product img { flex: none; width: 96px; height: 96px; object-fit: contain; }
+.rl-promo-main__pname { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rl-promo-main__pn { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.rl-promo-main__product:hover .rl-promo-main__pn { text-decoration: underline; }
+.rl-promo-main__product .rl-card__price ins { color: #c62828; }
+
+.rl-promo-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 82%); gap: 10px; margin: 0 calc(24px * -1); padding: 2px 24px 4px; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; scrollbar-width: thin; }
+.rl-promo-cards > li { scroll-snap-align: start; }
+.rl-promo-card { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 104px; padding: 10px; border: 1px solid var(--rl-hero-line); border-radius: var(--rl-radius); background: var(--rl-hero-panel); color: var(--rl-hero-text); text-decoration: none; }
+.rl-promo-card:hover .rl-promo-card__title { text-decoration: underline; }
+.rl-promo-card:focus-visible, .rl-promo-main__product:focus-visible { outline: 3px solid var(--rl-hero-accent); outline-offset: 2px; }
+.rl-promo-card__img { flex: none; display: block; width: 84px; height: 84px; overflow: hidden; border-radius: var(--rl-radius-s); background: var(--rl-hero-line); }
+.rl-promo-card__img.is-product { background: #fff; }
+.rl-promo-card__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rl-promo-card__img.is-product img { object-fit: contain; padding: 4px; }
+.rl-promo-card__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rl-promo-card__title { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; font-weight: 700; line-height: 1.35; }
+.rl-promo-card__more { font-size: 13px; font-weight: 600; color: var(--rl-hero-accent); }
+.rl-promo-hero .rl-promo-card .rl-card__price del { color: var(--rl-hero-muted); }
+.rl-promo-hero .rl-promo-card .rl-card__price ins { color: var(--rl-hero-sale); }
+.rl-promo-hero .rl-card__price { font-size: 15px; }
+
+@media (min-width: 700px) {
+	.rl-promo-main__media { aspect-ratio: 21 / 9; }
+	.rl-promo-cards { grid-auto-columns: minmax(260px, 46%); }
+}
+
+@media (min-width: 1000px) {
+	.rl-promo-hero { padding-block: 24px 28px; }
+	.rl-promo-hero__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+	.rl-promo-hero__grid.is-single { grid-template-columns: minmax(0, 1fr); }
+	.rl-promo-main { min-height: 420px; justify-content: center; }
+	.rl-promo-main__body { max-width: 560px; padding: 48px; }
+	.rl-promo-main__title { font-size: 46px; letter-spacing: -1px; }
+	.rl-promo-main__text { font-size: 17px; }
+	.rl-promo-main.has-image .rl-promo-main__media { position: absolute; inset: 0; aspect-ratio: auto; }
+	.rl-promo-main.has-image::after { content: ""; position: absolute; inset: 0; background: var(--rl-hero-overlay); pointer-events: none; }
+	.rl-promo-main.has-image .rl-promo-main__body { max-width: 52%; }
+	.rl-promo-main.is-auto { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+	.rl-promo-main.is-auto .rl-promo-main__product { flex-direction: column; align-items: stretch; margin: 24px 24px 24px 0; padding: 16px; }
+	.rl-promo-main.is-auto .rl-promo-main__product img { width: 100%; height: 240px; }
+	.rl-promo-cards { grid-auto-flow: row; grid-auto-columns: auto; grid-template-rows: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+	.rl-promo-card { min-height: 0; }
+	.rl-promo-card__img { width: 96px; height: 96px; }
+}
+
 /* Hasła pod hero */
 .rl-slogans { background: var(--rl-surface); border-bottom: 1px solid var(--rl-border); }
 .rl-slogans__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 auto; padding-block: 14px; list-style: none; }

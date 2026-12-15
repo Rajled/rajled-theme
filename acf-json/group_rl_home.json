@@ -3,6 +3,277 @@
   "title": "Strona główna (Rajled)",
   "fields": [
     {
+      "key": "field_rl_home_tabkamp",
+      "label": "Kampanie",
+      "name": "",
+      "aria-label": "",
+      "type": "tab",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_rl_home_kampmsg",
+      "label": "Jak to działa",
+      "name": "",
+      "aria-label": "",
+      "type": "message",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "message": "Pierwsza aktywna kampania jest dużym slajdem na górze strony, kolejne (max 3) – kartami obok. Gdy nie ma aktywnej kampanii: produkty w promocji (jeśli włączone niżej), a gdy i ich nie ma – hero z zakładki „Hero”.",
+      "new_lines": "wpautop",
+      "esc_html": 0
+    },
+    {
+      "key": "field_rl_home_kampanie",
+      "label": "Kampanie",
+      "name": "rl_kampanie",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "min": 0,
+      "max": 8,
+      "collapsed": "field_rl_home_kamp_tytul",
+      "button_label": "Dodaj kampanię",
+      "rows_per_page": 20,
+      "pagination": 0,
+      "sub_fields": [
+        {
+          "key": "field_rl_home_kamp_tytul",
+          "label": "Tytuł",
+          "name": "tytul",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "Krótko, np. „Profile LED taniej”.",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "maxlength": 60,
+          "default_value": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_plakietka",
+          "label": "Plakietka nad tytułem",
+          "name": "plakietka",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "np. „Do niedzieli”. Rabat w % tylko liczony od najniższej ceny z 30 dni (Omnibus).",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "maxlength": 40,
+          "default_value": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_tekst",
+          "label": "Tekst",
+          "name": "tekst",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "rows": 2,
+          "maxlength": 160,
+          "new_lines": "",
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_etykieta",
+          "label": "Przycisk – etykieta",
+          "name": "etykieta",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "Puste = „Zobacz ofertę”.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_link",
+          "label": "Przycisk – link",
+          "name": "link",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_obraz",
+          "label": "Zdjęcie (komputer)",
+          "name": "obraz",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "Poziome, min. 1600×900 px, ważna treść po prawej stronie.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "id",
+          "library": "all",
+          "preview_size": "medium",
+          "min_width": "",
+          "min_height": "",
+          "min_size": "",
+          "max_width": "",
+          "max_height": "",
+          "max_size": "",
+          "mime_types": "jpg,jpeg,png,webp",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_obraz_m",
+          "label": "Zdjęcie (telefon)",
+          "name": "obraz_mobile",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "Poziome 16:10; puste = zdjęcie z komputera.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "id",
+          "library": "all",
+          "preview_size": "medium",
+          "min_width": "",
+          "min_height": "",
+          "min_size": "",
+          "max_width": "",
+          "max_height": "",
+          "max_size": "",
+          "mime_types": "jpg,jpeg,png,webp",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_od",
+          "label": "Pokazuj od",
+          "name": "od",
+          "aria-label": "",
+          "type": "date_time_picker",
+          "instructions": "Puste = od razu.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "display_format": "d.m.Y H:i",
+          "return_format": "Y-m-d H:i:s",
+          "first_day": 1,
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
+          "key": "field_rl_home_kamp_do",
+          "label": "Pokazuj do",
+          "name": "do",
+          "aria-label": "",
+          "type": "date_time_picker",
+          "instructions": "Puste = bez końca. Po tej dacie kampania sama znika.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "display_format": "d.m.Y H:i",
+          "return_format": "Y-m-d H:i:s",
+          "first_day": 1,
+          "parent_repeater": "field_rl_home_kampanie"
+        }
+      ]
+    },
+    {
+      "key": "field_rl_home_kampauto",
+      "label": "Produkty w promocji, gdy brak kampanii",
+      "name": "rl_kampanie_auto",
+      "aria-label": "",
+      "type": "true_false",
+      "instructions": "Pokazuje produkty z największą obniżką i link do promocji; uzupełnia też wolne karty obok kampanii.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": 1,
+      "ui": 1,
+      "ui_on_text": "Tak",
+      "ui_off_text": "Nie",
+      "message": ""
+    },
+    {
       "key": "field_rl_home_tab0",
       "label": "Hero",
       "name": "",
@@ -727,5 +998,6 @@
   "hide_on_screen": "",
   "active": true,
   "description": "",
-  "show_in_rest": 0
+  "show_in_rest": 0,
+  "modified": 1797351717
 }

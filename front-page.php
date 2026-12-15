@@ -10,7 +10,7 @@ get_header();
 ?>
 <div class="rl-home">
 	<?php
-	rl_part( 'home/hero' );
+	rajled_slot( 'home.hero' );
 	rl_part( 'home/slogans' );
 	?>
 	<div class="rl-wrap rl-home__body">

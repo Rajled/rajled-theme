@@ -87,12 +87,83 @@ function rl_money_short( float $amount ): string {
 	return ( floor( $amount ) === $amount ) ? number_format( $amount, 0, ',', ' ' ) . ' zł' : rl_money( $amount );
 }
 
-/* Zmiana produktów / zamówienia – świeże listy na stronie głównej. */
-foreach ( array( 'woocommerce_update_product', 'woocommerce_order_status_completed' ) as $rl_hook ) {
+/** Aktywne kampanie z ACF (daty od–do w czasie strony), w kolejności z panelu. */
+function rl_home_campaigns(): array {
+	$now = (int) current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp -- porównanie z datami ACF w czasie lokalnym
+	$out = array();
+	foreach ( (array) rl_home_field( 'rl_kampanie' ) as $row ) {
+		if ( ! is_array( $row ) || '' === trim( (string) ( $row['tytul'] ?? '' ) ) || '' === trim( (string) ( $row['link'] ?? '' ) ) ) {
+			continue;
+		}
+		$from = ! empty( $row['od'] ) ? strtotime( (string) $row['od'] ) : 0;
+		$to   = ! empty( $row['do'] ) ? strtotime( (string) $row['do'] ) : 0;
+		if ( ( $from && $from > $now ) || ( $to && $to < $now ) ) {
+			continue;
+		}
+		$out[] = array(
+			'type'      => 'campaign',
+			'title'     => (string) $row['tytul'],
+			'badge'     => (string) ( $row['plakietka'] ?? '' ),
+			'text'      => (string) ( $row['tekst'] ?? '' ),
+			'label'     => (string) ( ( $row['etykieta'] ?? '' ) ?: __( 'Zobacz ofertę', 'rajled' ) ),
+			'url'       => (string) $row['link'],
+			'image'     => (int) ( $row['obraz'] ?? 0 ),
+			'image_m'   => (int) ( $row['obraz_mobile'] ?? 0 ),
+		);
+	}
+	return $out;
+}
+
+/** Adres listy promocji (kategoria PROMOCJE; filtr dla modułu MARKETING). */
+function rl_promotions_url(): string {
+	$link = get_term_link( 26932, 'product_cat' );
+	$url  = is_wp_error( $link ) ? (string) wc_get_page_permalink( 'shop' ) : (string) $link;
+	return (string) apply_filters( 'rajled/home/promotions_url', $url );
+}
+
+/**
+ * Zawartość górnej części strony głównej.
+ *   campaign – pierwsza aktywna kampania + karty (kolejne kampanie, uzupełnione produktami w promocji),
+ *   auto     – brak kampanii: produkt z największą obniżką + karty kolejnych,
+ *   brand    – hero marki (zakładka „Hero”).
+ *
+ * @return array{mode:string, main:?array, cards:array}
+ */
+function rl_home_hero(): array {
+	static $hero = null;
+	if ( null !== $hero ) {
+		return $hero;
+	}
+	$campaigns = rl_home_campaigns();
+	$auto      = (bool) ( rl_home_field( 'rl_kampanie_auto' ) ?? true );
+	$promo     = $auto ? rajled_data()->promotions( 4 ) : array( 'count' => 0, 'ids' => array() );
+	$products  = array_map( fn( $id ) => array( 'type' => 'product', 'id' => (int) $id ), $promo['ids'] );
+
+	if ( $campaigns ) {
+		$main  = array_shift( $campaigns );
+		$cards = array_slice( array_merge( $campaigns, $products ), 0, 3 );
+		return $hero = array( 'mode' => 'campaign', 'main' => $main, 'cards' => $cards );
+	}
+	if ( $products ) {
+		$first = array_shift( $products );
+		$main  = array(
+			'type'  => 'auto',
+			'id'    => $first['id'],
+			'count' => (int) $promo['count'],
+			'url'   => rl_promotions_url(),
+		);
+		return $hero = array( 'mode' => 'auto', 'main' => $main, 'cards' => array_slice( $products, 0, 3 ) );
+	}
+	return $hero = array( 'mode' => 'brand', 'main' => null, 'cards' => array() );
+}
+
+/* Zmiana produktów, zamówienia lub harmonogramu promocji – świeże listy na stronie głównej. */
+foreach ( array( 'woocommerce_update_product', 'woocommerce_order_status_completed', 'wc_after_products_starting_sales', 'wc_after_products_ending_sales' ) as $rl_hook ) {
 	add_action( $rl_hook, function () {
 		foreach ( array( 'bestsellery', 'nowosci', 'promocje' ) as $key ) {
 			delete_transient( 'rl_home_' . $key );
 		}
+		delete_transient( 'rl_promo_top' );
 	} );
 }
 
@@ -107,6 +178,19 @@ add_action( 'wp_enqueue_scripts', function () {
 /* Zdjęcie hero – wcześniejsze pobranie (LCP). */
 add_action( 'wp_head', function () {
 	if ( ! is_front_page() ) {
+		return;
+	}
+	$hero = rl_home_hero();
+	if ( 'campaign' === $hero['mode'] ) {
+		// Kampania: zdjęcie z komputera tylko na szerokim ekranie (telefon może mieć własne).
+		$img = (int) $hero['main']['image'];
+		$src = $img ? wp_get_attachment_image_src( $img, 'large' ) : false;
+		if ( $src ) {
+			printf( '<link rel="preload" as="image" href="%s" media="(min-width: 700px)" fetchpriority="high">' . "\n", esc_url( $src[0] ) );
+		}
+		return;
+	}
+	if ( 'brand' !== $hero['mode'] ) {
 		return;
 	}
 	$img = (int) rl_home_field( 'rl_hero_obraz' );
