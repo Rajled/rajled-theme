@@ -214,6 +214,32 @@
           "parent_repeater": "field_rl_home_kampanie"
         },
         {
+          "key": "field_rl_home_kamp_mini",
+          "label": "Miniatura na karcie",
+          "name": "miniatura",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "Kwadrat 400×400 px, gdy kampania jest kartą obok dużego slajdu. Puste = środek zdjęcia z komputera.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "id",
+          "library": "all",
+          "preview_size": "thumbnail",
+          "min_width": "",
+          "min_height": "",
+          "min_size": "",
+          "max_width": "",
+          "max_height": "",
+          "max_size": "",
+          "mime_types": "jpg,jpeg,png,webp",
+          "parent_repeater": "field_rl_home_kampanie"
+        },
+        {
           "key": "field_rl_home_kamp_od",
           "label": "Pokazuj od",
           "name": "od",
@@ -999,5 +1025,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1797351717
+  "modified": 1797353053
 }

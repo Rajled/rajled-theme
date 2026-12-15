@@ -109,6 +109,7 @@ function rl_home_campaigns(): array {
 			'url'       => (string) $row['link'],
 			'image'     => (int) ( $row['obraz'] ?? 0 ),
 			'image_m'   => (int) ( $row['obraz_mobile'] ?? 0 ),
+			'thumb'     => (int) ( $row['miniatura'] ?? 0 ),
 		);
 	}
 	return $out;
