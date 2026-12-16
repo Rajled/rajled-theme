@@ -547,3 +547,8 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 5 );
+
+/* WooCommerce blokuje strony autorów z rolą „Klient” – doradcą może być też klient; ochronę innych kont daje 404 wyżej. */
+add_action( 'init', function () {
+	remove_action( 'template_redirect', 'wc_disable_author_archives_for_customers', 10 );
+}, 20 );
