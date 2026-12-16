@@ -318,7 +318,7 @@ function rl_expert_data( WP_User $user ): array {
 		}
 	}
 	return array(
-		'name'     => $user->display_name,
+		'name'     => trim( (string) $user->first_name ) ?: $user->display_name, // samo imię (także w schema Person)
 		'role'     => (string) rl_field( 'rl_funkcja', 'user_' . $user->ID ),
 		'quals'    => (string) rl_field( 'rl_kwalifikacje', 'user_' . $user->ID ),
 		'bio'      => (string) get_user_meta( $user->ID, 'description', true ),
