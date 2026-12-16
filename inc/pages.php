@@ -68,3 +68,19 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'rajled-pages', RAJLED_URI . '/assets/css/pages.css', array( 'rajled-components' ), rl_asset_ver( 'assets/css/pages.css' ) );
 	}
 }, 20 );
+
+/* Strona „Promocje” (dawna strona Elementora) → kategoria PROMOCJE w sklepie (301). Mapa w filtrze: slug strony → ID kategorii. */
+add_action( 'template_redirect', function () {
+	if ( ! is_page() ) {
+		return;
+	}
+	$map  = (array) apply_filters( 'rajled/pages/redirect_to_category', array( 'promocje' => 26932 ) );
+	$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	if ( isset( $map[ $slug ] ) ) {
+		$link = get_term_link( (int) $map[ $slug ], 'product_cat' );
+		if ( ! is_wp_error( $link ) ) {
+			wp_safe_redirect( $link, 301 );
+			exit;
+		}
+	}
+} );
