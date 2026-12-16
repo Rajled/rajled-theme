@@ -42,6 +42,7 @@ $rl_ship    = $order->get_shipping_method();
 $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 ?>
 <div class="rl-ty">
+	<?php woocommerce_output_all_notices(); ?>
 	<?php rl_part( 'checkout-steps', array( 'current' => 4, 'last' => __( 'Zamówienie przyjęte', 'rajled' ) ) ); ?>
 
 	<header class="rl-ty__head">
@@ -176,16 +177,27 @@ $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 				</dl>
 			</section>
 
-			<?php if ( ! $order->get_user_id() && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) : ?>
-				<section class="rl-ty__card rl-ty__account">
-					<h2 class="rl-ty__h2"><?php esc_html_e( 'Śledź paczki w jednym miejscu', 'rajled' ); ?></h2>
-					<p>
-						<?php
-						/* translators: %s: adres e-mail */
-						echo esc_html( sprintf( __( 'Załóż konto na adres %s – zobaczysz status paczek i pobierzesz dokumenty zakupu.', 'rajled' ), $order->get_billing_email() ) );
-						?>
-					</p>
-					<a class="rl-btn rl-btn--outline" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Załóż konto', 'rajled' ); ?></a>
+			<?php if ( ! $order->get_user_id() && ! is_user_logged_in() && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) : ?>
+				<section class="rl-ty__card rl-ty__account" aria-labelledby="rl-ty-acc">
+					<h2 class="rl-ty__h2" id="rl-ty-acc"><?php esc_html_e( 'Śledź paczki w jednym miejscu', 'rajled' ); ?></h2>
+					<?php if ( email_exists( $order->get_billing_email() ) ) : ?>
+						<p><?php esc_html_e( 'Masz już u nas konto na ten adres. Zaloguj się – zamówienie pojawi się na nim automatycznie.', 'rajled' ); ?></p>
+						<a class="rl-btn rl-btn--outline" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Zaloguj się', 'rajled' ); ?></a>
+					<?php else : ?>
+						<p>
+							<?php
+							/* translators: %s: adres e-mail */
+							echo esc_html( sprintf( __( 'Załóż konto na %s jednym kliknięciem – zobaczysz status paczek i numery przesyłek, a następne zakupy zrobisz szybciej. Hasło ustawisz z linku w e-mailu.', 'rajled' ), $order->get_billing_email() ) );
+							?>
+						</p>
+						<form method="post" class="rl-ty__accform">
+							<input type="hidden" name="rl_create_account" value="1">
+							<input type="hidden" name="rl_order" value="<?php echo esc_attr( (string) $order->get_id() ); ?>">
+							<input type="hidden" name="rl_key" value="<?php echo esc_attr( $order->get_order_key() ); ?>">
+							<?php wp_nonce_field( 'rl_create_account_' . $order->get_id(), '_rl_acc' ); ?>
+							<button type="submit" class="rl-btn"><?php esc_html_e( 'Załóż konto jednym kliknięciem', 'rajled' ); ?></button>
+						</form>
+					<?php endif; ?>
 				</section>
 			<?php endif; ?>
 

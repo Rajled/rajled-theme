@@ -395,6 +395,59 @@ class Legacy_Provider implements Provider {
 		return array( 'count' => count( $all ), 'ids' => $ids );
 	}
 
+	public function order_tracking( \WC_Order $order ): array {
+		$out = array();
+		$add = function ( string $number, string $carrier ) use ( &$out ) {
+			$number = trim( $number );
+			if ( '' === $number || isset( $out[ $number ] ) ) {
+				return;
+			}
+			$carrier        = strtolower( trim( $carrier ) );
+			$out[ $number ] = array(
+				'number'  => $number,
+				'carrier' => $carrier,
+				'url'     => $this->tracking_url( $carrier, $number ),
+			);
+		};
+		// base.com / Eight Gate: { "<numer>": { "courierService": "dpd" }, … }
+		$info = $order->get_meta( 'tracking_info' );
+		$info = is_string( $info ) ? json_decode( $info, true ) : $info;
+		if ( is_array( $info ) ) {
+			foreach ( $info as $number => $row ) {
+				$add( (string) $number, is_array( $row ) ? (string) ( $row['courierService'] ?? '' ) : '' );
+			}
+		}
+		// Wtyczka InPost (ShipX / easypack).
+		foreach ( (array) $order->get_meta( '_easypack_parcel_tracking' ) as $number ) {
+			if ( is_scalar( $number ) ) {
+				$add( (string) $number, 'inpost' );
+			}
+		}
+		return array_values( (array) apply_filters( 'rajled/order/tracking', $out, $order ) );
+	}
+
+	/** Link do śledzenia u przewoźnika (pusty, gdy nie znamy przewoźnika). */
+	protected function tracking_url( string $carrier, string $number ): string {
+		$urls = (array) apply_filters( 'rajled/order/tracking_urls', array(
+			'dpd'     => 'https://tracktrace.dpd.com.pl/parcelDetails?typ=1&p1=%s',
+			'inpost'  => 'https://inpost.pl/sledzenie-przesylek?number=%s',
+			'paczkomaty' => 'https://inpost.pl/sledzenie-przesylek?number=%s',
+			'dhl'     => 'https://www.dhl.com/pl-pl/home/sledzenie.html?tracking-id=%s',
+			'gls'     => 'https://gls-group.com/PL/pl/sledzenie-paczek?match=%s',
+			'ups'     => 'https://www.ups.com/track?loc=pl_PL&tracknum=%s',
+			'fedex'   => 'https://www.fedex.com/fedextrack/?trknbr=%s',
+			'pocztex' => 'https://emonitoring.poczta-polska.pl/?numer=%s',
+			'poczta'  => 'https://emonitoring.poczta-polska.pl/?numer=%s',
+			'orlen'   => 'https://www.orlenpaczka.pl/sledz-paczke/?numer=%s',
+		) );
+		foreach ( $urls as $key => $pattern ) {
+			if ( '' !== $carrier && false !== strpos( $carrier, (string) $key ) ) {
+				return sprintf( (string) $pattern, rawurlencode( $number ) );
+			}
+		}
+		return '';
+	}
+
 	public function supports( string $feature ): bool {
 		// Monit o kilku paczkach, silnik wysyłek, data dostawy do hurtowni – dopiero z modułem ZARZĄDZANIE.
 		return in_array( $feature, (array) apply_filters( 'rajled/legacy/features', array() ), true );
