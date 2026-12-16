@@ -49,6 +49,14 @@ add_filter( 'the_content', function ( $html ) {
 		return $html;
 	}
 	$html = preg_replace( '#<h1(\b[^>]*)>(.*?)</h1>#is', '<h2$1>$2</h2>', (string) $html );
+	// Pierwszy nagłówek identyczny z tytułem strony (dawny H1 Elementora) – usunięty, żeby się nie powtarzał.
+	$title = mb_strtolower( trim( wp_strip_all_tags( get_the_title() ) ) );
+	$html  = preg_replace_callback(
+		'#^(\s*(?:<(?:section|header|div)\b[^>]*>\s*)*)<h2\b[^>]*>(.*?)</h2>#is',
+		fn( $m ) => mb_strtolower( trim( wp_strip_all_tags( $m[2] ) ) ) === $title ? $m[1] : $m[0],
+		(string) $html,
+		1
+	);
 	$html = preg_replace( '#\sstyle=("|\')[^"\']*\1#i', '', (string) $html );
 	$html = preg_replace( '#<p>(?:\s|&nbsp;|<br\s*/?>)*</p>#i', '', (string) $html );
 	$html = preg_replace( '#(<table\b.*?</table>)#is', '<div class="rl-table" tabindex="0" role="region" aria-label="' . esc_attr__( 'Tabela (przewijana w poziomie)', 'rajled' ) . '">$1</div>', (string) $html );
