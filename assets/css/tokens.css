@@ -43,6 +43,14 @@
 	--rl-hero-sub: #3b463e;
 	--rl-hero-accent: #1a8f3c;
 	--rl-hero-overlay: linear-gradient(90deg, #f5f6f3 0%, rgba(245, 246, 243, .94) 38%, rgba(245, 246, 243, .45) 75%, rgba(245, 246, 243, .1) 100%);
+	--rl-hero-panel: #ffffff;
+	--rl-hero-line: #e4e7e2;
+	--rl-hero-muted: #5d6860;
+	--rl-hero-sale: #c62828;
+	/* Neon (tylko w hero): jasny – ciemniejsza zieleń z poświatą, ciemny – świecąca rurka */
+	--rl-neon-on: #14843a;
+	--rl-neon-off: #8aa190;
+	--rl-neon-glow: 0 0 10px rgba(57, 211, 83, .55), 0 0 24px rgba(57, 211, 83, .35);
 }
 
 [data-theme="dark"] {
@@ -58,4 +66,11 @@
 	--rl-hero-sub: #e3e8e4;
 	--rl-hero-accent: var(--rl-accent);
 	--rl-hero-overlay: linear-gradient(90deg, #101510 0%, rgba(16, 21, 16, .92) 38%, rgba(16, 21, 16, .35) 75%, rgba(16, 21, 16, .15) 100%);
+	--rl-hero-panel: #182018;
+	--rl-hero-line: #2a342a;
+	--rl-hero-muted: #b9c2bb;
+	--rl-hero-sale: #ff8a80;
+	--rl-neon-on: #eaffef;
+	--rl-neon-off: #4d6653;
+	--rl-neon-glow: 0 0 1px #fff, 0 0 6px #39d353, 0 0 14px #39d353, 0 0 28px rgba(57, 211, 83, .75), 0 0 56px rgba(57, 211, 83, .45);
 }

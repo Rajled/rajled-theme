@@ -95,3 +95,21 @@
 	.rl-cards { gap: 16px; }
 	.rl-card { padding: 14px; }
 }
+
+/* Neon – wyróżnienie w hero (decyzja 15.12). Po wczytaniu dwa mrugnięcia i zapalenie, potem co ok. 30 s krótkie mrugnięcie.
+   Wariant „szyld”: ciemna plakietka, świeci jak w trybie ciemnym także w jasnym. Bez animacji przy prefers-reduced-motion. */
+.rl-neon.rl-neon { display: inline-block; color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); } /* inline-block: wyróżnienie przenosi się w całości do nowej linii (łamie się w środku tylko, gdy jest dłuższe niż linia) */
+.rl-neon--plate.rl-neon--plate { --rl-neon-on: #eaffef; --rl-neon-off: #4d6653; --rl-neon-glow: 0 0 1px #fff, 0 0 6px #39d353, 0 0 14px #39d353, 0 0 28px rgba(57, 211, 83, .7); display: inline-block; padding: .02em .28em .1em; border-radius: .22em; background: #101510; }
+@media (prefers-reduced-motion: no-preference) {
+	.rl-neon.rl-neon { animation: rl-neon-on 1s .3s both, rl-neon-blink 31s 14s infinite; }
+}
+/* Zapłon: 4 szybkie mrugnięcia (ok. 60 ms), dłuższa przerwa (ok. 350 ms), zapalenie. Mały obszar – poniżej progu WCAG dla błysków. */
+@keyframes rl-neon-on {
+	0%, 7.9%, 14%, 19.9%, 25%, 31.9%, 37%, 43.9%, 50%, 84.9% { color: var(--rl-neon-off); text-shadow: none; }
+	8%, 13.9%, 20%, 24.9%, 32%, 36.9%, 44%, 49.9%, 85%, 100% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+}
+/* Co ok. 30 s: 3 szybkie mrugnięcia i krótka przerwa. */
+@keyframes rl-neon-blink {
+	0%, 95.99%, 96.2%, 96.39%, 96.6%, 96.79%, 97.6%, 100% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
+	96%, 96.19%, 96.4%, 96.59%, 96.8%, 97.59% { color: var(--rl-neon-off); text-shadow: none; }
+}

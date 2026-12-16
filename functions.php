@@ -30,6 +30,7 @@ $rajled_includes = array(
 	'inc/archive.php',
 	'inc/cart.php',
 	'inc/checkout.php',
+	'inc/home.php',
 	'inc/config.php',
 );
 
