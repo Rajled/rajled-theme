@@ -96,6 +96,7 @@ $rl_sections = array_filter( array(
 		?>
 	</div>
 
+	<?php rl_part( 'product/guides', array( 'product' => $product ) ); ?>
 	<?php rl_part( 'product/similar', array( 'product' => $product ) ); ?>
 
 	<?php do_action( 'woocommerce_after_single_product_summary' ); ?>

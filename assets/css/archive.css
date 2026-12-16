@@ -7,11 +7,6 @@
 .rl-archive__intro a { color: var(--rl-accent-text); font-weight: 600; }
 
 /* Przyciski kategorii: na telefonie przewijane w poziomie */
-.rl-chips { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
-.rl-chips::-webkit-scrollbar { display: none; }
-.rl-chip { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(57, 211, 83, .6); border-radius: 999px; background: var(--rl-accent-soft); color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.rl-chip:hover { border-color: var(--rl-accent); background: #dff5e3; }
-.rl-chip[aria-current="page"] { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
 
 .rl-archive__layout { display: block; }
 .rl-archive__main { min-width: 0; }
@@ -70,7 +65,6 @@ body.rl-no-scroll { overflow: hidden; }
 /* ---------- Komputer ---------- */
 @media (min-width: 900px) {
 	.rl-archive__title { font-size: 32px; }
-	.rl-chips { flex-wrap: wrap; margin: 16px 0 0; padding: 0; overflow: visible; }
 	.rl-archive__layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start; }
 
 	.rl-filters, .rl-filters:target, .rl-filters.is-open { position: sticky; top: 16px; inset: auto; z-index: auto; display: flex; flex-direction: column; max-height: calc(100vh - 32px); background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); }
