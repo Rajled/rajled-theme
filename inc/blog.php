@@ -30,11 +30,23 @@ function rl_post_lead( int $id ): string {
 	return trim( $lead );
 }
 
+/**
+ * Czy treść z edytora jest pusta albo jest zaślepką (np. „Test”), a pełny tekst siedzi w starym polu „tekst”.
+ * Z tej samej reguły korzysta migracja (wp rajled migracja).
+ */
+function rl_post_content_is_placeholder( string $content, string $legacy ): bool {
+	$plain  = static fn( string $s ): string => trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $s ), ENT_QUOTES, 'UTF-8' ) ) );
+	$text   = $plain( $content );
+	$legacy = $plain( $legacy );
+	return '' === $text || ( mb_strlen( $text ) < 40 && mb_strlen( $legacy ) > 200 );
+}
+
 /** Surowa treść wpisu: edytor albo stare pole „tekst”. */
 function rl_post_body_raw( WP_Post $post ): string {
-	$body = (string) $post->post_content;
-	if ( '' === trim( wp_strip_all_tags( $body ) ) ) {
-		$body = (string) get_post_meta( $post->ID, 'tekst', true );
+	$body   = (string) $post->post_content;
+	$legacy = (string) get_post_meta( $post->ID, 'tekst', true );
+	if ( '' !== $legacy && rl_post_content_is_placeholder( $body, $legacy ) ) {
+		$body = $legacy;
 	}
 	return $body;
 }

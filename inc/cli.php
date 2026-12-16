@@ -376,8 +376,9 @@ final class Rajled_CLI {
 			// Treść: „tekst” → post_content (bez zmiany daty modyfikacji).
 			$tekst = (string) get_post_meta( $id, 'tekst', true );
 			if ( '' !== trim( wp_strip_all_tags( $tekst ) ) ) {
-				if ( '' === trim( wp_strip_all_tags( (string) $post->post_content ) ) ) {
-					$this->wiersz( $opis, 'treść ← tekst', 'ustawi', mb_strlen( $tekst ) . ' znaków, H2: ' . preg_match_all( '#<h2\b#i', $tekst ) );
+				if ( rl_post_content_is_placeholder( (string) $post->post_content, $tekst ) ) {
+					$zaslepka = trim( wp_strip_all_tags( (string) $post->post_content ) );
+					$this->wiersz( $opis, 'treść ← tekst', 'ustawi', mb_strlen( $tekst ) . ' znaków, H2: ' . preg_match_all( '#<h2\b#i', $tekst ) . ( '' !== $zaslepka ? ' (zastępuje „' . mb_substr( $zaslepka, 0, 20 ) . '”)' : '' ) );
 					if ( $this->zapis ) {
 						global $wpdb;
 						$this->cofanie[] = array( 't' => 'post', 'id' => $id, 'pole' => 'post_content', 'stare' => (string) $post->post_content );
