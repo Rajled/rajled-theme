@@ -61,6 +61,7 @@ $rl_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url
 		</nav>
 
 		<div class="rl-header__actions">
+			<?php rajled_slot( 'header.trust' ); ?>
 			<?php if ( rl_theme_toggle_enabled() ) : ?>
 				<button type="button" class="rl-iconbtn rl-theme-toggle" data-rl-theme-toggle aria-label="<?php esc_attr_e( 'Zmień wygląd: jasny lub ciemny', 'rajled' ); ?>">
 					<span class="rl-theme-toggle__moon"><?php echo rl_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>

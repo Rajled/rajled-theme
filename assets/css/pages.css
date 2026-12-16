@@ -1,0 +1,55 @@
+/* Rajled – strony informacyjne (dostawa, płatności, zwroty, regulamin, kontakt…).
+   Telefon: menu działu rozwijane pod tytułem; od 1000 px menu w kolumnie po prawej (przyklejone). */
+
+.rl-info { display: block; }
+.rl-page__title { margin: 0 0 16px; font-size: 28px; font-weight: 700; line-height: 1.2; }
+.rl-page__body.rl-prose { max-width: 72ch; padding: 20px 18px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); font-size: 16px; line-height: 1.7; color: var(--rl-text); }
+.rl-page__body h2 { margin: 28px 0 10px; font-size: 21px; font-weight: 700; line-height: 1.3; }
+.rl-page__body h3 { margin: 22px 0 8px; font-size: 18px; font-weight: 700; }
+.rl-page__body h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; }
+.rl-page__body > :first-child, .rl-page__body section > :first-child, .rl-page__body header > :first-child { margin-top: 0; }
+.rl-page__body p, .rl-page__body ul, .rl-page__body ol { margin: 0 0 14px; }
+.rl-page__body li + li { margin-top: 4px; }
+.rl-page__body a { color: var(--rl-accent-text); font-weight: 600; overflow-wrap: anywhere; }
+.rl-page__body img { max-width: 100%; height: auto; border-radius: 12px; }
+.rl-page__body hr { margin: 24px 0; border: 0; border-top: 1px solid var(--rl-border); }
+.rl-page__body details { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--rl-border); border-radius: 12px; }
+.rl-page__body summary { font-weight: 700; cursor: pointer; }
+.rl-page__body.is-app { max-width: none; }
+.rl-page__updated { margin: 12px 0 0; font-size: 13px; color: var(--rl-muted); }
+
+/* Tabele (np. koszty dostawy): przewijane w poziomie na telefonie */
+.rl-table { max-width: 100%; margin: 0 0 16px; overflow-x: auto; border: 1px solid var(--rl-border); border-radius: 12px; }
+.rl-table:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.rl-table table { width: 100%; min-width: 520px; margin: 0; border-collapse: collapse; font-size: 14px; }
+.rl-table td, .rl-table th { padding: 10px 12px; border-bottom: 1px solid var(--rl-border); text-align: left; vertical-align: top; }
+.rl-table tr:last-child td { border-bottom: 0; }
+.rl-table tr:first-child td, .rl-table th { background: var(--rl-bg); font-weight: 700; }
+
+/* Menu działu */
+.rl-info__nav-h { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--rl-muted); text-transform: uppercase; letter-spacing: .05em; }
+.rl-info__nav-h:first-child { margin-top: 0; }
+.rl-info__nav ul { margin: 0; padding: 0; list-style: none; }
+.rl-info__nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.rl-info__nav a:hover { background: var(--rl-bg); }
+.rl-info__nav a[aria-current="page"] { background: var(--rl-text); color: #fff; }
+.rl-info__nav--inline { max-width: 72ch; margin: 0 0 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); }
+.rl-info__nav--inline summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+.rl-info__nav--inline summary::-webkit-details-marker { display: none; }
+.rl-info__nav--inline summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.rl-info__nav--inline[open] summary::after { transform: rotate(-135deg); }
+.rl-info__nav--inline > :not(summary) { margin-left: 8px; margin-right: 8px; }
+.rl-info__nav--inline > ul:last-child { margin-bottom: 10px; }
+.rl-info__nav--side { display: none; }
+
+@media (min-width: 700px) {
+	.rl-page__title { font-size: 34px; }
+	.rl-page__body.rl-prose { padding: 28px 32px; }
+}
+
+@media (min-width: 1000px) {
+	.rl-info.has-nav { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+	.rl-info__nav--inline { display: none; }
+	.rl-info__nav--side { display: block; position: sticky; top: 96px; padding: 16px 12px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+	.rl-info__nav--side .rl-info__nav-h { padding: 0 12px; }
+}

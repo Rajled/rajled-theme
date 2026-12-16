@@ -1,12 +1,6 @@
 /* Rajled – Poradnik: lista wpisów (kategorie, tagi) i wpis. Styl kart jak w sklepie.
    Telefon: jedna kolumna, spis treści rozwijany pod leadem; od 1100 px spis treści w kolumnie obok (przyklejony). */
 
-/* Okruszki */
-.rl-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; color: var(--rl-muted); }
-.rl-crumbs li + li::before { content: "›"; margin: 0 8px; }
-.rl-crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--rl-muted); }
-.rl-crumbs a:hover { color: var(--rl-text); }
-
 /* Lista */
 .rl-blog__head { margin: 0 0 4px; }
 .rl-blog__title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; }
