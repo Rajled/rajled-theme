@@ -74,3 +74,17 @@
 @media (prefers-reduced-motion: reduce) {
 	.rl-menu { transition: none !important; }
 }
+
+/* Znaczek Trusted Shops w nagłówku (slot header.trust): tylko na szerokim ekranie */
+.rl-slot[data-slot="header.trust"] { display: none; }
+.rl-trust { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.rl-trust__logo { display: block; width: auto; height: 32px; border-radius: 6px; background: #fff; }
+.rl-trust__icon { display: inline-flex; color: var(--rl-accent-text); }
+.rl-trust__text { display: flex; flex-direction: column; line-height: 1.2; }
+.rl-trust__text strong { font-size: 12px; font-weight: 700; }
+.rl-trust__text span { font-size: 11px; opacity: .8; }
+.rl-trust--header { padding: 0 12px 0 6px; border: 1px solid var(--rl-head-outline); border-radius: 999px; color: var(--rl-head-text); }
+.rl-trust--header:hover { border-color: var(--rl-accent); }
+@media (min-width: 1100px) {
+	.rl-slot[data-slot="header.trust"] { display: block; margin-right: 4px; }
+}

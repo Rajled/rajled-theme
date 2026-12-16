@@ -21,6 +21,7 @@ $rl_menus = array(
 			<?php if ( $rl_tel ) : ?><p><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $rl_tel ) ); ?>"><?php echo esc_html( $rl_tel ); ?></a></p><?php endif; ?>
 			<?php if ( $rl_mail ) : ?><p><a href="mailto:<?php echo esc_attr( antispambot( $rl_mail ) ); ?>"><?php echo esc_html( antispambot( $rl_mail ) ); ?></a></p><?php endif; ?>
 			<?php if ( $rl_hours ) : ?><p><?php echo esc_html( $rl_hours ); ?></p><?php endif; ?>
+			<?php rajled_slot( 'footer.trust' ); ?>
 		</div>
 		<?php foreach ( $rl_menus as $rl_loc => $rl_title ) : ?>
 			<?php if ( has_nav_menu( $rl_loc ) ) : ?>

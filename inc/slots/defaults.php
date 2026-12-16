@@ -46,3 +46,13 @@ function rl_slot_home_hero( array $args ): void {
 	rl_part( 'slots/home-hero', array( 'hero' => $hero ) );
 }
 add_action( 'rajled/slot/home.hero', 'rl_slot_home_hero', 10, 1 );
+
+/* Znaczek Trusted Shops w nagłówku i stopce (wtyczka TS może podpiąć własny widżet tą samą akcją albo shortcodem w ustawieniach). */
+add_action( 'rajled/slot/header.trust', function () {
+	if ( rl_option( 'rl_ts_header', true ) ) {
+		rl_part( 'slots/trust-badge', array( 'place' => 'header' ) );
+	}
+} );
+add_action( 'rajled/slot/footer.trust', function () {
+	rl_part( 'slots/trust-badge', array( 'place' => 'footer' ) );
+} );
