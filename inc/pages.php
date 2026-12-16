@@ -83,4 +83,12 @@ add_action( 'template_redirect', function () {
 			exit;
 		}
 	}
+	// Stare strony zastąpione przez widoki motywu (np. dawny układ zamówienia z Elementora).
+	$urls = (array) apply_filters( 'rajled/pages/redirect_to_url', array(
+		'twoje-zamowienie' => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '',
+	) );
+	if ( ! empty( $urls[ $slug ] ) ) {
+		wp_safe_redirect( $urls[ $slug ], 301 );
+		exit;
+	}
 } );

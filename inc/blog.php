@@ -30,11 +30,23 @@ function rl_post_lead( int $id ): string {
 	return trim( $lead );
 }
 
+/**
+ * Czy treść z edytora jest pusta albo jest zaślepką (np. „Test”), a pełny tekst siedzi w starym polu „tekst”.
+ * Z tej samej reguły korzysta migracja (wp rajled migracja).
+ */
+function rl_post_content_is_placeholder( string $content, string $legacy ): bool {
+	$plain  = static fn( string $s ): string => trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $s ), ENT_QUOTES, 'UTF-8' ) ) );
+	$text   = $plain( $content );
+	$legacy = $plain( $legacy );
+	return '' === $text || ( mb_strlen( $text ) < 40 && mb_strlen( $legacy ) > 200 );
+}
+
 /** Surowa treść wpisu: edytor albo stare pole „tekst”. */
 function rl_post_body_raw( WP_Post $post ): string {
-	$body = (string) $post->post_content;
-	if ( '' === trim( wp_strip_all_tags( $body ) ) ) {
-		$body = (string) get_post_meta( $post->ID, 'tekst', true );
+	$body   = (string) $post->post_content;
+	$legacy = (string) get_post_meta( $post->ID, 'tekst', true );
+	if ( '' !== $legacy && rl_post_content_is_placeholder( $body, $legacy ) ) {
+		$body = $legacy;
 	}
 	return $body;
 }
@@ -126,7 +138,7 @@ function rl_post_faq( int $id ): array {
 
 /** Produkty z poradnika: rl_produkty albo stare produkty_wskazane; tylko opublikowane i widoczne. */
 function rl_post_products( int $id, int $limit = 8 ): array {
-	$ids = array_map( 'intval', (array) rl_field( 'rl_produkty', $id ) );
+	$ids = array_filter( array_map( 'intval', (array) rl_field( 'rl_produkty', $id ) ) );
 	if ( ! $ids ) {
 		$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'produkty_wskazane', true ) ) );
 	}
@@ -143,9 +155,12 @@ function rl_post_products( int $id, int $limit = 8 ): array {
 	return $out;
 }
 
-/** Zdjęcia ze starej galerii wpisu (ID załączników). */
+/** Galeria wpisu: rl_galeria albo stare „galeria” (ID załączników). */
 function rl_post_gallery( int $id ): array {
-	$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'galeria', true ) ) );
+	$ids = array_map( 'intval', (array) rl_field( 'rl_galeria', $id ) );
+	if ( ! array_filter( $ids ) ) {
+		$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'galeria', true ) ) );
+	}
 	return array_values( array_filter( $ids, fn( $a ) => $a && wp_attachment_is_image( $a ) ) );
 }
 
@@ -164,7 +179,7 @@ function rl_post_primary_category( int $id ): ?WP_Term {
 
 /** Powiązane wpisy: rl_powiazane albo najnowsze z głównej kategorii. */
 function rl_post_related( WP_Post $post, int $limit = 3 ): array {
-	$ids = array_map( 'intval', (array) rl_field( 'rl_powiazane', $post->ID ) );
+	$ids = array_filter( array_map( 'intval', (array) rl_field( 'rl_powiazane', $post->ID ) ) );
 	if ( $ids ) {
 		return get_posts( array( 'post__in' => $ids, 'orderby' => 'post__in', 'numberposts' => $limit, 'ignore_sticky_posts' => true ) );
 	}

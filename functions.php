@@ -35,6 +35,7 @@ $rajled_includes = array(
 	'inc/blog.php',
 	'inc/pages.php',
 	'inc/config.php',
+	'inc/cli.php',
 );
 
 foreach ( $rajled_includes as $rajled_file ) {
