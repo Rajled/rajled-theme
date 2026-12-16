@@ -10,6 +10,8 @@ global $wp_query;
 $rl_user = get_queried_object();
 $rl_e    = $rl_user instanceof WP_User ? rl_expert_data( $rl_user ) : null;
 $rl_page = max( 1, (int) get_query_var( 'paged' ) );
+$rl_ids  = $rl_e ? rl_advisor_post_ids( (int) $rl_user->ID ) : array();
+$rl_q    = new WP_Query( array( 'post_type' => 'post', 'post__in' => $rl_ids ?: array( 0 ), 'posts_per_page' => 12, 'paged' => $rl_page, 'ignore_sticky_posts' => true ) );
 ?>
 <div class="rl-wrap rl-content">
 	<?php if ( $rl_e ) : ?>
@@ -44,17 +46,18 @@ $rl_page = max( 1, (int) get_query_var( 'paged' ) );
 		</header>
 
 		<h2 class="rl-expert__h2"><?php esc_html_e( 'Poradniki', 'rajled' ); ?></h2>
-		<?php if ( have_posts() ) : ?>
+		<?php if ( $rl_q->have_posts() ) : ?>
 			<ul class="rl-blog__grid">
 				<?php
-				while ( have_posts() ) :
-					the_post();
+				while ( $rl_q->have_posts() ) :
+					$rl_q->the_post();
 					?>
 					<li><?php rl_part( 'blog/card', array( 'post' => get_post(), 'heading' => 'h3' ) ); ?></li>
 				<?php endwhile; ?>
+				<?php wp_reset_postdata(); ?>
 			</ul>
 			<?php
-			$rl_links = paginate_links( array( 'current' => $rl_page, 'total' => (int) $wp_query->max_num_pages, 'type' => 'list', 'prev_text' => __( '← Nowsze', 'rajled' ), 'next_text' => __( 'Starsze →', 'rajled' ) ) );
+			$rl_links = paginate_links( array( 'current' => $rl_page, 'total' => (int) $rl_q->max_num_pages, 'type' => 'list', 'prev_text' => __( '← Nowsze', 'rajled' ), 'next_text' => __( 'Starsze →', 'rajled' ) ) );
 			if ( $rl_links ) :
 				?>
 				<nav class="rl-pager" aria-label="<?php esc_attr_e( 'Strony poradników', 'rajled' ); ?>"><?php echo wp_kses_post( $rl_links ); ?></nav>

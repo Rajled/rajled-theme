@@ -552,3 +552,48 @@ add_action( 'template_redirect', function () {
 add_action( 'init', function () {
 	remove_action( 'template_redirect', 'wc_disable_author_archives_for_customers', 10 );
 }, 20 );
+
+/** ID poradników doradcy: przypisane polem „Autor (doradca)” albo napisane przez niego bez innego doradcy w polu. */
+function rl_advisor_post_ids( int $uid ): array {
+	$by_field = get_posts( array( 'post_type' => 'post', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => 'rl_autor', 'meta_value' => $uid ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	$own      = get_posts(
+		array(
+			'post_type'   => 'post',
+			'numberposts' => -1,
+			'fields'      => 'ids',
+			'author'      => $uid,
+			'meta_query'  => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+				'relation' => 'OR',
+				array( 'key' => 'rl_autor', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => 'rl_autor', 'value' => '' ),
+			),
+		)
+	);
+	return array_values( array_unique( array_map( 'intval', array_merge( $by_field, $own ) ) ) );
+}
+
+/* Tytuł strony doradcy: samo imię (zamiast nazwy konta z nazwiskiem) – WordPress i Rank Math. */
+function rl_advisor_title(): string {
+	$e = rl_expert_data( get_queried_object() );
+	return trim( $e['name'] . ( $e['role'] ? ' – ' . $e['role'] : '' ) ) . ' | ' . get_bloginfo( 'name' );
+}
+add_filter( 'pre_get_document_title', function ( $title ) {
+	return is_author() && get_queried_object() instanceof WP_User ? rl_advisor_title() : $title;
+}, 99 );
+add_filter( 'rank_math/frontend/title', function ( $title ) {
+	return is_author() && get_queried_object() instanceof WP_User ? rl_advisor_title() : $title;
+}, 99 );
+add_filter( 'rank_math/opengraph/facebook/og_title', function ( $title ) {
+	return is_author() && get_queried_object() instanceof WP_User ? rl_advisor_title() : $title;
+}, 99 );
+/* Rank Math na stronie autora: bez własnego ProfilePage/Person (pełna nazwa konta) – generuje author.php. */
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( is_author() && is_array( $data ) ) {
+		foreach ( $data as $key => $entity ) {
+			if ( array_intersect( (array) ( $entity['@type'] ?? array() ), array( 'ProfilePage', 'Person', 'CollectionPage' ) ) ) {
+				unset( $data[ $key ] );
+			}
+		}
+	}
+	return $data;
+}, 99 );
