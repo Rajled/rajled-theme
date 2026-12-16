@@ -28,23 +28,7 @@ add_action( 'after_setup_theme', function () {
 	add_image_size( 'rl-cover', 1600, 686, true );     // okładka wpisu (21:9)
 } );
 
-/* Typ treści „Eksperci” – autorzy poradników (schema Person). */
-add_action( 'init', function () {
-	register_post_type( 'ekspert', array(
-		'labels'       => array(
-			'name'          => __( 'Eksperci', 'rajled' ),
-			'singular_name' => __( 'Ekspert', 'rajled' ),
-			'add_new_item'  => __( 'Dodaj eksperta', 'rajled' ),
-			'edit_item'     => __( 'Edytuj eksperta', 'rajled' ),
-		),
-		'public'       => true,
-		'has_archive'  => false,
-		'rewrite'      => array( 'slug' => 'eksperci' ),
-		'menu_icon'    => 'dashicons-id',
-		'supports'     => array( 'title', 'editor', 'thumbnail' ),
-		'show_in_rest' => false,
-	) );
-} );
+/* Autorzy poradników: doradcy to użytkownicy WordPressa z profilem eksperta (ACF na profilu, inc/blog.php). */
 
 /* Mniej zbędnych elementów w <head>. */
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

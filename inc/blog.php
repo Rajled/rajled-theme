@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Czy bieżący widok to blog (lista, kategoria, tag albo wpis). */
 function rl_is_blog_view(): bool {
-	return is_home() || is_category() || is_tag() || is_singular( 'post' ) || is_page( 'poradnik' );
+	return is_home() || is_category() || is_tag() || is_author() || is_singular( 'post' ) || is_page( 'poradnik' );
 }
 
 /** Adres listy poradników (strona wpisów WordPressa albo strona „Poradnik”). */
@@ -257,7 +257,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /* Lista poradników: 12 na stronę (także kategorie i tagi). */
 add_action( 'pre_get_posts', function ( WP_Query $q ) {
-	if ( ! is_admin() && $q->is_main_query() && ( $q->is_home() || $q->is_category() || $q->is_tag() ) ) {
+	if ( ! is_admin() && $q->is_main_query() && ( $q->is_home() || $q->is_category() || $q->is_tag() || $q->is_author() ) ) {
 		$q->set( 'posts_per_page', 12 );
 	}
 } );
@@ -290,3 +290,186 @@ add_action( 'wp_head', function () {
 function rl_blog_intro(): string {
 	return (string) apply_filters( 'rajled/blog/intro', __( 'Jak dobrać światło do pomieszczenia, zasilacz do taśmy LED czy oprawę do ogrodu – praktyczne porady z parametrami i gotowymi zestawami produktów.', 'rajled' ) );
 }
+
+/* ---------- Doradcy (autorzy poradników) = użytkownicy z profilem eksperta ---------- */
+
+/** Czy użytkownik jest doradcą Rajled (pole „Doradca Rajled” na profilu). */
+function rl_is_advisor( int $user_id ): bool {
+	return $user_id && (bool) get_user_meta( $user_id, 'rl_doradca', true );
+}
+
+/** Autor wpisu: pole rl_autor albo autor wpisu, jeśli jest doradcą; inaczej brak („Zespół Rajled”). */
+function rl_post_expert( WP_Post $post ): ?WP_User {
+	$uid = (int) rl_field( 'rl_autor', $post->ID );
+	if ( ! $uid && rl_is_advisor( (int) $post->post_author ) ) {
+		$uid = (int) $post->post_author;
+	}
+	$user = $uid ? get_userdata( $uid ) : false;
+	return $user instanceof WP_User ? $user : null;
+}
+
+/** Dane doradcy do wyświetlenia i schema Person. */
+function rl_expert_data( WP_User $user ): array {
+	$profiles = array();
+	foreach ( (array) rl_field( 'rl_profile', 'user_' . $user->ID ) as $row ) {
+		$url = is_array( $row ) ? (string) ( $row['url'] ?? reset( $row ) ) : '';
+		if ( $url && wp_http_validate_url( $url ) ) {
+			$profiles[] = $url;
+		}
+	}
+	return array(
+		'name'     => $user->display_name,
+		'role'     => (string) rl_field( 'rl_funkcja', 'user_' . $user->ID ),
+		'quals'    => (string) rl_field( 'rl_kwalifikacje', 'user_' . $user->ID ),
+		'bio'      => (string) get_user_meta( $user->ID, 'description', true ),
+		'avatar'   => (int) rl_field( 'rl_avatar', 'user_' . $user->ID ),
+		'url'      => get_author_posts_url( $user->ID ),
+		'profiles' => $profiles,
+	);
+}
+
+/** Zdjęcie doradcy: pole rl_avatar albo Gravatar. */
+function rl_expert_avatar( WP_User $user, int $size = 64 ): string {
+	$img = (int) rl_field( 'rl_avatar', 'user_' . $user->ID );
+	if ( $img ) {
+		return wp_get_attachment_image( $img, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'width' => $size, 'height' => $size ) );
+	}
+	return (string) get_avatar( $user->ID, $size, '', '', array( 'loading' => 'lazy' ) );
+}
+
+/* Pole „Autor (doradca)” we wpisie: tylko doradcy. */
+add_filter( 'acf/fields/user/query/name=rl_autor', function ( $args ) {
+	$args['meta_query'] = array( array( 'key' => 'rl_doradca', 'value' => '1' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery -- lista w panelu
+	return $args;
+} );
+
+/* Strona autora: tylko doradcy mają publiczny profil (inne konta – 404, bez ujawniania loginów). */
+add_action( 'template_redirect', function () {
+	if ( is_author() && ! rl_is_advisor( (int) get_queried_object_id() ) ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+	}
+} );
+
+/* ---------- Dane strukturalne wpisu: BlogPosting + BreadcrumbList (Rank Math: bez dublowania) ---------- */
+
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_singular( 'post' ) || ! is_array( $data ) ) {
+		return $data;
+	}
+	foreach ( $data as $key => $entity ) {
+		$type = (array) ( $entity['@type'] ?? array() );
+		if ( array_intersect( $type, array( 'Article', 'BlogPosting', 'NewsArticle', 'BreadcrumbList', 'FAQPage' ) ) ) {
+			unset( $data[ $key ] ); // generuje motyw (inc/blog.php)
+		}
+	}
+	return $data;
+}, 99 );
+
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	$post = get_post();
+	if ( ! $post ) {
+		return;
+	}
+	$url     = (string) get_permalink( $post );
+	$cat     = rl_post_primary_category( $post->ID );
+	$lead    = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( rl_post_lead( $post->ID ) ) ) );
+	$updated = rl_post_updated( $post ) ?: (int) get_post_modified_time( 'U', true, $post );
+	$words   = count( preg_split( '/\s+/u', trim( wp_strip_all_tags( rl_post_body_raw( $post ) ) ) ) ?: array() );
+	$org     = array(
+		'@type' => 'Organization',
+		'@id'   => home_url( '/#organization' ),
+		'name'  => (string) ( rl_option( 'rl_firma', '' ) ?: get_bloginfo( 'name' ) ),
+		'url'   => home_url( '/' ),
+	);
+	$logo = (int) rl_option( 'rl_logo_jasne', 0 );
+	if ( $logo && ( $src = wp_get_attachment_image_src( $logo, 'full' ) ) ) {
+		$org['logo'] = array( '@type' => 'ImageObject', 'url' => $src[0], 'width' => $src[1], 'height' => $src[2] );
+	}
+	$expert = rl_post_expert( $post );
+	if ( $expert ) {
+		$e      = rl_expert_data( $expert );
+		$author = array_filter(
+			array(
+				'@type'       => 'Person',
+				'@id'         => $e['url'] . '#person',
+				'name'        => $e['name'],
+				'url'         => $e['url'],
+				'jobTitle'    => $e['role'],
+				'description' => $e['quals'] ?: wp_strip_all_tags( $e['bio'] ),
+				'image'       => $e['avatar'] ? (string) wp_get_attachment_image_url( $e['avatar'], 'thumbnail' ) : '',
+				'sameAs'      => $e['profiles'],
+				'worksFor'    => array( '@id' => $org['@id'] ),
+			)
+		);
+	} else {
+		$author = array( '@id' => $org['@id'] );
+	}
+	$article = array(
+		'@type'            => 'BlogPosting',
+		'@id'              => $url . '#article',
+		'mainEntityOfPage' => $url,
+		'url'              => $url,
+		'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
+		'description'      => (string) ( get_post_meta( $post->ID, 'rank_math_description', true ) ?: rl_post_excerpt( $post, 160 ) ),
+		'abstract'         => $lead,
+		'datePublished'    => get_post_time( 'c', true, $post ),
+		'dateModified'     => gmdate( 'c', $updated ),
+		'author'           => $author,
+		'publisher'        => array( '@id' => $org['@id'] ),
+		'inLanguage'       => 'pl-PL',
+		'wordCount'        => $words,
+		'isPartOf'         => array( '@type' => 'Blog', '@id' => rl_blog_url() . '#blog', 'name' => __( 'Poradnik Rajled', 'rajled' ), 'url' => rl_blog_url() ),
+	);
+	if ( has_post_thumbnail( $post ) && ( $img = wp_get_attachment_image_src( (int) get_post_thumbnail_id( $post ), 'full' ) ) ) {
+		$article['image'] = array( '@type' => 'ImageObject', 'url' => $img[0], 'width' => $img[1], 'height' => $img[2] );
+	}
+	if ( $cat ) {
+		$article['articleSection'] = $cat->name;
+	}
+	$tags = get_the_tags( $post->ID );
+	if ( $tags ) {
+		$article['keywords'] = implode( ', ', wp_list_pluck( $tags, 'name' ) );
+	}
+	$cites = array();
+	foreach ( (array) rl_field( 'rl_zrodla', $post->ID ) as $row ) {
+		if ( is_array( $row ) && ! empty( $row['tytul'] ) ) {
+			$cites[] = array_filter( array( '@type' => 'CreativeWork', 'name' => (string) $row['tytul'], 'url' => (string) ( $row['url'] ?? '' ) ) );
+		}
+	}
+	if ( $cites ) {
+		$article['citation'] = $cites;
+	}
+	$about = array();
+	foreach ( rl_post_products( $post->ID, 8 ) as $p ) {
+		$about[] = array( '@type' => 'Product', 'name' => $p->get_name(), 'url' => $p->get_permalink() );
+	}
+	if ( $about ) {
+		$article['mentions'] = $about;
+	}
+	$crumbs = array(
+		array( home_url( '/' ), __( 'Strona główna', 'rajled' ) ),
+		array( rl_blog_url(), __( 'Poradnik', 'rajled' ) ),
+	);
+	if ( $cat ) {
+		$crumbs[] = array( (string) get_category_link( $cat ), $cat->name );
+	}
+	$crumbs[] = array( $url, wp_strip_all_tags( get_the_title( $post ) ) );
+	$list     = array();
+	foreach ( $crumbs as $i => $c ) {
+		$list[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[1], 'item' => $c[0] );
+	}
+	$graph = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array(
+			$article,
+			$org,
+			array( '@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $list ),
+		),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+}, 30 );

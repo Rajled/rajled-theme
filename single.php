@@ -23,8 +23,8 @@ while ( have_posts() ) :
 	$rl_faq      = rl_post_faq( $rl_id );
 	$rl_cta      = (array) rl_field( 'rl_cta', $rl_id );
 	$rl_sources  = array_filter( (array) rl_field( 'rl_zrodla', $rl_id ), fn( $r ) => is_array( $r ) && ! empty( $r['tytul'] ) );
-	$rl_author   = rl_field( 'rl_autor', $rl_id );
-	$rl_author   = is_numeric( $rl_author ) ? get_post( (int) $rl_author ) : $rl_author;
+	$rl_author   = rl_post_expert( $rl_post );
+	$rl_expert   = $rl_author ? rl_expert_data( $rl_author ) : null;
 	$rl_updated  = rl_post_updated( $rl_post );
 	$rl_toc      = $rl_sec['toc'];
 	if ( $rl_products ) {
@@ -52,8 +52,10 @@ while ( have_posts() ) :
 			<header class="rl-post__head">
 				<h1 class="rl-post__title"><?php echo wp_kses_post( rl_no_orphans( esc_html( get_the_title() ) ) ); ?></h1>
 				<p class="rl-post__meta">
-					<?php if ( $rl_author instanceof WP_Post ) : ?>
-						<span><?php echo esc_html( get_the_title( $rl_author ) ); ?></span>
+					<?php if ( $rl_expert ) : ?>
+						<span><a href="<?php echo esc_url( $rl_expert['url'] ); ?>"><?php echo esc_html( $rl_expert['name'] ); ?></a></span>
+					<?php else : ?>
+						<span><?php esc_html_e( 'Zespół Rajled', 'rajled' ); ?></span>
 					<?php endif; ?>
 					<span><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></span>
 					<?php if ( $rl_updated ) : ?>
@@ -221,18 +223,17 @@ while ( have_posts() ) :
 						</section>
 					<?php endif; ?>
 
-					<?php if ( $rl_author instanceof WP_Post ) : ?>
-						<aside class="rl-post__author" aria-label="<?php esc_attr_e( 'Autor', 'rajled' ); ?>">
-							<?php echo get_the_post_thumbnail( $rl_author, 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php if ( $rl_expert ) : ?>
+						<aside class="rl-post__author" aria-labelledby="rl-author-h">
+							<?php echo rl_expert_avatar( $rl_author, 72 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 							<div>
-								<p class="rl-post__author-name"><a href="<?php echo esc_url( (string) get_permalink( $rl_author ) ); ?>"><?php echo esc_html( get_the_title( $rl_author ) ); ?></a></p>
-								<?php $rl_fn = (string) rl_field( 'rl_funkcja', $rl_author->ID ); ?>
-								<?php if ( $rl_fn ) : ?>
-									<p class="rl-post__author-role"><?php echo esc_html( $rl_fn ); ?></p>
+								<p class="rl-post__author-label" id="rl-author-h"><?php esc_html_e( 'Autor poradnika', 'rajled' ); ?></p>
+								<p class="rl-post__author-name"><a href="<?php echo esc_url( $rl_expert['url'] ); ?>"><?php echo esc_html( $rl_expert['name'] ); ?></a></p>
+								<?php if ( $rl_expert['role'] ) : ?>
+									<p class="rl-post__author-role"><?php echo esc_html( $rl_expert['role'] ); ?></p>
 								<?php endif; ?>
-								<?php $rl_kw = (string) rl_field( 'rl_kwalifikacje', $rl_author->ID ); ?>
-								<?php if ( $rl_kw ) : ?>
-									<p><?php echo esc_html( $rl_kw ); ?></p>
+								<?php if ( $rl_expert['quals'] ) : ?>
+									<p><?php echo esc_html( $rl_expert['quals'] ); ?></p>
 								<?php endif; ?>
 							</div>
 						</aside>

@@ -533,11 +533,11 @@
     },
     {
       "key": "field_rl_wpis_rlautor",
-      "label": "Autor (ekspert)",
+      "label": "Autor (doradca)",
       "name": "rl_autor",
       "aria-label": "",
-      "type": "post_object",
-      "instructions": "Puste = „Zespół Rajled”.",
+      "type": "user",
+      "instructions": "Lista: użytkownicy z zaznaczonym „Doradca Rajled” w profilu. Puste = autor wpisu, jeśli jest doradcą; inaczej „Zespół Rajled”.",
       "required": 0,
       "conditional_logic": 0,
       "wrapper": {
@@ -545,17 +545,10 @@
         "class": "",
         "id": ""
       },
-      "post_type": [
-        "ekspert"
-      ],
-      "post_status": [
-        "publish"
-      ],
-      "taxonomy": "",
+      "role": "",
       "return_format": "id",
       "multiple": 0,
       "allow_null": 1,
-      "ui": 1,
       "bidirectional": 0
     },
     {
@@ -649,5 +642,6 @@
   "hide_on_screen": "",
   "active": true,
   "description": "",
-  "show_in_rest": 0
+  "show_in_rest": 0,
+  "modified": 1797414768
 }
