@@ -97,6 +97,13 @@ interface Provider {
 	 */
 	public function promotions( int $limit = 4 ): array;
 
+	/**
+	 * Numery przesyłek zamówienia (dziś: meta zapisywane przez base.com / Eight Gate i wtyczkę InPost).
+	 *
+	 * @return array<int, array{number:string, carrier:string, url:string}>
+	 */
+	public function order_tracking( \WC_Order $order ): array;
+
 	/** Czy provider obsługuje daną funkcję (np. 'split_delivery_prompt', 'shipping_engine'). */
 	public function supports( string $feature ): bool;
 }

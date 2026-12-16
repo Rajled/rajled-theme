@@ -1,0 +1,170 @@
+/* Rajled – Moje konto (logowanie, pulpit, zamówienia, szczegóły, adresy, dane konta, odstąpienie od umowy).
+   Telefon: menu jako przewijany pasek zakładek; od 900 px menu w kolumnie po lewej. */
+
+.rl-acc { padding-bottom: 32px; }
+.rl-acc__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 16px; }
+.rl-acc__title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
+.rl-acc__who { margin: 0; font-size: 14px; color: var(--rl-muted); overflow-wrap: anywhere; }
+.rl-acc__layout { display: flex; flex-direction: column; gap: 16px; }
+.rl-acc__content { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rl-acc__content > p { margin: 0; }
+.rl-acc__hello { font-size: 18px; font-weight: 700; }
+.rl-acc__h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.rl-acc__lead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rl-text-2); }
+
+/* Menu konta */
+.rl-acc-nav ul { display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: none; }
+.rl-acc-nav ul::-webkit-scrollbar { display: none; }
+.rl-acc-nav li { flex: none; scroll-snap-align: start; }
+.rl-acc-nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rl-border); border-radius: 999px; background: var(--rl-surface); color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rl-acc-nav a svg { flex: none; color: var(--rl-muted); }
+.rl-acc-nav a:hover { border-color: var(--rl-accent); }
+.rl-acc-nav a[aria-current="page"] { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
+.rl-acc-nav a[aria-current="page"] svg { color: var(--rl-accent); }
+.rl-acc-nav .woocommerce-MyAccount-navigation-link--customer-logout a { color: var(--rl-muted); }
+
+/* Karty */
+.rl-acc-card { padding: 18px 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-acc-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 6px; }
+.rl-acc-card__h { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.rl-acc-card__meta { margin: 0 0 12px; font-size: 14px; color: var(--rl-text-2); }
+.rl-acc-card__note { margin: 0 0 12px; font-size: 13px; color: var(--rl-muted); }
+.rl-acc-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.rl-acc-card > .rl-ty-status { margin-top: 4px; }
+.rl-acc-empty p { margin: 6px 0 14px; color: var(--rl-text-2); font-size: 14px; }
+.rl-btn--sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
+
+/* Etapy: ukończone też na zielono */
+.rl-ty-status li.is-done { border-color: var(--rl-accent); color: var(--rl-text-2); }
+
+/* Status */
+.rl-acc-status { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rl-acc-status--ok { background: var(--rl-accent-soft); color: var(--rl-accent-text); }
+.rl-acc-status--info { background: #e8f0fa; color: #1d4f8a; }
+.rl-acc-status--warn { background: var(--rl-warn-soft); color: var(--rl-warn-text); }
+.rl-acc-status--off { background: #f1f2ef; color: var(--rl-muted); }
+
+/* Przesyłki */
+.rl-acc-track { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.rl-acc-track li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 12px; background: var(--rl-bg); font-size: 14px; }
+.rl-acc-track__carrier { font-size: 12px; font-weight: 700; color: var(--rl-muted); letter-spacing: .04em; }
+.rl-acc-track__nr { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rl-acc-track__link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: auto; color: var(--rl-accent-text); font-weight: 700; text-decoration: none; }
+.rl-acc-track__link:hover { text-decoration: underline; }
+.rl-acc-card .rl-acc-track { margin: 0 0 12px; }
+
+/* Pulpit: skróty */
+.rl-acc-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rl-acc-tile { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); color: var(--rl-text); text-decoration: none; }
+.rl-acc-tile:hover { border-color: var(--rl-accent); }
+.rl-acc-tile svg { flex: none; color: var(--rl-accent-text); }
+.rl-acc-tile span { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--rl-muted); }
+.rl-acc-tile strong { font-size: 15px; color: var(--rl-text); }
+
+/* Lista zamówień */
+.rl-acc-orders { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rl-acc-order { padding: 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-acc-order__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.rl-acc-order__nr { margin: 0; font-size: 16px; font-weight: 700; }
+.rl-acc-order__nr a { color: var(--rl-text); text-decoration: none; }
+.rl-acc-order__nr a:hover { text-decoration: underline; }
+.rl-acc-order__meta { margin: 6px 0 0; font-size: 14px; color: var(--rl-text-2); }
+.rl-acc-order__thumbs { display: flex; gap: 8px; margin: 12px 0 0; }
+.rl-acc-order__thumbs img { width: 56px; height: 56px; padding: 4px; border: 1px solid var(--rl-border); border-radius: 10px; background: #fff; object-fit: contain; }
+.rl-acc-order__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.rl-acc-order--cancelled, .rl-acc-order--failed, .rl-acc-order--refunded { background: var(--rl-bg); }
+.rl-acc-pager { display: flex; justify-content: space-between; gap: 8px; }
+
+/* Szczegóły zamówienia */
+.rl-acc-back { margin: 0; font-size: 14px; }
+.rl-acc-back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rl-accent-text); font-weight: 600; text-decoration: none; }
+.rl-acc-notes { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.rl-acc-notes li { padding: 12px; border-radius: 12px; background: var(--rl-bg); font-size: 14px; }
+.rl-acc-notes time { display: block; margin-bottom: 4px; font-size: 12px; color: var(--rl-muted); }
+.rl-acc-notes p { margin: 0; }
+.rl-acc-details { display: flex; flex-direction: column; gap: 16px; }
+.rl-acc-details .woocommerce-order-details, .rl-acc-details .woocommerce-customer-details { padding: 18px 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-acc-details h2 { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+.rl-acc-details table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rl-acc-details th, .rl-acc-details td { padding: 10px 0; border-bottom: 1px solid var(--rl-border); text-align: left; vertical-align: top; }
+.rl-acc-details thead th { font-size: 12px; font-weight: 700; color: var(--rl-muted); text-transform: uppercase; letter-spacing: .04em; }
+.rl-acc-details td:last-child, .rl-acc-details th:last-child { text-align: right; }
+.rl-acc-details tfoot th { font-weight: 600; color: var(--rl-text-2); }
+.rl-acc-details tfoot tr:last-child th, .rl-acc-details tfoot tr:last-child td { border-bottom: 0; font-size: 16px; font-weight: 700; color: var(--rl-text); }
+.rl-acc-details .product-name a { color: var(--rl-text); font-weight: 600; }
+.rl-acc-details .wc-item-meta { margin: 4px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--rl-muted); }
+.rl-acc-details .wc-item-meta p { display: inline; margin: 0; }
+.rl-acc-details .order-again { margin: 14px 0 0; }
+.rl-acc-details .order-again .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--rl-accent); color: var(--rl-accent-ink); font-weight: 700; text-decoration: none; }
+.rl-acc-details .woocommerce-columns--addresses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.rl-acc-details address { font-style: normal; font-size: 14px; line-height: 1.6; color: var(--rl-text-2); }
+.rl-acc-details address p { margin: 6px 0 0; }
+
+/* Adresy */
+.rl-acc-addresses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rl-acc-addresses address { font-style: normal; font-size: 14px; line-height: 1.7; color: var(--rl-text-2); }
+
+/* Formularze: dane konta, edycja adresu, logowanie, reset hasła, odstąpienie od umowy */
+.rl-woo .rl-acc .woocommerce-EditAccountForm, .rl-woo .rl-acc .woocommerce-address-fields, .rl-woo .rl-acc .woocommerce-OrderWithdrawalForm,
+.rl-woo form.woocommerce-ResetPassword { margin: 0; padding: 18px 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-acc .woocommerce-address-fields__field-wrapper { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; }
+.rl-woo .rl-acc .form-row, .rl-woo .woocommerce-ResetPassword .form-row, .rl-woo .rl-acc-login .form-row { margin: 0 0 14px; padding: 0; }
+.rl-woo .rl-acc .form-row label, .rl-woo .rl-acc-login .form-row label, .rl-woo .woocommerce-ResetPassword .form-row label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.rl-acc label .required, .rl-acc-login label .required { color: var(--rl-danger); text-decoration: none; }
+.rl-woo .rl-acc .form-row input.input-text, .rl-woo .rl-acc .form-row textarea, .rl-woo .rl-acc .form-row select,
+.rl-woo .rl-acc-login .form-row input.input-text, .rl-woo .woocommerce-ResetPassword .form-row input.input-text {
+	box-sizing: border-box; line-height: 1.4;
+	width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--rl-border-strong); border-radius: 12px; background: #fff; color: var(--rl-text); font: inherit; font-size: 15px; }
+.rl-acc input:focus-visible, .rl-acc textarea:focus-visible, .rl-acc select:focus-visible, .rl-acc-login input:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 1px; border-color: var(--rl-accent); }
+.rl-acc .woocommerce-invalid input.input-text { border-color: var(--rl-danger); }
+.rl-acc fieldset { margin: 8px 0 14px; padding: 14px; border: 1px solid var(--rl-border); border-radius: 12px; }
+.rl-acc legend { padding: 0 6px; font-size: 14px; font-weight: 700; }
+.rl-acc em, .rl-acc-login em { display: block; margin-top: 4px; font-size: 12px; font-style: normal; color: var(--rl-muted); }
+.rl-acc input[type="checkbox"], .rl-acc input[type="radio"], .rl-acc-login input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--rl-accent); flex: none; }
+.rl-acc-login .woocommerce-form-login__rememberme, .rl-acc .woocommerce-order-withdrawal-content__radio-label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; }
+.rl-acc .password-input, .rl-acc-login .password-input { position: relative; display: block; }
+.rl-acc .show-password-input, .rl-acc-login .show-password-input { position: absolute; top: 50%; right: 6px; width: 40px; height: 40px; transform: translateY(-50%); border: 0; background: transparent; cursor: pointer; }
+.rl-woo .rl-acc .button, .rl-woo .rl-acc button.button, .rl-woo .rl-acc a.button,
+.rl-woo .rl-acc-login .button, .rl-woo .rl-acc-login button.button, .rl-woo .woocommerce-ResetPassword button.button {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--rl-accent); color: var(--rl-accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.rl-woo .rl-acc .button:hover, .rl-woo .rl-acc-login button.button:hover, .rl-woo .woocommerce-ResetPassword button.button:hover { background: var(--rl-accent); color: var(--rl-accent-ink); filter: brightness(.95); }
+.rl-woo .rl-acc button.woocommerce-order-withdrawal-content__button--secondary { background: transparent; border: 2px solid var(--rl-accent); color: var(--rl-accent-text); }
+.rl-acc .woocommerce-order-withdrawal-content__steps { display: flex; gap: 8px; margin: 12px 0; padding: 0; list-style: none; font-size: 13px; color: var(--rl-muted); }
+.rl-acc .woocommerce-order-withdrawal-content__step--current { color: var(--rl-text); font-weight: 700; }
+.rl-acc .woocommerce-order-withdrawal-content__field-error { display: block; margin-top: 4px; font-size: 13px; color: var(--rl-danger); }
+
+/* Logowanie i rejestracja */
+.rl-acc-login__title { margin: 0 0 16px; }
+.rl-woo .woocommerce-ResetPassword { max-width: 560px; }
+.rl-acc-login { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.rl-acc-login .rl-acc-card__h { margin-bottom: 12px; font-size: 20px; }
+.rl-acc-login .rl-acc__lead { margin: -4px 0 14px; }
+.rl-woo .rl-acc-login form.login, .rl-woo .rl-acc-login form.register { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.rl-acc-login .woocommerce-form-login .form-row:has(.button) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.rl-acc-login .lost_password { margin: 4px 0 0; font-size: 14px; }
+.rl-acc-login .lost_password a, .rl-acc-login .woocommerce-privacy-policy-text a { color: var(--rl-accent-text); font-weight: 600; }
+.rl-acc-login .woocommerce-privacy-policy-text p, .rl-acc-login .u-column2 > form > p:not(.form-row) { font-size: 13px; line-height: 1.6; color: var(--rl-text-2); }
+.rl-woo .rl-acc-login button.button { width: 100%; }
+
+@media (min-width: 700px) {
+	.rl-acc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.rl-acc-addresses, .rl-acc-login, .rl-acc-details .woocommerce-columns--addresses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.rl-acc .woocommerce-address-fields__field-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.rl-acc .woocommerce-address-fields__field-wrapper .form-row-wide { grid-column: 1 / -1; }
+	.rl-acc .woocommerce-EditAccountForm .form-row-first, .rl-acc .woocommerce-EditAccountForm .form-row-last { display: inline-block; width: calc(50% - 8px); vertical-align: top; }
+	.rl-acc .woocommerce-EditAccountForm .form-row-first { margin-right: 12px; }
+	.rl-woo .rl-acc-login button.button { width: auto; }
+	.rl-acc-card, .rl-acc-order, .rl-acc-details .woocommerce-order-details, .rl-acc-details .woocommerce-customer-details { padding: 22px 24px; }
+}
+
+@media (min-width: 900px) {
+	.rl-acc__title { font-size: 30px; }
+	.rl-acc__layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+	.rl-acc-nav { position: sticky; top: 96px; }
+	.rl-acc-nav ul { flex-direction: column; gap: 4px; margin: 0; padding: 8px; overflow: visible; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+	.rl-acc-nav a { display: flex; width: 100%; border: 0; border-radius: 10px; background: transparent; }
+	.rl-acc-nav a:hover { background: var(--rl-bg); }
+	.rl-acc-nav a[aria-current="page"] { background: var(--rl-text); }
+	.rl-acc-nav .woocommerce-MyAccount-navigation-link--customer-logout { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rl-border); }
+	.rl-acc-login { max-width: 960px; }
+}
