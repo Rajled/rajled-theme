@@ -138,7 +138,7 @@ function rl_post_faq( int $id ): array {
 
 /** Produkty z poradnika: rl_produkty albo stare produkty_wskazane; tylko opublikowane i widoczne. */
 function rl_post_products( int $id, int $limit = 8 ): array {
-	$ids = array_map( 'intval', (array) rl_field( 'rl_produkty', $id ) );
+	$ids = array_filter( array_map( 'intval', (array) rl_field( 'rl_produkty', $id ) ) );
 	if ( ! $ids ) {
 		$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'produkty_wskazane', true ) ) );
 	}
@@ -179,7 +179,7 @@ function rl_post_primary_category( int $id ): ?WP_Term {
 
 /** Powiązane wpisy: rl_powiazane albo najnowsze z głównej kategorii. */
 function rl_post_related( WP_Post $post, int $limit = 3 ): array {
-	$ids = array_map( 'intval', (array) rl_field( 'rl_powiazane', $post->ID ) );
+	$ids = array_filter( array_map( 'intval', (array) rl_field( 'rl_powiazane', $post->ID ) ) );
 	if ( $ids ) {
 		return get_posts( array( 'post__in' => $ids, 'orderby' => 'post__in', 'numberposts' => $limit, 'ignore_sticky_posts' => true ) );
 	}
