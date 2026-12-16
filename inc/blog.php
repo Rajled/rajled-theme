@@ -187,7 +187,12 @@ function rl_post_related( WP_Post $post, int $limit = 3 ): array {
 function rl_post_excerpt( WP_Post $post, int $chars = 150 ): string {
 	$text = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( rl_post_lead( $post->ID ) );
 	$text = trim( preg_replace( '/\s+/u', ' ', $text ) );
-	return mb_strlen( $text ) > $chars ? rtrim( mb_substr( $text, 0, $chars ), " ,.;:–-" ) . '…' : $text;
+	if ( mb_strlen( $text ) <= $chars ) {
+		return $text;
+	}
+	$cut = mb_substr( $text, 0, $chars );
+	$sp  = mb_strrpos( $cut, ' ' );
+	return rtrim( $sp ? mb_substr( $cut, 0, $sp ) : $cut, " ,.;:–-" ) . '…'; // cięcie na granicy słowa
 }
 
 /** Data aktualizacji do pokazania („Zaktualizowano”): pole albo modyfikacja > 7 dni po publikacji. */

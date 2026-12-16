@@ -62,8 +62,8 @@
 
 .rl-post__toc { max-width: 72ch; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); }
 .rl-post__toc summary, .rl-post__toc-h { display: flex; align-items: center; min-height: 48px; margin: 0; padding: 0 16px; font-size: 15px; font-weight: 700; cursor: pointer; }
-.rl-post__toc ol { margin: 0; padding: 0 16px 14px 36px; font-size: 14px; line-height: 1.5; }
-.rl-post__toc li + li { margin-top: 4px; }
+.rl-post__toc ol { margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 1.5; list-style: none; } /* nagłówki wpisów bywają już numerowane */
+.rl-post__toc li + li { margin-top: 2px; border-top: 1px solid var(--rl-border); }
 .rl-post__toc a { display: inline-block; padding: 4px 0; color: var(--rl-text-2); text-decoration: none; }
 .rl-post__toc a:hover { color: var(--rl-accent-text); text-decoration: underline; }
 .rl-post__aside { display: none; }
