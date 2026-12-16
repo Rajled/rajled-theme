@@ -597,9 +597,32 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	}
 	return $data;
 }, 99 );
-/* Strona doradcy: bez linku do kanału RSS autora (WordPress wpisuje w nim pełną nazwę konta). */
-add_action( 'template_redirect', function () {
-	if ( is_author() ) {
-		remove_action( 'wp_head', 'feed_links_extra', 3 );
+/* Pełna nazwa konta nie trafia do kodu stron: bez kanału RSS autora, bez klasy author-{login} w <body>. */
+add_filter( 'feed_links_extra_show_author_feed', '__return_false' );
+add_filter( 'body_class', function ( $classes ) {
+	return is_author() ? array_values( array_filter( $classes, fn( $c ) => 0 !== strpos( $c, 'author-' ) ) ) : $classes;
+}, 99 );
+
+/* Rank Math „Napisane przez” (twitter:data1): we wpisie doradca z imienia albo „Zespół Rajled”, na profilu samo imię. */
+add_filter( 'rank_math/opengraph/slack_enhanced_data', function ( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
 	}
-} );
+	if ( is_singular( 'post' ) ) {
+		$post   = get_post();
+		$expert = $post ? rl_post_expert( $post ) : null;
+		$full   = $post ? (string) get_the_author_meta( 'display_name', (int) $post->post_author ) : '';
+		$name   = $expert ? rl_expert_data( $expert )['name'] : __( 'Zespół Rajled', 'rajled' );
+	} elseif ( is_author() && get_queried_object() instanceof WP_User ) {
+		$full = get_queried_object()->display_name;
+		$name = rl_expert_data( get_queried_object() )['name'];
+	} else {
+		return $data;
+	}
+	foreach ( $data as $label => $value ) {
+		if ( $full && $value === $full ) {
+			$data[ $label ] = $name;
+		}
+	}
+	return $data;
+}, 99 );
