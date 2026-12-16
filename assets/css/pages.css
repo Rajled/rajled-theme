@@ -15,6 +15,7 @@
 .rl-page__body hr { margin: 24px 0; border: 0; border-top: 1px solid var(--rl-border); }
 .rl-page__body details { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--rl-border); border-radius: 12px; }
 .rl-page__body summary { font-weight: 700; cursor: pointer; }
+.rl-page__body.is-app { max-width: none; }
 .rl-page__updated { margin: 12px 0 0; font-size: 13px; color: var(--rl-muted); }
 
 /* Tabele (np. koszty dostawy): przewijane w poziomie na telefonie */

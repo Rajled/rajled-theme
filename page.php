@@ -26,6 +26,7 @@ if ( function_exists( 'is_cart' ) ) {
 		while ( have_posts() ) :
 			the_post();
 			$rl_nav = rl_info_nav( (int) get_the_ID() );
+			$rl_app = (bool) preg_match( '/' . get_shortcode_regex() . '/s', (string) get_post_field( 'post_content', get_the_ID() ) ); // moduł (np. konfigurator) – pełna szerokość
 			?>
 			<nav class="rl-crumbs" aria-label="<?php esc_attr_e( 'Okruszki', 'rajled' ); ?>">
 				<ol>
@@ -45,7 +46,7 @@ if ( function_exists( 'is_cart' ) ) {
 							<?php rl_part( 'info-nav', array( 'groups' => $rl_nav ) ); ?>
 						</details>
 					<?php endif; ?>
-					<div class="rl-prose rl-page__body"><?php the_content(); ?></div>
+					<div class="rl-prose rl-page__body<?php echo $rl_app ? ' is-app' : ''; ?>"><?php the_content(); ?></div>
 					<?php
 					$rl_mod = get_the_modified_date( 'j F Y' );
 					if ( $rl_mod ) :
