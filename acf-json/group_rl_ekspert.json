@@ -1,7 +1,60 @@
 {
   "key": "group_rl_ekspert",
-  "title": "Ekspert – biogram (Rajled)",
+  "title": "Doradca – profil eksperta (Rajled)",
   "fields": [
+    {
+      "key": "field_rl_ekspert_rldoradca",
+      "label": "Doradca Rajled",
+      "name": "rl_doradca",
+      "aria-label": "",
+      "type": "true_false",
+      "instructions": "Zaznacz, żeby można było wybrać tę osobę jako autora poradnika. Imię i nazwisko oraz „Informacje biograficzne” z profilu też pojawią się przy wpisie.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "message": "",
+      "default_value": 0,
+      "ui": 1,
+      "ui_on_text": "Tak",
+      "ui_off_text": "Nie"
+    },
+    {
+      "key": "field_rl_ekspert_rlavatar",
+      "label": "Zdjęcie",
+      "name": "rl_avatar",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "Kwadrat, min. 400×400 px. Puste = Gravatar.",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_rl_ekspert_rldoradca",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "thumbnail",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "jpg,jpeg,png,webp"
+    },
     {
       "key": "field_rl_ekspert_rlfunkcja",
       "label": "Funkcja",
@@ -10,7 +63,15 @@
       "type": "text",
       "instructions": "np. „Doradca oświetleniowy”",
       "required": 0,
-      "conditional_logic": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_rl_ekspert_rldoradca",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
       "wrapper": {
         "width": "",
         "class": "",
@@ -30,7 +91,15 @@
       "type": "textarea",
       "instructions": "",
       "required": 0,
-      "conditional_logic": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_rl_ekspert_rldoradca",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
       "wrapper": {
         "width": "",
         "class": "",
@@ -50,7 +119,15 @@
       "type": "repeater",
       "instructions": "Trafiają do schema Person (sameAs).",
       "required": 0,
-      "conditional_logic": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_rl_ekspert_rldoradca",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
       "wrapper": {
         "width": "",
         "class": "",
@@ -109,9 +186,9 @@
   "location": [
     [
       {
-        "param": "post_type",
+        "param": "user_form",
         "operator": "==",
-        "value": "ekspert"
+        "value": "all"
       }
     ]
   ],
@@ -123,5 +200,6 @@
   "hide_on_screen": "",
   "active": true,
   "description": "",
-  "show_in_rest": 0
+  "show_in_rest": 0,
+  "modified": 1797414768
 }

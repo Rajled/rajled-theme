@@ -1,0 +1,176 @@
+/* Rajled – Poradnik: lista wpisów (kategorie, tagi) i wpis. Styl kart jak w sklepie.
+   Telefon: jedna kolumna, spis treści rozwijany pod leadem; od 1100 px spis treści w kolumnie obok (przyklejony). */
+
+/* Okruszki */
+.rl-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; color: var(--rl-muted); }
+.rl-crumbs li + li::before { content: "›"; margin: 0 8px; }
+.rl-crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--rl-muted); }
+.rl-crumbs a:hover { color: var(--rl-text); }
+
+/* Lista */
+.rl-blog__head { margin: 0 0 4px; }
+.rl-blog__title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; }
+.rl-blog__intro { max-width: 70ch; margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--rl-text-2); }
+.rl-blog__intro p { margin: 0; }
+.rl-blog__cats { margin-bottom: 20px; }
+.rl-blog__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.rl-blog__empty { padding: 24px; border: 1px dashed var(--rl-border-strong); border-radius: var(--rl-radius); color: var(--rl-text-2); }
+
+/* Kafelek wpisu */
+.rl-pcard { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-pcard:hover { border-color: var(--rl-accent); }
+.rl-pcard:focus-within { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.rl-pcard__img { aspect-ratio: 16 / 10; background: var(--rl-bg); overflow: hidden; }
+.rl-pcard__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rl-pcard__body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 18px; }
+.rl-pcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 12px; color: var(--rl-muted); }
+.rl-pcard__cat { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--rl-accent-soft); color: var(--rl-accent-text); font-weight: 700; }
+.rl-pcard__title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.rl-pcard__title a { color: var(--rl-text); text-decoration: none; }
+.rl-pcard__title a::after { content: ""; position: absolute; inset: 0; } /* cała karta klikalna */
+.rl-pcard__title a:focus-visible { outline: none; }
+.rl-pcard__ex { margin: 0; font-size: 14px; line-height: 1.55; color: var(--rl-text-2); }
+.rl-pcard--large .rl-pcard__title { font-size: 22px; }
+
+/* Stronicowanie */
+.rl-pager ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 28px 0 0; padding: 0; list-style: none; }
+.rl-pager .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--rl-border); border-radius: 12px; background: var(--rl-surface); color: var(--rl-text); font-weight: 600; text-decoration: none; }
+.rl-pager a.page-numbers:hover { border-color: var(--rl-accent); }
+.rl-pager .page-numbers.current { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
+.rl-pager .page-numbers.dots { border: 0; background: none; }
+
+/* Wpis */
+.rl-post__head { margin: 0 0 16px; }
+.rl-post__title { max-width: 26ch; margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.3px; }
+.rl-post__meta { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 10px 0 0; font-size: 13px; color: var(--rl-muted); }
+.rl-post__meta span + span::before { content: "·"; margin: 0 8px; }
+.rl-post__cover { margin: 0 0 20px; }
+.rl-post__cover img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--rl-radius-l); background: var(--rl-bg); }
+.rl-post__cover figcaption { margin-top: 6px; font-size: 12px; color: var(--rl-muted); }
+.rl-post__layout { display: block; }
+.rl-post__main { min-width: 0; }
+.rl-post__main > * + * { margin-top: 24px; }
+
+.rl-post__lead { max-width: 72ch; padding: 18px 18px 4px; border-left: 4px solid var(--rl-accent); border-radius: 0 var(--rl-radius) var(--rl-radius) 0; background: var(--rl-accent-soft); font-size: 17px; line-height: 1.65; color: var(--rl-text); }
+.rl-post__lead p { margin: 0 0 14px; }
+
+.rl-post__key { max-width: 72ch; padding: 18px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); }
+.rl-post__key h2 { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+.rl-post__key ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.rl-post__key li + li { margin-top: 6px; }
+.rl-post__key li::marker { color: var(--rl-accent-text); }
+
+.rl-post__toc { max-width: 72ch; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); }
+.rl-post__toc summary, .rl-post__toc-h { display: flex; align-items: center; min-height: 48px; margin: 0; padding: 0 16px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.rl-post__toc summary { list-style: none; }
+.rl-post__toc summary::-webkit-details-marker { display: none; }
+.rl-post__toc summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.rl-post__toc[open] summary::after { transform: rotate(-135deg); }
+.rl-post__toc ol { margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 1.5; list-style: none; } /* nagłówki wpisów bywają już numerowane */
+.rl-post__toc li + li { margin-top: 2px; border-top: 1px solid var(--rl-border); }
+.rl-post__toc a { display: inline-block; padding: 4px 0; color: var(--rl-text-2); text-decoration: none; }
+.rl-post__toc a:hover { color: var(--rl-accent-text); text-decoration: underline; }
+.rl-post__aside { display: none; }
+
+/* Treść */
+.rl-post__body.rl-prose { max-width: 72ch; font-size: 17px; line-height: 1.75; color: var(--rl-text); }
+.rl-post__body h2 { margin: 36px 0 10px; font-size: 23px; font-weight: 700; line-height: 1.3; }
+.rl-post__body h3 { margin: 26px 0 8px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.rl-post__body p, .rl-post__body ul, .rl-post__body ol { margin: 0 0 16px; }
+.rl-post__body li + li { margin-top: 4px; }
+.rl-post__body a { color: var(--rl-accent-text); font-weight: 600; }
+.rl-post__body blockquote { margin: 20px 0; padding: 4px 0 4px 16px; border-left: 4px solid var(--rl-accent); color: var(--rl-text-2); font-style: italic; }
+.rl-post__body img { max-width: 100%; height: auto; }
+.rl-post__body .rl-post__sec { scroll-margin-top: 90px; }
+.rl-post__body > .rl-post__sec:first-child h2 { margin-top: 8px; }
+.rl-post__products, .rl-post__faq { scroll-margin-top: 90px; }
+
+/* Galeria */
+.rl-post h2 { font-size: 22px; font-weight: 700; }
+.rl-post__gallery h2, .rl-post__products h2, .rl-post__kit h2, .rl-post__faq h2, .rl-post__sources h2 { margin: 0 0 12px; }
+.rl-post__gallery ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rl-post__gallery a { display: block; overflow: hidden; border-radius: 12px; background: var(--rl-bg); }
+.rl-post__gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .2s; }
+.rl-post__gallery a:hover img { transform: scale(1.03); }
+
+/* Zestaw */
+.rl-post__kit { padding: 18px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-post__kit ul { margin: 0 0 14px; padding: 0; list-style: none; }
+.rl-post__kit li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--rl-border); font-size: 14px; }
+.rl-post__kit li a { flex: 1 1 220px; color: var(--rl-text); font-weight: 600; }
+.rl-post__kit li strong { margin-left: auto; }
+
+/* Zobacz w sklepie */
+.rl-post__shop p { margin: 0; font-size: 14px; font-weight: 700; }
+.rl-post__shop .rl-chips { margin-top: 8px; }
+
+/* FAQ */
+.rl-post__faq { max-width: 72ch; }
+.rl-post__faq .rl-faq__item summary { display: flex; align-items: center; min-height: 44px; font-size: 16px; }
+.rl-post__faq .rl-faq__a { font-size: 15px; }
+
+/* CTA */
+.rl-post__cta { max-width: 72ch; padding: 22px 20px; border-radius: var(--rl-radius-l); background: #101510; color: #fff; }
+.rl-post__cta h2 { margin: 0 0 6px; color: #fff; }
+.rl-post__cta p { margin: 0 0 16px; color: #d6ddd8; font-size: 15px; line-height: 1.6; }
+
+/* Źródła, autor, tagi */
+.rl-post__sources { max-width: 72ch; font-size: 14px; }
+.rl-post__sources ol { margin: 0; padding-left: 20px; color: var(--rl-text-2); }
+.rl-post__sources a { color: var(--rl-accent-text); overflow-wrap: anywhere; }
+.rl-post__author { display: flex; gap: 14px; align-items: flex-start; max-width: 72ch; padding: 16px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius); background: var(--rl-surface); font-size: 14px; color: var(--rl-text-2); }
+.rl-post__author img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.rl-post__author p { margin: 0 0 4px; }
+.rl-post__author-name a { color: var(--rl-text); font-weight: 700; font-size: 16px; }
+.rl-post__tags { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }
+.rl-post__tags a { display: inline-flex; align-items: center; min-height: 32px; color: var(--rl-muted); }
+
+/* Czytaj dalej */
+.rl-post__related { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rl-border); }
+.rl-post__related h2 { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+
+/* Karta produktu: poradniki */
+.rl-pguides { margin: 32px 0 0; }
+.rl-pguides__h { margin: 0 0 14px; font-size: 22px; font-weight: 700; }
+
+@media (min-width: 700px) {
+	.rl-blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+	.rl-blog__grid > .is-large { grid-column: 1 / -1; }
+	.rl-blog__grid > .is-large .rl-pcard { flex-direction: row; }
+	.rl-blog__grid > .is-large .rl-pcard__img { flex: 0 0 56%; aspect-ratio: 16 / 10; }
+	.rl-blog__grid > .is-large .rl-pcard__body { justify-content: center; padding: 28px; }
+	.rl-post__gallery ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.rl-post__title { font-size: 34px; }
+	.rl-blog__title { font-size: 32px; }
+}
+
+@media (min-width: 1000px) {
+	.rl-blog__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.rl-post__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.rl-post__gallery ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+	.rl-post__layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; }
+	.rl-post__toc--inline { display: none; }
+	.rl-post__aside { display: block; position: sticky; top: 96px; }
+	.rl-post__aside .rl-post__toc-h { cursor: default; }
+	.rl-post__aside .rl-post__toc { max-height: calc(100vh - 120px); overflow: auto; }
+	.rl-post__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.rl-post__title { font-size: 40px; }
+}
+
+/* Profil doradcy i ramka autora */
+.rl-expert { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin: 0 0 28px; padding: 22px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-l); background: var(--rl-surface); }
+.rl-expert img { flex: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.rl-expert > div { flex: 1 1 280px; min-width: 0; }
+.rl-expert__role { margin: 4px 0 10px; font-weight: 700; color: var(--rl-accent-text); }
+.rl-expert__bio { max-width: 70ch; font-size: 15px; line-height: 1.65; color: var(--rl-text-2); }
+.rl-expert__bio p { margin: 0 0 10px; }
+.rl-expert__quals { max-width: 70ch; margin: 0 0 10px; font-size: 14px; color: var(--rl-text-2); }
+.rl-expert__links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; }
+.rl-expert__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rl-accent-text); font-weight: 600; }
+.rl-expert__h2 { margin: 0 0 14px; font-size: 22px; font-weight: 700; }
+.rl-post__author-label { font-size: 12px; font-weight: 700; color: var(--rl-muted); text-transform: uppercase; letter-spacing: .04em; }
+.rl-post__author-role { font-weight: 600; color: var(--rl-accent-text); }
+.rl-post__meta a { color: var(--rl-text-2); font-weight: 600; }

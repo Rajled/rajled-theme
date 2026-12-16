@@ -113,3 +113,13 @@
 	0%, 95.99%, 96.2%, 96.39%, 96.6%, 96.79%, 97.6%, 100% { color: var(--rl-neon-on); text-shadow: var(--rl-neon-glow); }
 	96%, 96.19%, 96.4%, 96.59%, 96.8%, 97.59% { color: var(--rl-neon-off); text-shadow: none; }
 }
+
+/* Przyciski-linki (podkategorie, kategorie poradnika); telefon: przewijany pasek, od 900 px zawijane */
+.rl-chips { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+.rl-chips::-webkit-scrollbar { display: none; }
+.rl-chip { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(57, 211, 83, .6); border-radius: 999px; background: var(--rl-accent-soft); color: var(--rl-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rl-chip:hover { border-color: var(--rl-accent); background: #dff5e3; }
+.rl-chip[aria-current="page"] { background: var(--rl-text); border-color: var(--rl-text); color: #fff; }
+@media (min-width: 900px) {
+	.rl-chips { flex-wrap: wrap; margin: 16px 0 0; padding: 0; overflow: visible; }
+}
