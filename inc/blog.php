@@ -597,3 +597,9 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	}
 	return $data;
 }, 99 );
+/* Strona doradcy: bez linku do kanału RSS autora (WordPress wpisuje w nim pełną nazwę konta). */
+add_action( 'template_redirect', function () {
+	if ( is_author() ) {
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+	}
+} );
