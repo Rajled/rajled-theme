@@ -125,6 +125,34 @@
       "append": ""
     },
     {
+      "key": "field_rl_wpis_rlgaleria",
+      "label": "Galeria",
+      "name": "rl_galeria",
+      "aria-label": "",
+      "type": "gallery",
+      "instructions": "Zdjęcia pokazywane pod treścią wpisu (siatka z powiększeniem).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "id",
+      "library": "all",
+      "min": "",
+      "max": "",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "jpg, jpeg, png, webp",
+      "insert": "append",
+      "preview_size": "thumbnail"
+    },
+    {
       "key": "field_rl_wpis_tab5",
       "label": "Produkty",
       "name": "",
@@ -643,5 +671,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1797414768
+  "modified": 1797422875
 }

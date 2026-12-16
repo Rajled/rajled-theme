@@ -143,9 +143,12 @@ function rl_post_products( int $id, int $limit = 8 ): array {
 	return $out;
 }
 
-/** Zdjęcia ze starej galerii wpisu (ID załączników). */
+/** Galeria wpisu: rl_galeria albo stare „galeria” (ID załączników). */
 function rl_post_gallery( int $id ): array {
-	$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'galeria', true ) ) );
+	$ids = array_map( 'intval', (array) rl_field( 'rl_galeria', $id ) );
+	if ( ! array_filter( $ids ) ) {
+		$ids = array_map( 'intval', (array) maybe_unserialize( get_post_meta( $id, 'galeria', true ) ) );
+	}
 	return array_values( array_filter( $ids, fn( $a ) => $a && wp_attachment_is_image( $a ) ) );
 }
 
