@@ -473,3 +473,77 @@ add_action( 'wp_head', function () {
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 }, 30 );
+
+/* ---------- Adresy profili doradców: /doradca/imię/ (bez nazwiska i loginu) ---------- */
+
+/**
+ * Mapa adres → ID doradcy (imię; przy powtórce imienia -2, -3 wg kolejności kont).
+ *
+ * @return array<string,int>
+ */
+function rl_advisor_slugs(): array {
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+	$map   = array();
+	$users = get_users( array( 'meta_key' => 'rl_doradca', 'meta_value' => '1', 'orderby' => 'ID', 'order' => 'ASC', 'fields' => array( 'ID', 'display_name' ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery -- kilka kont
+	foreach ( $users as $u ) {
+		$base = sanitize_title( (string) get_user_meta( (int) $u->ID, 'first_name', true ) ?: (string) $u->display_name ) ?: 'doradca';
+		$slug = $base;
+		for ( $i = 2; isset( $map[ $slug ] ); $i++ ) {
+			$slug = $base . '-' . $i;
+		}
+		$map[ $slug ] = (int) $u->ID;
+	}
+	return $map;
+}
+
+add_action( 'init', function () {
+	add_rewrite_rule( '^doradca/([^/]+)/page/([0-9]+)/?$', 'index.php?rl_doradca=$matches[1]&paged=$matches[2]', 'top' );
+	add_rewrite_rule( '^doradca/([^/]+)/?$', 'index.php?rl_doradca=$matches[1]', 'top' );
+	if ( get_option( 'rl_rewrite_ver' ) !== '1' ) { // jednorazowe odświeżenie reguł po wdrożeniu
+		flush_rewrite_rules( false );
+		update_option( 'rl_rewrite_ver', '1', false );
+	}
+} );
+
+add_filter( 'query_vars', function ( $vars ) {
+	$vars[] = 'rl_doradca';
+	return $vars;
+} );
+
+/* /doradca/imię/ → archiwum autora (author.php). Nieznane imię → 404. */
+add_action( 'parse_request', function ( WP $wp ) {
+	if ( empty( $wp->query_vars['rl_doradca'] ) ) {
+		return;
+	}
+	$map = rl_advisor_slugs();
+	$uid = $map[ sanitize_title( (string) $wp->query_vars['rl_doradca'] ) ] ?? 0;
+	unset( $wp->query_vars['rl_doradca'] );
+	if ( $uid ) {
+		$wp->query_vars['author'] = $uid;
+	} else {
+		$wp->query_vars['error'] = '404';
+	}
+} );
+
+/* Linki do autora: doradcy → /doradca/imię/. */
+add_filter( 'author_link', function ( $link, $author_id ) {
+	$slug = array_search( (int) $author_id, rl_advisor_slugs(), true );
+	return false === $slug ? $link : home_url( user_trailingslashit( 'doradca/' . $slug ) );
+}, 10, 2 );
+
+/* Stare /author/login/ doradcy → 301 na nowy adres. */
+add_action( 'template_redirect', function () {
+	if ( ! is_author() || false !== strpos( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/doradca/' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		return;
+	}
+	$uid = (int) get_queried_object_id();
+	if ( rl_is_advisor( $uid ) ) {
+		$paged = (int) get_query_var( 'paged' );
+		$url   = get_author_posts_url( $uid );
+		wp_safe_redirect( $paged > 1 ? trailingslashit( $url ) . 'page/' . $paged . '/' : $url, 301 );
+		exit;
+	}
+}, 5 );
