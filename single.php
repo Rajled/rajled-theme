@@ -30,7 +30,10 @@ while ( have_posts() ) :
 	if ( $rl_products ) {
 		$rl_toc[] = array( 'id' => 'produkty', 'title' => __( 'Produkty z poradnika', 'rajled' ) );
 	}
-	if ( $rl_faq ) {
+	// Stare wpisy mają często sekcję pytań w samej treści – wtedy nie dublujemy jej (FAQPage w danych zostaje).
+	$rl_faq_in_body = (bool) array_filter( $rl_sec['toc'], fn( $t ) => (bool) preg_match( '/pytani|faq/iu', $t['title'] ) );
+	$rl_faq_block   = $rl_faq && ! $rl_faq_in_body;
+	if ( $rl_faq_block ) {
 		$rl_toc[] = array( 'id' => 'faq', 'title' => __( 'Najczęstsze pytania', 'rajled' ) );
 	}
 	?>
@@ -178,7 +181,7 @@ while ( have_posts() ) :
 						</nav>
 					<?php endif; ?>
 
-					<?php if ( $rl_faq ) : ?>
+					<?php if ( $rl_faq_block ) : ?>
 						<section class="rl-post__faq" id="faq" aria-labelledby="faq-h">
 							<h2 id="faq-h"><?php esc_html_e( 'Najczęstsze pytania', 'rajled' ); ?></h2>
 							<?php foreach ( $rl_faq as $rl_q ) : ?>
