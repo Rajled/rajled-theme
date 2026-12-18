@@ -128,6 +128,7 @@ a.rl-slogan:hover .rl-slogan__text strong { text-decoration: underline; }
 
 /* Asystent */
 .rl-assist { margin-bottom: 40px; padding: 24px 20px; border-radius: var(--rl-radius-l); background: #141a16; color: #fff; }
+.rl-home-konfigurator { margin-bottom: 40px; }
 .rl-assist__kicker { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--rl-accent); }
 .rl-assist__title { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
 .rl-assist__text { max-width: 56ch; margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #d7ded8; }
