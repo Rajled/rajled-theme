@@ -10,6 +10,12 @@ defined( 'ABSPATH' ) || exit;
 
 global $product;
 
+// Produkt zapamiętany na starcie: wtyczki potrafią w trakcie renderowania nadpisać globalny $product (np. pętlą innych produktów).
+$rl_product = $product instanceof WC_Product ? $product : wc_get_product( get_the_ID() );
+if ( ! $rl_product ) {
+	return;
+}
+
 do_action( 'woocommerce_before_single_product' );
 
 if ( post_password_required() ) {
@@ -18,11 +24,11 @@ if ( post_password_required() ) {
 }
 
 $rl_data   = rajled_data();
-$rl_desc   = $rl_data->description( $product );
-$rl_params = $rl_data->parameters( $product );
-$rl_docs   = $rl_data->documents( $product );
-$rl_faq    = $rl_data->faq( $product );
-$rl_kit    = $rl_data->recommendations( $product, 'bundle', 5 );
+$rl_desc   = $rl_data->description( $rl_product );
+$rl_params = $rl_data->parameters( $rl_product );
+$rl_docs   = $rl_data->documents( $rl_product );
+$rl_faq    = $rl_data->faq( $rl_product );
+$rl_kit    = $rl_data->recommendations( $rl_product, 'bundle', 5 );
 $rl_rev    = wc_reviews_enabled() && comments_open();
 
 /* Sekcje w kolejności z makiety; nawigacja pokazuje tylko te, które mają treść. */
@@ -35,7 +41,7 @@ $rl_sections = array_filter( array(
 	'faq'        => $rl_faq ? __( 'FAQ', 'rajled' ) : '',
 ) );
 ?>
-<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'rl-product', $product ); ?>>
+<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'rl-product', $rl_product ); ?>>
 
 	<?php
 	woocommerce_breadcrumb( array(
@@ -46,13 +52,14 @@ $rl_sections = array_filter( array(
 	?>
 
 	<section class="rl-product__top">
-		<?php rl_part( 'product/gallery', array( 'product' => $product ) ); ?>
+		<?php $GLOBALS['product'] = $rl_product; ?>
+		<?php rl_part( 'product/gallery', array( 'product' => $rl_product ) ); ?>
 
 		<div class="rl-product__summary">
-			<?php rl_part( 'product/heading', array( 'product' => $product ) ); ?>
-			<?php rajled_slot( 'product.key_features', array( 'product' => $product ) ); ?>
-			<?php rl_part( 'product/buy', array( 'product' => $product ) ); ?>
-			<?php rl_part( 'product/better', array( 'product' => $product ) ); ?>
+			<?php rl_part( 'product/heading', array( 'product' => $rl_product ) ); ?>
+			<?php rajled_slot( 'product.key_features', array( 'product' => $rl_product ) ); ?>
+			<?php rl_part( 'product/buy', array( 'product' => $rl_product ) ); ?>
+			<?php rl_part( 'product/better', array( 'product' => $rl_product ) ); ?>
 			<?php rl_part( 'product/benefits' ); ?>
 
 			<div class="rl-product__extra">
@@ -75,20 +82,21 @@ $rl_sections = array_filter( array(
 
 	<div class="rl-product__body" style="--rl-sec-rows: <?php echo (int) max( 1, count( $rl_sections ) - ( isset( $rl_sections['zestaw'] ) ? 1 : 0 ) ); ?>">
 		<?php
+		$GLOBALS['product'] = $rl_product;
 		if ( isset( $rl_sections['opis'] ) ) {
 			rl_part( 'product/description', array( 'desc' => $rl_desc ) );
 		}
 		if ( isset( $rl_sections['parametry'] ) ) {
-			rl_part( 'product/parameters', array( 'groups' => $rl_params, 'product' => $product ) );
+			rl_part( 'product/parameters', array( 'groups' => $rl_params, 'product' => $rl_product ) );
 		}
 		if ( isset( $rl_sections['zestaw'] ) ) {
-			rl_part( 'product/kit', array( 'product' => $product, 'items' => $rl_kit ) );
+			rl_part( 'product/kit', array( 'product' => $rl_product, 'items' => $rl_kit ) );
 		}
 		if ( isset( $rl_sections['dokumenty'] ) ) {
 			rl_part( 'product/documents', array( 'docs' => $rl_docs ) );
 		}
 		if ( isset( $rl_sections['opinie'] ) ) {
-			rl_part( 'product/reviews', array( 'product' => $product ) );
+			rl_part( 'product/reviews', array( 'product' => $rl_product ) );
 		}
 		if ( isset( $rl_sections['faq'] ) ) {
 			rl_part( 'product/faq', array( 'faq' => $rl_faq ) );
@@ -96,12 +104,13 @@ $rl_sections = array_filter( array(
 		?>
 	</div>
 
-	<?php rl_part( 'product/guides', array( 'product' => $product ) ); ?>
-	<?php rl_part( 'product/similar', array( 'product' => $product ) ); ?>
+	<?php $GLOBALS['product'] = $rl_product; ?>
+	<?php rl_part( 'product/guides', array( 'product' => $rl_product ) ); ?>
+	<?php rl_part( 'product/similar', array( 'product' => $rl_product ) ); ?>
 
 	<?php do_action( 'woocommerce_after_single_product_summary' ); ?>
 
-	<?php rl_part( 'product/sticky', array( 'product' => $product ) ); ?>
+	<?php rl_part( 'product/sticky', array( 'product' => $rl_product ) ); ?>
 </div>
 
 <?php do_action( 'woocommerce_after_single_product' ); ?>
