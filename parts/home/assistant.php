@@ -4,6 +4,18 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * Wtyczka „Rajled Konfigurator Oświetlenia” aktywna → jej baner (jak na starej stronie głównej z Elementora).
+ * Treść shortcode'u: filtr `rajled/home/konfigurator_baner` (pusty = baner zastępczy poniżej).
+ */
+if ( shortcode_exists( 'rajled_konfigurator_baner' ) ) {
+	$rl_sc = (string) apply_filters( 'rajled/home/konfigurator_baner', '[rajled_konfigurator_baner pokoje="salon,kuchnia,jadalnia,sypialnia,dzieciecy,lazienka,przedpokoj,biuro,ogrod,garaz,warsztat,tasma"]' );
+	if ( '' !== $rl_sc ) {
+		echo '<div class="rl-home-konfigurator">' . do_shortcode( $rl_sc ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- HTML wtyczki konfiguratora
+		return;
+	}
+}
+
 $rl_a    = (array) rl_home_field( 'rl_asystent' );
 $rl_link = (string) ( ( $rl_a['link'] ?? '' ) ?: rl_option( 'rl_link_dobor', '' ) );
 if ( ! $rl_link ) {
