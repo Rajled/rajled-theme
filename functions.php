@@ -15,6 +15,7 @@ define( 'RAJLED_URI', get_template_directory_uri() );
 
 $rajled_includes = array(
 	'inc/helpers.php',
+	'inc/logo.php',
 	'inc/setup.php',
 	'inc/editor.php',
 	'inc/acf.php',

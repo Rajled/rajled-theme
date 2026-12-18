@@ -11,6 +11,14 @@
 .rl-logo__img--dark { display: none; }
 [data-theme="dark"] .rl-logo__img--light { display: none; }
 [data-theme="dark"] .rl-logo__img--dark { display: block; }
+/* Wbudowane logo SVG (inc/logo.php): kolory z tokenów, poświata tylko w trybie ciemnym. */
+.rl-logo { --rl-logo-text: var(--rl-head-text); --rl-logo-accent: #1f9a3a; --rl-logo-neon: var(--rl-head-text); }
+[data-theme="dark"] .rl-logo { --rl-logo-accent: var(--rl-accent); --rl-logo-neon: #c8ffd2; }
+.rl-logo__svg { display: block; width: auto; height: 44px; }
+.rl-logo__svg--b { height: 46px; }
+[data-theme="dark"] .rl-logo__glow { filter: drop-shadow(0 0 3px rgba(57, 211, 83, .9)); }
+[data-theme="dark"] .rl-logo__neon { filter: drop-shadow(0 0 2px #39d353) drop-shadow(0 0 8px rgba(57, 211, 83, .55)); }
+[data-theme="dark"] .rl-logo__dot { filter: drop-shadow(0 0 4px #39d353); }
 
 .rl-pill { padding: 10px 16px; border-radius: 999px; background: var(--rl-accent-soft); color: var(--rl-accent-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 [data-theme="dark"] .rl-pill { background: rgba(57, 211, 83, .14); color: var(--rl-accent); border: 1px solid rgba(57, 211, 83, .4); }
@@ -46,6 +54,8 @@
 	.rl-pill, .rl-utility { display: none; }
 	.rl-search { order: 10; flex-basis: 100%; }
 	.rl-logo { margin-right: auto; }
+	.rl-logo__svg { height: 34px; }
+	.rl-logo__svg--b { height: 36px; }
 	.rl-catnav__menu { flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-bottom: 4px; }
 
 	/* Z JavaScriptem: przycisk „Menu” i panel z lewej. */

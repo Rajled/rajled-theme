@@ -22,7 +22,9 @@ $rl_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url
 		</button>
 
 		<a class="rl-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-			<?php if ( $rl_logo_l ) : ?>
+			<?php if ( rl_logo_variant() ) : ?>
+				<?php get_template_part( 'parts/logo/' . rl_logo_variant() ); ?>
+			<?php elseif ( $rl_logo_l ) : ?>
 				<?php echo wp_get_attachment_image( $rl_logo_l, 'full', false, array( 'class' => 'rl-logo__img rl-logo__img--light', 'alt' => '' ) ); ?>
 				<?php echo wp_get_attachment_image( $rl_logo_d ?: $rl_logo_l, 'full', false, array( 'class' => 'rl-logo__img rl-logo__img--dark', 'alt' => '' ) ); ?>
 			<?php elseif ( has_custom_logo() ) : ?>

@@ -292,6 +292,34 @@
       "append": ""
     },
     {
+      "key": "field_rl_ustawienia_rllogowariant",
+      "label": "Logo w nagłówku",
+      "name": "rl_logo_wariant",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "Wbudowane logo motywu (SVG, kolory dopasowane do trybu jasnego i ciemnego) albo logo wgrane poniżej.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "choices": {
+        "": "Wgrane logo (pola poniżej)",
+        "a": "A – żarówka z zapaloną nitką",
+        "b": "B – neon",
+        "c": "C – znak R + napis"
+      },
+      "default_value": "",
+      "return_format": "value",
+      "multiple": 0,
+      "allow_null": 0,
+      "ui": 0,
+      "ajax": 0,
+      "placeholder": ""
+    },
+    {
       "key": "field_rl_ustawienia_rllogojasne",
       "label": "Logo na jasne tło",
       "name": "rl_logo_jasne",
@@ -675,5 +703,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1797418748
+  "modified": 1797628846
 }
