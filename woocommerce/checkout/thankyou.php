@@ -38,6 +38,7 @@ endif;
 $rl_parcels = rl_order_parcels( $order );
 $rl_n       = count( $rl_parcels );
 $rl_paid    = $order->is_paid();
+$rl_await   = rl_order_awaits_payment( $order );
 $rl_ship    = $order->get_shipping_method();
 $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 ?>
@@ -45,8 +46,8 @@ $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 	<?php woocommerce_output_all_notices(); ?>
 	<?php rl_part( 'checkout-steps', array( 'current' => 4, 'last' => __( 'Zamówienie przyjęte', 'rajled' ) ) ); ?>
 
-	<header class="rl-ty__head">
-		<span class="rl-ty__check" aria-hidden="true">✓</span>
+	<header class="rl-ty__head<?php echo $rl_await ? ' rl-ty__head--await' : ''; ?>">
+		<span class="rl-ty__check" aria-hidden="true"><?php echo $rl_await ? '' : '✓'; ?></span>
 		<div>
 			<h1 class="rl-ty__title">
 				<?php
@@ -56,7 +57,15 @@ $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 			</h1>
 			<p class="rl-ty__lead">
 				<?php
-				if ( $rl_paid ) {
+				if ( $rl_await ) {
+					printf(
+						'<span class="rl-ty__await" role="status" data-rl-await="%1$s" data-rl-timeout="%2$s">%3$s</span> ',
+						esc_url( add_query_arg( array( 'id' => $order->get_id(), 'key' => $order->get_order_key() ), rest_url( 'rajled/v1/zamowienie-status' ) ) ),
+						esc_attr__( 'Potwierdzenie płatności jeszcze do nas nie dotarło. Jeśli zapłata się udała, nie płać ponownie – potwierdzenie wyślemy e-mailem, gdy tylko je dostaniemy.', 'rajled' ),
+						/* translators: %s: metoda płatności */
+						esc_html( sprintf( __( 'Czekamy na potwierdzenie płatności (%s) – zwykle trwa to kilka sekund, strona odświeży się sama.', 'rajled' ), $order->get_payment_method_title() ) )
+					);
+				} elseif ( $rl_paid ) {
 					/* translators: %s: metoda płatności */
 					echo esc_html( sprintf( __( 'Płatność (%s) została potwierdzona.', 'rajled' ), $order->get_payment_method_title() ) ) . ' ';
 				} elseif ( 'bacs' === $order->get_payment_method() ) {

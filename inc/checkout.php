@@ -206,3 +206,68 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_dequeue_style( 'woocommerce-layout' );
 	wp_dequeue_style( 'woocommerce-smallscreen' );
 }, 20 );
+
+/**
+ * Czy zamówienie czeka na potwierdzenie płatności od bramki (klient wrócił do sklepu przed powiadomieniem).
+ *
+ * Dotyczy bramek, które przekierowują klienta od razu po zapłacie (Przelewy24 bez opcji
+ * „Wait for Payment Confirmation”). Lista prefiksów identyfikatorów bramek: filtr `rajled/thankyou/await_gateways`.
+ */
+function rl_order_awaits_payment( WC_Order $order ): bool {
+	if ( $order->is_paid() || ! $order->has_status( 'pending' ) ) {
+		return false;
+	}
+	$method = (string) $order->get_payment_method();
+	foreach ( (array) apply_filters( 'rajled/thankyou/await_gateways', array( 'p24' ) ) as $prefix ) {
+		if ( '' !== $prefix && 0 === strpos( $method, (string) $prefix ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/* Status płatności dla strony „Dziękujemy” (odpytuje ją assets/js/thankyou.js). Wymaga klucza zamówienia z adresu strony. */
+add_action( 'rest_api_init', function () {
+	register_rest_route(
+		'rajled/v1',
+		'/zamowienie-status',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => '__return_true',
+			'args'                => array(
+				'id'  => array( 'required' => true, 'sanitize_callback' => 'absint' ),
+				'key' => array( 'required' => true, 'sanitize_callback' => 'wc_clean' ),
+			),
+			'callback'            => function ( WP_REST_Request $req ) {
+				$order = wc_get_order( (int) $req['id'] );
+				if ( ! $order instanceof WC_Order || ! hash_equals( $order->get_order_key(), (string) $req['key'] ) ) {
+					return new WP_Error( 'rl_order', __( 'Nie znaleziono zamówienia.', 'rajled' ), array( 'status' => 404 ) );
+				}
+				if ( $order->has_status( 'failed' ) ) {
+					$status = 'failed';
+				} elseif ( rl_order_awaits_payment( $order ) ) {
+					$status = 'pending';
+				} else {
+					$status = 'done';
+				}
+				$res = new WP_REST_Response( array( 'status' => $status ) );
+				$res->header( 'Cache-Control', 'no-store' );
+				return $res;
+			},
+		)
+	);
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+		wp_enqueue_script( 'rajled-thankyou', RAJLED_URI . '/assets/js/thankyou.js', array(), rl_asset_ver( 'assets/js/thankyou.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+}, 20 );
+
+/*
+ * GTM Kit: zdarzenie „purchase” dopiero po potwierdzeniu płatności. Gdy zamówienie czeka na bramkę,
+ * strona odświeża się sama po potwierdzeniu i wtedy GTM Kit wysyła zakup (raz – pilnuje tego meta _gtmkit_order_tracked).
+ */
+add_filter( 'gtmkit_datalayer_exit_order_received', function ( $exit, $order ) {
+	return ( $order instanceof WC_Order && rl_order_awaits_payment( $order ) ) ? true : $exit;
+}, 10, 2 );

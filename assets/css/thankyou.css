@@ -60,3 +60,13 @@
 	.rl-ty__card { padding: 24px; }
 	.rl-ty__aside { position: sticky; top: 16px; }
 }
+
+/* Czekanie na potwierdzenie płatności z bramki (assets/js/thankyou.js). */
+.rl-ty__head--await { background: var(--rl-warn-soft); border-color: rgba(138, 75, 0, .35); }
+.rl-ty__head--await .rl-ty__check { background: transparent; border: 4px solid rgba(138, 75, 0, .2); border-top-color: var(--rl-warn-text); animation: rl-ty-spin 1s linear infinite; }
+.rl-ty__await.is-timeout { color: var(--rl-warn-text); font-weight: 600; }
+.rl-ty__head--await:has(.is-timeout) .rl-ty__check { animation: none; border-color: var(--rl-warn-text); }
+@keyframes rl-ty-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+	.rl-ty__head--await .rl-ty__check { animation-duration: 3s; }
+}
