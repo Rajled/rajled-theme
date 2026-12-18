@@ -23,6 +23,9 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 
 final class Rajled_CLI {
 
+	/** Pola wpisu, które wypełnia krok „wpisy” (nie trafiają do eksportu ustawień). */
+	private const POLA_Z_MIGRACJI = '/^_?rl_(lead|faq|produkty|galeria)(_|$)/';
+
 	/** Strony wyłączane przy przełączeniu (slug). */
 	private const STRONY_DO_SZKICU = array( 'test' );
 
@@ -88,7 +91,13 @@ final class Rajled_CLI {
 			 ORDER BY m.post_id, m.meta_key",
 			$k1, $k2
 		) );
+		$pominiete = 0;
 		foreach ( $wiersze as $r ) {
+			// Pola wpisów wyliczane przez migrację ze starych pól – na produkcji liczone z jej własnych (aktualnych) danych.
+			if ( 'post' === $r->t && preg_match( self::POLA_Z_MIGRACJI, $r->k ) ) {
+				++$pominiete;
+				continue;
+			}
 			$dane['meta']['post'][ $r->id ]['_kto']         = array( 'typ' => $r->t, 'slug' => $r->n );
 			$dane['meta']['post'][ $r->id ]['pola'][ $r->k ] = $r->v;
 		}
@@ -126,13 +135,14 @@ final class Rajled_CLI {
 		}
 		chmod( $plik, 0600 );
 		WP_CLI::success( sprintf(
-			'Zapisano %s: opcje %d, wpisy/strony %d, kategorie %d, użytkownicy %d, menu %d.',
+			'Zapisano %s: opcje %d, wpisy/strony %d, kategorie %d, użytkownicy %d, menu %d (pominięte pola z migracji wpisów: %d).',
 			$plik,
 			count( $dane['opcje'] ),
 			count( $dane['meta']['post'] ),
 			count( $dane['meta']['term'] ),
 			count( $dane['meta']['user'] ),
-			count( $dane['menu'] )
+			count( $dane['menu'] ),
+			$pominiete
 		) );
 	}
 
