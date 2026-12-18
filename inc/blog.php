@@ -402,7 +402,9 @@ add_action( 'wp_head', function () {
 		'url'   => home_url( '/' ),
 	);
 	$logo = (int) rl_option( 'rl_logo_jasne', 0 );
-	if ( $logo && ( $src = wp_get_attachment_image_src( $logo, 'full' ) ) ) {
+	if ( rl_logo_variant() ) {
+		$org['logo'] = array( '@type' => 'ImageObject', 'url' => rl_logo_file_url() );
+	} elseif ( $logo && ( $src = wp_get_attachment_image_src( $logo, 'full' ) ) ) {
 		$org['logo'] = array( '@type' => 'ImageObject', 'url' => $src[0], 'width' => $src[1], 'height' => $src[2] );
 	}
 	$expert = rl_post_expert( $post );
