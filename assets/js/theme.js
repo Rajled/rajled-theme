@@ -94,6 +94,22 @@
 	live.setAttribute( 'aria-live', 'polite' );
 	document.body.appendChild( live );
 
+	/* Zdarzenie add_to_cart dla GTM (format GTM Kit) – kafelek ma dane pozycji w data-rl-item. */
+	function trackAdd( btn ) {
+		var raw = btn.getAttribute( 'data-rl-item' );
+		if ( ! raw ) {
+			return;
+		}
+		try {
+			var item = JSON.parse( raw );
+			item.quantity = 1;
+			var q = ( window.gtmkit && window.gtmkit.events && window.gtmkit.events.push ) ? window.gtmkit.events : ( window.dataLayer = window.dataLayer || [] );
+			var cur = ( window.gtmkit_data && window.gtmkit_data.wc && window.gtmkit_data.wc.currency ) || item.currency || 'PLN';
+			q.push( { ecommerce: null } );
+			q.push( { event: 'add_to_cart', ecommerce: { currency: cur, value: parseFloat( item.price ) || 0, items: [ item ] } } );
+		} catch ( err ) {}
+	}
+
 	/* Przycisk „+” na kafelku: dodanie do koszyka przez wc-ajax (bez przeładowania). Bez JS działa link ?add-to-cart. */
 	document.addEventListener( 'click', function ( e ) {
 		var btn = e.target.closest( '[data-rl-add]' );
@@ -125,6 +141,7 @@
 					btn.classList.remove( 'is-added' );
 					btn.textContent = '+';
 				}, 2000 );
+				trackAdd( btn );
 				document.dispatchEvent( new CustomEvent( 'rl:added-to-cart', { detail: data } ) );
 			} )
 			.catch( function () {

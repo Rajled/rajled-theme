@@ -101,7 +101,7 @@ $rl_count  = $rl_found . ' ' . rl_plural( $rl_found, __( 'produkt', 'rajled' ), 
 							continue;
 						}
 						?>
-						<li><?php rl_part( 'product-card', array( 'product' => $rl_prod, 'heading' => 'h2', 'eager' => $rl_i++ < 4 ) ); ?></li>
+						<li><?php rl_part( 'product-card', array( 'product' => $rl_prod, 'heading' => 'h2', 'eager' => $rl_i++ < 4, 'list' => ( is_search() ? 'Wyniki wyszukiwania' : ( is_tax() ? single_term_title( '', false ) : 'Sklep' ) ) ) ); ?></li>
 					<?php endwhile; ?>
 				</ul>
 

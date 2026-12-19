@@ -199,7 +199,7 @@ do_action( 'woocommerce_before_cart' );
 					</h2>
 					<ul class="rl-cards rl-cards--scroll rl-cart__fill-list">
 						<?php foreach ( $rl_sugg as $rl_x ) : ?>
-							<li><?php rl_part( 'product-card', array( 'product' => $rl_x, 'heading' => 'h3' ) ); ?></li>
+							<li><?php rl_part( 'product-card', array( 'product' => $rl_x, 'heading' => 'h3', 'list' => 'Koszyk – propozycje' ) ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</section>
