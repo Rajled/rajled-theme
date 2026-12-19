@@ -38,7 +38,7 @@ endif;
 $rl_parcels = rl_order_parcels( $order );
 $rl_n       = count( $rl_parcels );
 $rl_paid    = $order->is_paid();
-$rl_await   = rl_order_awaits_payment( $order );
+$rl_await   = function_exists( 'rl_order_awaits_payment' ) && rl_order_awaits_payment( $order );
 $rl_ship    = $order->get_shipping_method();
 $rl_invoice = 'yes' === $order->get_meta( '_rajled_invoice_vat' );
 ?>
