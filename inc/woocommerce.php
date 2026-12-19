@@ -24,3 +24,22 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( array $fragments ) {
 	$fragments['span.rl-cart-count'] = '<span class="rl-cart-count">' . rl_cart_count() . '</span>';
 	return $fragments;
 } );
+
+/**
+ * Dane produktu dla zdarzeń e-commerce GTM Kit (np. add_to_cart z przycisku „+” na kafelku).
+ *
+ * Format pozycji bierzemy z GTM Kit (te same pola co przy standardowych przyciskach WooCommerce).
+ * Bez wtyczki GTM Kit zwraca pusty tekst i kafelek nie wysyła zdarzeń.
+ */
+function rl_gtm_item_json( WC_Product $product, string $list_name = '' ): string {
+	$class = '\\TLA_Media\\GTM_Kit\\Integration\\WooCommerce';
+	if ( ! class_exists( $class ) || ! method_exists( $class, 'instance' ) ) {
+		return '';
+	}
+	try {
+		$item = $class::instance()->get_item_data( $product, $list_name ? array( 'item_list_name' => $list_name ) : array(), 'product_list' );
+	} catch ( Throwable $e ) {
+		return '';
+	}
+	return is_array( $item ) && $item ? (string) wp_json_encode( $item ) : '';
+}

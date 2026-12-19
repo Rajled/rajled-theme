@@ -26,7 +26,7 @@ $rl_first = array_key_first( $rl_tabs );
 				<?php foreach ( $rl_tab['ids'] as $rl_id ) : ?>
 					<?php $rl_p = wc_get_product( $rl_id ); ?>
 					<?php if ( $rl_p && $rl_p->is_visible() ) : ?>
-						<li><?php rl_part( 'product-card', array( 'product' => $rl_p, 'heading' => 'h3' ) ); ?></li>
+						<li><?php rl_part( 'product-card', array( 'product' => $rl_p, 'heading' => 'h3', 'list' => 'Strona główna' ) ); ?></li>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</ul>
