@@ -15,10 +15,12 @@ class Legacy_Provider implements Provider {
 	 */
 	protected function locations(): array {
 		return (array) apply_filters( 'rajled/legacy/locations', array(
-			26921 => array( 'key' => 'pl', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 48, 'unit' => 'h' ) ),
-			59274 => array( 'key' => 'idealed', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 48, 'unit' => 'h' ) ),
-			59275 => array( 'key' => 'ekolight', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 48, 'unit' => 'h' ) ),
-			26922 => array( 'key' => 'central', 'label' => __( 'Magazyn centralny', 'rajled' ), 'lead' => array( 'max' => 10, 'unit' => 'business_days' ) ),
+			// Lokalizacje Stock Locations na produkcji (term_id z taksonomii „location”), najszybsze najpierw.
+			26921 => array( 'key' => 'pl', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 48, 'unit' => 'h' ) ),                    // LED Europe PL
+			59291 => array( 'key' => 'pl3', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 3, 'unit' => 'business_days' ) ),       // Prescot – wysyłka do 3 dni
+			58492 => array( 'key' => 'pl3b', 'label' => __( 'Magazyn w Polsce', 'rajled' ), 'lead' => array( 'max' => 3, 'unit' => 'business_days' ) ),      // „wysyłka do 3 dni roboczych”
+			26922 => array( 'key' => 'central', 'label' => __( 'Magazyn centralny', 'rajled' ), 'lead' => array( 'max' => 10, 'unit' => 'business_days' ) ), // LED Europe Central
+			59311 => array( 'key' => 'order14', 'label' => __( 'Na zamówienie', 'rajled' ), 'lead' => array( 'max' => 14, 'unit' => 'business_days' ) ),    // Prescot – na zamówienie
 		) );
 	}
 
