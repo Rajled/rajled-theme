@@ -56,7 +56,7 @@ $rl_simple = $rl_x->is_type( 'simple' ) && $rl_x->is_purchasable() && $rl_x->is_
 	<span class="rl-card__foot">
 		<span class="rl-card__price"><?php echo wp_kses_post( $rl_x->get_price_html() ); ?></span>
 		<?php if ( $rl_simple ) : ?>
-			<a class="rl-card__add" href="<?php echo esc_url( $rl_x->add_to_cart_url() ); ?>" data-rl-add="<?php echo (int) $rl_x->get_id(); ?>"<?php $rl_gi = rl_gtm_item_json( $rl_x, (string) ( $args['list'] ?? '' ) ); echo $rl_gi ? ' data-rl-item="' . esc_attr( $rl_gi ) . '"' : ''; ?> rel="nofollow" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: nazwa produktu */ __( 'Dodaj do koszyka: %s', 'rajled' ), $rl_name ) ); ?>">+</a>
+			<a class="rl-card__add" href="<?php echo esc_url( $rl_x->add_to_cart_url() ); ?>" data-rl-add="<?php echo (int) $rl_x->get_id(); ?>"<?php $rl_gi = function_exists( 'rl_gtm_item_json' ) ? rl_gtm_item_json( $rl_x, (string) ( $args['list'] ?? '' ) ) : ''; echo $rl_gi ? ' data-rl-item="' . esc_attr( $rl_gi ) . '"' : ''; ?> rel="nofollow" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: nazwa produktu */ __( 'Dodaj do koszyka: %s', 'rajled' ), $rl_name ) ); ?>">+</a>
 		<?php elseif ( $rl_x->is_type( 'variable' ) && $rl_x->is_in_stock() ) : ?>
 			<a class="rl-card__add" href="<?php echo esc_url( $rl_x->get_permalink() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: nazwa produktu */ __( 'Wybierz wariant: %s', 'rajled' ), $rl_name ) ); ?>">+</a>
 		<?php endif; ?>
